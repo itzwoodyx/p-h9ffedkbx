@@ -512,7 +512,7 @@ a.plate .plate-frame{display:block}
   .secbar{flex-direction:column;gap:8px}
   .siblings{width:100%;justify-content:space-between}
   .plate{border-radius:var(--r)}
-  .lockup{bottom:clamp(40px,9vh,80px)}
+  .lockup{bottom:auto}
 }
 @media(max-width:560px){
   .nav{flex-wrap:wrap;gap:8px;padding:18px var(--pad)}
