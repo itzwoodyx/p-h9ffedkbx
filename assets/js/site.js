@@ -129,17 +129,28 @@ $('#navlinks').innerHTML = SECTIONS.map(s =>
 
 /* ---------------- home ---------------- */
 function homeView() {
-  const strip = SECTIONS.map(s => `
-    <a class="seccard" href="#/work/${s.id}">
-      <span class="seccard-n">${s.num}</span>
-      <span class="seccard-t">
-        <b>${s.title}</b>
-        <em>${s.projects.length} ${s.projects.length === 1 ? 'client' : 'clients'}</em>
-      </span>
-      <span class="seccard-thumbs">${s.projects.slice(0, 3).map(p =>
-        `<img src="${cover(p.slug)}" alt="" loading="lazy">`).join('')}</span>
-      <span class="seccard-go">Enter<i></i></span>
+  // the drawer: Branding is the open folder, the other three are closed above it
+  const openSec = SECTIONS[0];
+  const backSecs = SECTIONS.slice(1).reverse();
+  const tabPos = ['left', 'right', 'mid'];
+  const closedRows = backSecs.map((s, i) => `
+    <a class="folder closed f${4 - i}" href="#/work/${s.id}">
+      <span class="ftab ${tabPos[i]}"><b>${s.num}</b>${s.title}</span>
     </a>`).join('');
+  const nClients = openSec.projects.length;
+  const clientCells = openSec.projects.slice(0, 4).map(p => `
+      <span class="fcell"><b>${esc(p.name)}</b><em>${esc(p.sector.split('·')[0].trim())}</em></span>`).join('');
+  const strip = `
+    ${closedRows}
+    <a class="folder open f1" href="#/work/${openSec.id}">
+      <span class="ftab left"><b>${openSec.num}</b>${openSec.title}</span>
+      <span class="fcontents">
+        <span class="fmeta"><b>${openSec.num}</b><em>${esc(openSec.script)}</em></span>
+        <span class="fcount">${String(nClients).padStart(2, '0')} ${nClients === 1 ? 'client' : 'clients'}</span>
+        <span class="ftitle">${esc(openSec.blurb)}</span>
+        <span class="flist">${clientCells}</span>
+      </span>
+    </a>`;
 
   const marquee = arr => arr.map(c => `<span>${esc(c)}</span>`).join('');
 
@@ -183,7 +194,7 @@ function homeView() {
       <h2 class="display h2-lg">Enter a<br>section</h2>
       <p class="sec-lead">Four sections, each its own page: the clients in it, then each client's own work.</p>
     </div>
-    <div class="seclist reveal">${strip}</div>
+    <div class="deck reveal">${strip}</div>
   </section>
 
   <!-- CONTACT -->
