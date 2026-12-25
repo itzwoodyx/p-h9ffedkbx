@@ -131,15 +131,24 @@ $('#navlinks').innerHTML = SECTIONS.map(s =>
 const ICON_WA = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.17 1.72 2.63 4.17 3.69.58.25 1.04.4 1.39.51.59.19 1.12.16 1.54.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg>`;
 const ICON_IG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.1" cy="6.9" r="1.1" fill="currentColor" stroke="none"/></svg>`;
 
+const ICON_PHONE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 3.5h3.2l1.6 4-2 1.4a12 12 0 0 0 5.8 5.8l1.4-2 4 1.6v3.2a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 2.5 5.7 2 2 0 0 1 4.5 3.5z"/></svg>`;
+const ICON_MAIL = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>`;
+const ICON_PIN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>`;
+
 function closeSection(cls) {
   return `
   <section class="close ${cls || ''}" id="contact">
     <div class="wrap close-inner reveal">
-      <p class="close-line">Have a brand to build? Write to <a href="mailto:hassan7772300@gmail.com">hassan7772300@gmail.com</a>.</p>
+      <p class="close-lead">Have a brand to build?</p>
+      <div class="close-items">
+        <a class="citem" href="tel:+201206988079">${ICON_PHONE}+20 120 698 8079</a>
+        <a class="citem" href="mailto:hassan7772300@gmail.com">${ICON_MAIL}hassan7772300@gmail.com</a>
+        <span class="citem">${ICON_PIN}Egypt</span>
+      </div>
       <div class="close-icons">
         <a class="cicon" href="https://wa.me/201206988079" target="_blank" rel="noopener" aria-label="WhatsApp">${ICON_WA}</a>
-        <a class="cicon" href="https://www.behance.net/itzwo_ody" target="_blank" rel="noopener" aria-label="Behance"><span class="be">Bē</span></a>
         <a class="cicon" href="https://www.instagram.com/itzwo_ody" target="_blank" rel="noopener" aria-label="Instagram">${ICON_IG}</a>
+        <a class="cicon" href="https://www.behance.net/itzwo_ody" target="_blank" rel="noopener" aria-label="Behance"><span class="be">Bē</span></a>
       </div>
     </div>
   </section>`;
@@ -281,9 +290,9 @@ function projectView(sec, p) {
   const idx = sec.projects.findIndex(x => x.id === p.id);
   const plates = p.pages.map((n, i) => `
     <figure class="plate reveal" style="--d:${Math.min(i, 6) * 70}ms">
-      <div class="plate-frame">
+      <a class="plate-frame" href="${plate(n)}" target="_blank" rel="noopener" aria-label="Open plate ${i + 1} full size">
         <img src="${plate(n)}" alt="${esc(p.name)} — plate ${i + 1}"${STILL ? '' : ' loading="lazy" decoding="async"'}>
-      </div>
+      </a>
       <figcaption>
         <b>Plate ${String(i + 1).padStart(2, '0')}</b>
         <span class="plate-cap">${esc(p.name)} · ${esc(p.scope)}</span>
@@ -307,7 +316,7 @@ function projectView(sec, p) {
           <img class="phead-mark" src="assets/img/monogram.png" alt="">
           <span class="phead-right">
             <span class="phead-idx">${String(idx + 1).padStart(2, '0')} <em>/</em> ${String(sec.projects.length).padStart(2, '0')}</span>
-            <span class="badges">${p.tools.map(t => `<b>${t}</b>`).join('')}</span>
+            <span class="badges">${p.tools.map(t => `<b title="${toolName(t)}" aria-label="${toolName(t)}">${t}</b>`).join('')}</span>
           </span>
         </div>
 
