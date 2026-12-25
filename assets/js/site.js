@@ -127,6 +127,24 @@ $('#navlinks').innerHTML = SECTIONS.map(s =>
   `<a href="#/work/${s.id}" data-sec="${s.id}">${s.title}</a>`).join('') +
   `<a href="#/contact" data-sec="contact">Contact</a>`;
 
+/* ---------------- closing block ---------------- */
+const ICON_WA = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.17 1.72 2.63 4.17 3.69.58.25 1.04.4 1.39.51.59.19 1.12.16 1.54.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg>`;
+const ICON_IG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.1" cy="6.9" r="1.1" fill="currentColor" stroke="none"/></svg>`;
+
+function closeSection(cls) {
+  return `
+  <section class="close ${cls || ''}" id="contact">
+    <div class="wrap close-inner reveal">
+      <p class="close-line">Have a brand to build? Write to <a href="mailto:hassan7772300@gmail.com">hassan7772300@gmail.com</a>.</p>
+      <div class="close-icons">
+        <a class="cicon" href="https://wa.me/201206988079" target="_blank" rel="noopener" aria-label="WhatsApp">${ICON_WA}</a>
+        <a class="cicon" href="https://www.behance.net/itzwo_ody" target="_blank" rel="noopener" aria-label="Behance"><span class="be">Bē</span></a>
+        <a class="cicon" href="https://www.instagram.com/itzwo_ody" target="_blank" rel="noopener" aria-label="Instagram">${ICON_IG}</a>
+      </div>
+    </div>
+  </section>`;
+}
+
 /* ---------------- home ---------------- */
 function homeView() {
   // the drawer: Branding is the open folder, the other three are closed above it
@@ -159,20 +177,31 @@ function homeView() {
   <section class="entrance" id="entrance">
     <div class="pin">
       <img class="art" src="assets/img/hero-plate.jpg" alt="">
-      <img class="figure" src="assets/img/figure-crop.png" alt="Falling figure from Hassan Aboelnour's portfolio cover.">
       <div class="veil" aria-hidden="true"></div>
 
       <div class="lockup">
         <img class="mark" src="assets/img/monogram.png" alt="">
         <div class="lockup-name">Hassan Aboelnour</div>
         <div class="lockup-word">
-          <img class="script-img" src="assets/img/script-woods.png" alt="" aria-hidden="true">
           <h1 class="word">Portfolio</h1>
         </div>
         <div class="lockup-role">Graphic Designer — Branding · Social · Menus</div>
       </div>
 
       <div class="cue" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+
+  <!-- SUMMARY -->
+  <section class="summary" id="summary">
+    <div class="wrap sum-grid reveal">
+      <div class="sum-label">Summary</div>
+      <div>
+        <p class="sum-lead">I'm Hassan Aboelnour, a graphic designer based in Egypt. I design brand identities, social media, menus and outdoor work for restaurants, cafés and local brands.</p>
+        <ul class="sum-disc">
+          <li>Branding</li><li>Social media</li><li>Menus</li><li>Outdoors</li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -197,24 +226,8 @@ function homeView() {
     <div class="deck reveal">${strip}</div>
   </section>
 
-  <!-- CONTACT -->
-  <section class="contact" id="contact">
-    <div class="eyebrow reveal"><b>02</b><i></i>Contact</div>
-    <div class="contact-inner reveal">
-      <div class="title title-center">
-        <span class="script">let's talk</span>
-        <h2 class="word display">Have a brand<br>to build?</h2>
-      </div>
-      <a class="mail" href="mailto:hassan7772300@gmail.com">hassan7772300@gmail.com</a>
-      <div class="contact-meta">
-        <a href="tel:+201206988079">+201206988079</a>
-        <a href="https://www.behance.net/itzwo_ody" target="_blank" rel="noopener">Behance</a>
-        <a href="https://www.instagram.com/itzwo_ody" target="_blank" rel="noopener">Instagram</a>
-        <span>Egypt</span>
-        <span>Open for work</span>
-      </div>
-    </div>
-  </section>`;
+  <!-- CLOSING -->
+  ${closeSection()}`;
 }
 
 /* ---------------- section page ---------------- */
@@ -225,7 +238,7 @@ function sectionView(sec) {
       <span class="prow-thumb"><img src="${cover(p.slug)}" alt="" loading="lazy"></span>
       <span class="prow-t">
         <b>${esc(p.name)}</b>
-        <em class="script">${esc(p.script)}</em>
+        <em>${esc(p.script)}</em>
       </span>
       <span class="prow-meta">${esc(p.scope)}<br><span>${countOf(p)} ${sec.layout === 'grid' ? (countOf(p) === 1 ? 'design' : 'designs') : (countOf(p) === 1 ? 'plate' : 'plates')} · ${p.tools.join(' ')}</span></span>
       <span class="prow-go">Open<i></i></span>
@@ -242,10 +255,7 @@ function sectionView(sec) {
       </nav>
 
       <header class="sechead">
-        <div class="divider reveal">
-          <span class="div-num">${sec.num}</span>
-          <span class="div-script">${esc(sec.script)}</span>
-        </div>
+        <div class="divider reveal"><span class="div-num">${sec.num}</span></div>
         <h1 class="display h1-lg reveal">${sec.title}</h1>
         <div class="secbar reveal">
           <p>${esc(sec.blurb)}</p>
@@ -309,7 +319,6 @@ function projectView(sec, p) {
 
         <div class="ptitle reveal">
           <h1 class="display">${esc(p.name)}</h1>
-          <span class="script ptitle-script">${esc(p.script)}</span>
         </div>
 
         <dl class="pfacts reveal">
@@ -385,7 +394,6 @@ function socialView(sec, p) {
           <div class="shead-id">
             <span class="shead-k reveal">${sec.num} · ${sec.title}</span>
             <h1 class="display reveal">${esc(p.name)}</h1>
-            <span class="script shead-script reveal">${esc(p.script)}</span>
           </div>
           <dl class="shead-meta reveal">
             <div><dt>Sector</dt><dd>${esc(p.sector)}</dd></div>
@@ -442,7 +450,6 @@ function designView(sec, p, n) {
         </div>
         <div class="ptitle">
           <h1 class="display">${esc(p.name)}</h1>
-          <span class="script ptitle-script">design ${String(idx + 1).padStart(2, '0')}</span>
         </div>
       </header>
 
@@ -468,31 +475,7 @@ function designView(sec, p, n) {
 
 /* ---------------- contact page ---------------- */
 function contactView() {
-  return `
-  <section class="page contactpage">
-    <div class="wrap">
-      <nav class="crumb" aria-label="Breadcrumb"><a href="#/">Home</a><i>/</i><span>Contact</span></nav>
-      <header class="sechead">
-        <div class="divider reveal"><span class="div-num">06</span><span class="div-script">contact</span></div>
-        <h1 class="display h1-lg reveal">Contact</h1>
-      </header>
-      <div class="contact-inner reveal">
-        <div class="title title-center">
-          <span class="script">let's talk</span>
-          <h2 class="word display">Have a brand<br>to build?</h2>
-        </div>
-        <a class="mail" href="mailto:hassan7772300@gmail.com">hassan7772300@gmail.com</a>
-        <div class="contact-meta">
-          <a href="tel:+201206988079">+201206988079</a>
-          <a href="https://www.behance.net/itzwo_ody" target="_blank" rel="noopener">Behance</a>
-          <a href="https://www.instagram.com/itzwo_ody" target="_blank" rel="noopener">Instagram</a>
-          <span>Egypt</span>
-          <span>Open for work</span>
-        </div>
-      </div>
-      <div class="pagefoot reveal"><a class="backlink" href="#/">All sections<i></i></a></div>
-    </div>
-  </section>`;
+  return closeSection('page-close');
 }
 
 /* ---------------- router ---------------- */
@@ -550,42 +533,8 @@ let ent, art, figure, veil, lockup, cue;
 function initEntrance() {
   ent = $('#entrance');
   if (!ent) return;
-  art = $('.art', ent); figure = $('.figure', ent); veil = $('.veil', ent);
-  lockup = $('.lockup', ent); cue = $('.cue', ent);
-  if (!entranceBound) {
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    entranceBound = true;
-  }
-  if (STILL) {
-    const forced = params.get('p');
-    entrance(forced !== null ? parseFloat(forced) : 1);
-  } else {
-    entrance();
-  }
-}
-
-function entrance(force) {
-  if (!ent) return;
-  const total = Math.max(1, ent.offsetHeight - window.innerHeight);
-  const p = (force != null) ? force : clamp(-ent.getBoundingClientRect().top / total, 0, 1);
-
-  const artY = -p * 5;
-  const artS = 1 + p * 0.04;
-  art.style.transform = `translate3d(0,${artY.toFixed(2)}%,0) scale(${artS.toFixed(3)})`;
-
-  // the figure falls away from the camera
-  const fall = smooth(0.02, 0.56, p);
-  figure.style.transform =
-    `translate3d(-50%,calc(-50% + ${(fall * 42).toFixed(1)}vh),0) scale(${(1 - fall * 0.22).toFixed(3)})`;
-  figure.style.opacity = (1 - smooth(0.34, 0.62, p)).toFixed(3);
-
-  veil.style.opacity = (0.34 + p * 0.5).toFixed(3);
-
-  const lp = smooth(0.36, 0.72, p);
-  lockup.style.opacity = lp.toFixed(3);
-  lockup.style.transform = `translate3d(0,${((1 - lp) * 60).toFixed(1)}px,0)`;
-  cue.style.opacity = (1 - clamp(p * 3, 0, 1)).toFixed(2);
+  art = $('.art', ent); veil = $('.veil', ent); lockup = $('.lockup', ent); cue = $('.cue', ent);
+  requestAnimationFrame(() => ent.classList.add('is-in'));
 }
 
 /* ---------------- home interactions ---------------- */
@@ -629,7 +578,6 @@ function onScroll() {
   if (ticking) return;
   ticking = true;
   requestAnimationFrame(() => {
-    if (!STILL) entrance();
     spyNav();
     ticking = false;
   });
