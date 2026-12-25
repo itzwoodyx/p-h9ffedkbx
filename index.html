@@ -50,25 +50,24 @@
 
   <!-- 02 · WORK -->
   <section class="work" id="work">
-    <div class="work-head">
-      <div class="eyebrow reveal"><b>01</b><i></i>Selected work</div>
-      <div class="title-block reveal">
-        <div class="title">
-          <span class="script">selected</span>
-          <h2 class="word display">Work</h2>
-        </div>
-        <div class="work-side">
-          <p class="lead">Identities, feeds and menus for food and culture brands &mdash; work that has to look right on a wall, in a hand and on a phone.</p>
-          <div class="filters" role="group" aria-label="Filter work by discipline">
-            <button class="chip is-on" data-filter="all">All <em>08</em></button>
-            <button class="chip" data-filter="Branding">Branding <em>03</em></button>
-            <button class="chip" data-filter="Social">Social <em>02</em></button>
-            <button class="chip" data-filter="Menus">Menus <em>03</em></button>
-          </div>
-        </div>
+    <div class="eyebrow reveal"><b>01</b><i></i>Selected work</div>
+    <div class="work-top">
+      <div class="title title-work reveal">
+        <span class="script">selected</span>
+        <h2 class="word display">Work</h2>
+      </div>
+      <div class="work-meta reveal">
+        <div class="count"><b>08</b> <span>/ Projects</span></div>
+        <div class="cats">Branding &middot; Social &middot; Menus</div>
+        <p class="lead">Brand identities, social systems and menus, built in black and red.</p>
       </div>
     </div>
-
+    <div class="filters reveal" role="group" aria-label="Filter work by discipline">
+      <button class="chip is-on" data-filter="all">All <em>08</em></button>
+      <button class="chip" data-filter="Branding">Branding <em>03</em></button>
+      <button class="chip" data-filter="Social">Social <em>02</em></button>
+      <button class="chip" data-filter="Menus">Menus <em>03</em></button>
+    </div>
     <div class="bento" id="bento"></div>
   </section>
 
@@ -128,35 +127,40 @@
 <!-- CASE PANEL -->
 <div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-name" aria-hidden="true">
   <div class="panel-inner">
-    <button class="panel-close" id="panel-close" aria-label="Close">
-      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M2 2l20 20M22 2L2 22" stroke="currentColor" stroke-width="1.4"/></svg>
-    </button>
-    <div class="post">
-      <div class="post-head">
-        <img class="avatar" src="assets/img/monogram.png" alt="">
-        <div class="post-id"><b id="panel-handle">Harrods Pizza</b><em id="panel-sub">Menu system</em></div>
-        <span class="post-more" aria-hidden="true">&middot;&middot;&middot;</span>
-      </div>
-      <div class="post-img"><span class="post-bg" id="panel-bg"></span><img id="panel-img" src="" alt=""></div>
-      <div class="post-bar">
-        <span id="panel-cat">Menus</span>
-        <span class="dot"></span>
-        <span id="panel-count">01 / 08</span>
-      </div>
+    <div class="panel-top">
+      <button class="panel-back" id="panel-close"><i></i>All work</button>
+      <div class="panel-count"><b id="panel-num">05</b> / 08</div>
     </div>
-    <div class="detail">
-      <div class="detail-kick"><b id="panel-num">01</b><i></i><span id="panel-cat2">Menus</span></div>
-      <div class="title title-sm">
-        <span class="script" id="panel-script">menus</span>
-        <h3 class="word display-sm" id="panel-name">Harrods Pizza</h3>
+    <div class="panel-body">
+      <div class="plate">
+        <div class="shot">
+          <img id="panel-img" src="" alt="">
+          <img id="panel-img2" class="peek" src="" alt="" hidden>
+        </div>
+        <div class="plate-bar">
+          <span id="panel-scope">Menu system &mdash; print</span>
+          <span class="dot"></span>
+          <span id="panel-bar-name">Harrods Pizza</span>
+        </div>
       </div>
-      <div class="meta-row" id="panel-meta"></div>
-      <div class="blk"><div class="lab"><i></i>The idea</div><p id="panel-idea"></p></div>
-      <div class="blk"><div class="lab"><i></i>What it does</div><ul id="panel-does"></ul></div>
-      <div class="blk"><div class="lab"><i></i>Tools</div><div class="tools" id="panel-tools"></div></div>
-      <div class="panel-nav">
-        <button id="panel-prev" aria-label="Previous project">&larr; Prev</button>
-        <button id="panel-next" aria-label="Next project">Next &rarr;</button>
+      <div class="plate-div"></div>
+      <div class="detail">
+        <div class="detail-kick"><b id="panel-kick">Project 05</b><span>&mdash;</span><span id="panel-cat">Menus</span></div>
+        <div class="title title-sm">
+          <h3 class="word display-sm" id="panel-name">Harrods Pizza</h3>
+          <span class="script" id="panel-script">menus</span>
+        </div>
+        <div class="meta-row" id="panel-meta"></div>
+        <div class="d-mid">
+          <div class="hr"></div>
+          <div class="blk"><div class="lab"><i></i>The idea</div><p id="panel-idea"></p></div>
+          <div class="blk"><div class="lab"><i></i>What it does</div><ul id="panel-does"></ul></div>
+          <div class="blk"><div class="lab"><i></i>Tools</div><div class="tools" id="panel-tools"></div></div>
+        </div>
+        <div class="panel-nav">
+          <button class="panel-prev" id="panel-prev">&larr; Previous</button>
+          <button class="panel-next" id="panel-next"><span>Next</span><b id="panel-next-name">Salint Games</b><i></i></button>
+        </div>
       </div>
     </div>
   </div>

@@ -72,6 +72,7 @@ const projects = [
   {
     id: 'harrods', n: '06', name: 'Harrods Pizza', cat: 'Menus', script: 'menus',
     img: 'assets/img/covers/menu-cover.jpg',
+    img2: 'assets/img/covers/menu-page.jpg',
     scope: 'Menus · Social', type: 'Print · Digital',
     idea: 'Designing menus is one of my favourite challenges. It isn’t just about organising food items — it’s about telling the story of the brand in a creative, modern way.',
     does: [
@@ -84,6 +85,7 @@ const projects = [
   {
     id: 'larosto', n: '07', name: 'La Rosto', cat: 'Menus', script: 'menus',
     img: 'assets/img/covers/larosto.jpg',
+    img2: 'assets/img/covers/larosto-fan.jpg',
     scope: 'Menu system', type: 'Print',
     idea: 'A diverse mix of flavours — burger, pizza, Asian, main course — brought under one modern identity without losing a single dish.',
     does: [
@@ -96,6 +98,7 @@ const projects = [
   {
     id: 'crave', n: '08', name: 'Crave', cat: 'Menus', script: 'menus',
     img: 'assets/img/covers/crave-menus.jpg',
+    img2: 'assets/img/covers/crave.jpg',
     scope: 'Menu system · Social', type: 'Print · Digital',
     idea: 'A café that dares to mix the unexpected — crazy-good flavours and combinations for people who like to try things.',
     does: [
@@ -117,17 +120,28 @@ const smooth = (a, b, v) => {
 
 /* ---------------- bento ---------------- */
 const bento = $('#bento');
-const spans = [7, 5, 4, 4, 4, 5, 4, 3];
+const layout = ['t-a', 't-b', 't-c', 't-d', 't-e', 't-f', 't-g', 't-h'];
 
 function renderBento() {
-  bento.innerHTML = projects.map((p, i) => `
-    <button class="tile" data-id="${p.id}" data-cat="${p.cat}"
-            style="grid-column:span ${spans[i]}" aria-label="${p.name}, ${p.cat}">
+  const tiles = projects.map((p, i) => `
+    <button class="tile ${layout[i]}" data-id="${p.id}" data-cat="${p.cat}" aria-label="${p.name}, ${p.cat}">
       <img src="${p.img}" alt=""${STILL ? "" : " loading=\"lazy\" decoding=\"async\""}>
       <span class="scrim"></span>
       <span class="tile-num">${p.n}</span>
       <span class="tile-cap"><b>${p.name}</b><em>${p.cat}</em></span>
     </button>`).join('');
+
+  bento.innerHTML = tiles + `
+    <a class="cta" href="https://www.behance.net/itzwo_ody" target="_blank" rel="noopener">
+      <div class="k">Full index</div>
+      <div class="t">All projects</div>
+      <div class="a"><i></i>Open</div>
+      <svg width="200" height="200" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <circle cx="100" cy="100" r="60" stroke="#F9272C" stroke-opacity=".35"/>
+        <circle cx="100" cy="100" r="80" stroke="#F9272C" stroke-opacity=".22"/>
+        <circle cx="100" cy="100" r="98" stroke="#F9272C" stroke-opacity=".12"/>
+      </svg>
+    </a>`;
 
   $$('.tile', bento).forEach(t => {
     t.addEventListener('click', () => openPanel(projects.findIndex(p => p.id === t.dataset.id)));
@@ -158,13 +172,14 @@ function fillPanel(i) {
   current = i;
   $('#panel-img').src = p.img;
   $('#panel-img').alt = p.name;
-  $('#panel-bg').style.backgroundImage = `url("${p.img}")`;
-  $('#panel-handle').textContent = p.name;
-  $('#panel-sub').textContent = p.cat + ' \u00b7 ' + p.type.split(' \u00b7 ')[0];
+  const img2 = $('#panel-img2');
+  if (p.img2) { img2.src = p.img2; img2.alt = ''; img2.hidden = false; }
+  else { img2.removeAttribute('src'); img2.hidden = true; }
+  $('#panel-kick').textContent = 'Project ' + p.n;
   $('#panel-cat').textContent = p.cat;
-  $('#panel-cat2').textContent = p.cat;
-  $('#panel-count').textContent = `${p.n} / 08`;
   $('#panel-num').textContent = p.n;
+  $('#panel-bar-name').textContent = p.name;
+  $('#panel-scope').textContent = p.scope.split(' \u00b7 ')[0] + ' \u2014 ' + p.type.split(' \u00b7 ')[0];
   $('#panel-name').textContent = p.name;
   $('#panel-script').textContent = p.script;
   $('#panel-idea').textContent = p.idea;
@@ -176,6 +191,8 @@ function fillPanel(i) {
   $('#panel-tools').innerHTML = p.tools
     .map(t => `<div class="tool"><div class="ic">${t}</div><div class="nm">${t === 'Ai' ? 'Illustrator' : 'Photoshop'}</div></div>`)
     .join('');
+  $('#panel-next-name').textContent = projects[(i + 1) % projects.length].name;
+  $('.detail').scrollTop = 0;
 }
 
 function openPanel(i) {
@@ -184,7 +201,8 @@ function openPanel(i) {
   panel.classList.add('is-open');
   panel.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
-  $('#panel-close').focus({ preventScroll: true });
+  panel.setAttribute('tabindex', '-1');
+  panel.focus({ preventScroll: true });
 }
 function closePanel() {
   panel.classList.remove('is-open');
