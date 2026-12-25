@@ -204,13 +204,18 @@ function homeView() {
   <!-- SUMMARY -->
   <section class="summary" id="summary">
     <div class="wrap sum-grid reveal">
-      <div class="sum-label">Summary</div>
-      <div>
-        <p class="sum-lead">I'm Hassan Aboelnour, a graphic designer based in Egypt. I design brand identities, social media, menus and outdoor work for restaurants, cafés and local brands.</p>
+      <div class="sum-copy">
+        <div class="sum-label">Summary</div>
+        <h2 class="sum-name">Hassan Aboelnour</h2>
+        <div class="sum-title">Graphic Designer</div>
+        <p class="sum-lead">I'm a graphic designer with nearly four years in social media design and branding. I build bold, eye-catching visuals with a blend of vintage charm and modern elegance.</p>
+        <p class="sum-lead">I've worked with local and international clients, including Wood‑B, a brand I co-founded, C‑Empire Business Solutions and two companies in Germany. I'm happiest working with restaurants and cafés, and I bring speed, elegance and strong organization to every project.</p>
+        <p class="sum-lead">I believe in designs that don't just get noticed. They make an impact.</p>
         <ul class="sum-disc">
           <li>Branding</li><li>Social media</li><li>Menus</li><li>Outdoors</li>
         </ul>
       </div>
+      <figure class="sum-photo"><img src="assets/img/portrait.jpg" alt="Hassan Aboelnour, graphic designer"></figure>
     </div>
   </section>
 
