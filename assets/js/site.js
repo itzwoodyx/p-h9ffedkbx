@@ -331,15 +331,21 @@ function sectionView(sec) {
 
 /* ---------------- project (client) page ---------------- */
 function projectView(sec, p) {
+  const idx = sec.projects.findIndex(x => x.id === p.id);
   const plates = p.pages.map((n, i) => `
-    <figure class="plate reveal">
-      <img src="${plate(n)}" alt="${esc(p.name)} — plate ${i + 1}"${STILL ? '' : ' loading="lazy" decoding="async"'}>
-      <figcaption><b>${esc(p.name)}</b><span>${String(i + 1).padStart(2, '0')} / ${String(p.pages.length).padStart(2, '0')}</span></figcaption>
+    <figure class="plate reveal" style="--d:${Math.min(i, 6) * 70}ms">
+      <div class="plate-frame">
+        <img src="${plate(n)}" alt="${esc(p.name)} — plate ${i + 1}"${STILL ? '' : ' loading="lazy" decoding="async"'}>
+      </div>
+      <figcaption>
+        <b>Plate ${String(i + 1).padStart(2, '0')}</b>
+        <span class="plate-cap">${esc(p.name)} · ${esc(p.scope)}</span>
+        <span>${String(i + 1).padStart(2, '0')} / ${String(p.pages.length).padStart(2, '0')}</span>
+      </figcaption>
     </figure>`).join('');
 
-  const i = sec.projects.findIndex(x => x.id === p.id);
-  const prev = sec.projects[(i - 1 + sec.projects.length) % sec.projects.length];
-  const next = sec.projects[(i + 1) % sec.projects.length];
+  const prev = sec.projects[(idx - 1 + sec.projects.length) % sec.projects.length];
+  const next = sec.projects[(idx + 1) % sec.projects.length];
 
   return `
   <section class="page projpage">
@@ -352,7 +358,10 @@ function projectView(sec, p) {
         <div class="phead-row">
           <span class="phead-sec">${sec.num} · ${sec.title}</span>
           <img class="phead-mark" src="assets/img/monogram.png" alt="">
-          <span class="badges">${p.tools.map(t => `<b>${t}</b>`).join('')}</span>
+          <span class="phead-right">
+            <span class="phead-idx">${String(idx + 1).padStart(2, '0')} <em>/</em> ${String(sec.projects.length).padStart(2, '0')}</span>
+            <span class="badges">${p.tools.map(t => `<b>${t}</b>`).join('')}</span>
+          </span>
         </div>
 
         <div class="pkick reveal">
@@ -373,6 +382,11 @@ function projectView(sec, p) {
           <div><dt>Tools</dt><dd>${p.tools.map(toolName).join(' · ')}</dd></div>
         </dl>
       </header>
+
+      <div class="platebar reveal">
+        <span>Selected plates</span>
+        <span>01 &mdash; ${String(p.pages.length).padStart(2, '0')}</span>
+      </div>
 
       <div class="plates">${plates}</div>
 
