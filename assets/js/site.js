@@ -15,12 +15,12 @@ const cover = slug => `assets/img/covers2/${slug}.jpg`;
 
 const SECTIONS = [
   {
-    id: 'branding', num: '01', title: 'Branding', script: 'identities',
+    id: 'branding', num: '01', title: 'Branding', script: 'identities', layout: 'plates',
     blurb: 'Marks, palettes and packaging, built from the ground up.',
     projects: [
       { id: 'wood-b', name: 'Wood-B : Together', script: 'local brand', slug: 'wood-b',
         sector: 'Lifestyle · phone cases and accessories',
-        scope: 'Identity · Packaging · Social', tools: ['Ai', 'Ps'], pages: [5, 29, 30] },
+        scope: 'Identity · Packaging', tools: ['Ai', 'Ps'], pages: [5] },
       { id: 'woodys', name: "Woody's", script: 'tech & gaming', slug: 'woodys',
         sector: 'Tech and gaming retail',
         scope: 'Identity · Product art', tools: ['Ai', 'Ps'], pages: [6] },
@@ -33,72 +33,70 @@ const SECTIONS = [
     ]
   },
   {
-    id: 'campaigns', num: '02', title: 'Campaigns', script: 'campaigns',
-    blurb: 'Seasonal pushes and product campaigns, art-directed end to end.',
-    projects: [
-      { id: 'two-world', name: '2 World', script: 'world cup 2026', slug: 'two-world',
-        sector: 'Restaurant · World Cup 2026 campaign',
-        scope: 'Campaign · Social', tools: ['Ai', 'Ps'], pages: [9] }
-    ]
-  },
-  {
-    id: 'social', num: '03', title: 'Social Media', script: 'social media',
-    blurb: 'Feeds, post systems and templates for food, drink and retail brands.',
+    id: 'social', num: '02', title: 'Social Media', script: 'social media', layout: 'grid',
+    blurb: 'Feeds, post systems and templates, client by client.',
     projects: [
       { id: 'crepe', name: 'The Crepe Company', script: 'restaurant', slug: 'crepe',
-        sector: 'Restaurant · crepes and pizza',
-        scope: 'Social system · Feed', tools: ['Ai', 'Ps'], pages: [10, 11, 12, 13, 14] },
+        sector: 'Restaurant · crepes and pizza', scope: 'Social system · Feed',
+        tools: ['Ai', 'Ps'], pages: [11, 12, 13, 14] },
       { id: 'the-bun', name: 'The Bun', script: 'burgers', slug: 'the-bun',
-        sector: 'Burger restaurant',
-        scope: 'Social system · Feed', tools: ['Ai', 'Ps'], pages: [15, 16, 17, 18] },
+        sector: 'Burger restaurant', scope: 'Social system · Feed',
+        tools: ['Ai', 'Ps'], pages: [15, 16, 17, 18] },
       { id: 'banino', name: 'Banino', script: 'food', slug: 'banino',
-        sector: 'Food brand · tacos and loaded fries',
-        scope: 'Social system · Feed', tools: ['Ai', 'Ps'], pages: [19, 20, 21] },
+        sector: 'Food brand · tacos and loaded fries', scope: 'Social system · Feed',
+        tools: ['Ai', 'Ps'], pages: [19, 20, 21] },
       { id: 'crave', name: 'Crave', script: 'café', slug: 'crave',
-        sector: 'Café',
-        scope: 'Social system · Feed', tools: ['Ai', 'Ps'], pages: [22, 23] },
+        sector: 'Café', scope: 'Social system · Feed',
+        tools: ['Ai', 'Ps'], pages: [22, 23] },
       { id: 'koffee-rise', name: 'Koffee Rise', script: 'café', slug: 'koffee-rise',
-        sector: 'Café',
-        scope: 'Social system · Feed', tools: ['Ai', 'Ps'], pages: [24] },
+        sector: 'Café', scope: 'Social system · Feed',
+        tools: ['Ai', 'Ps'], pages: [24] },
       { id: 'half-million', name: 'Half Million', script: 'perfume', slug: 'half-million',
-        sector: 'Perfume',
-        scope: 'Social system · Feed', tools: ['Ai', 'Ps'], pages: [25, 26, 27] },
+        sector: 'Perfume', scope: 'Social system · Feed',
+        tools: ['Ai', 'Ps'], pages: [25, 26, 27] },
       { id: 'shiba-dental', name: 'Shiba Dental', script: 'clinic', slug: 'shiba-dental',
-        sector: 'Dental clinic',
-        scope: 'Social system · Feed', tools: ['Ai', 'Ps'], pages: [28] },
+        sector: 'Dental clinic', scope: 'Social system · Feed',
+        tools: ['Ai', 'Ps'], pages: [28] },
       { id: 'g-empire', name: 'G-Empire', script: 'retail', slug: 'g-empire',
-        sector: 'Retail brand',
-        scope: 'Social system · Feed', tools: ['Ai', 'Ps'], pages: [30] }
+        sector: 'Retail brand · business solutions', scope: 'Social system · Feed',
+        tools: ['Ai', 'Ps'], pages: [31] },
+      { id: 'wood-b-social', name: 'Wood-B : Together', script: 'local brand', slug: 'wood-b',
+        sector: 'Lifestyle · phone cases and accessories', scope: 'Social system · Feed',
+        tools: ['Ai', 'Ps'], pages: [29, 30] },
+      { id: 'two-world', name: '2 World', script: 'world cup 2026', slug: 'two-world',
+        sector: 'Restaurant · World Cup 2026', scope: 'Campaign · Social',
+        tools: ['Ai', 'Ps'], pages: [],
+        campaigns: [{ name: 'World Cup 2026', pages: [9, 10] }] }
     ]
   },
   {
-    id: 'events', num: '04', title: 'Events', script: 'events',
+    id: 'menus', num: '03', title: 'Menus', script: 'print & digital', layout: 'plates',
+    blurb: 'Menus laid out to be read fast, in print and on the phone.',
+    projects: [
+      { id: 'crepe-menus', name: 'The Crepe Company', script: 'menus', slug: 'crepe',
+        sector: 'Restaurant · crepes and pizza', scope: 'Menu · Print',
+        tools: ['Ai', 'Ps'], pages: [33] },
+      { id: 'harrods', name: 'Harrods Pizza', script: 'menus', slug: 'harrods',
+        sector: 'Pizza restaurant · menu', scope: 'Menu · Print',
+        tools: ['Ai', 'Ps'], pages: [35] },
+      { id: 'la-rosetto', name: 'La Rosto', script: 'menus', slug: 'la-rosto',
+        sector: 'Pizza restaurant · menu', scope: 'Menu · Print',
+        tools: ['Ai', 'Ps'], pages: [36] },
+      { id: 'pizza-pino', name: 'Pizza Pino', script: 'menus', slug: 'pizza-pino',
+        sector: 'Pizza restaurant · menu', scope: 'Menu · Print',
+        tools: ['Ai', 'Ps'], pages: [37] }
+    ]
+  },
+  {
+    id: 'outdoors', num: '04', title: 'Outdoors', script: 'on the street', layout: 'plates',
     blurb: 'Work made for the street, the branch and the launch.',
     projects: [
-      { id: 'ev-chicken', name: 'Chicken & Cheese', script: 'outdoor', slug: 'ev-chicken',
-        sector: 'Crepe Company · product outdoor',
-        scope: 'Outdoor · Poster', tools: ['Ai', 'Ps'], pages: [31] },
-      { id: 'ev-shorouk', name: 'Shorouk', script: 'branch launch', slug: 'ev-shorouk',
-        sector: 'Branch launch · outdoor banner',
-        scope: 'Launch · Outdoor', tools: ['Ai', 'Ps'], pages: [32] },
-      { id: 'ev-posters', name: 'Crepe Company Posters', script: 'in the street', slug: 'ev-posters',
-        sector: 'Poster set · street',
-        scope: 'Outdoor · Poster set', tools: ['Ai', 'Ps'], pages: [33, 34] }
-    ]
-  },
-  {
-    id: 'menus', num: '05', title: 'Menus', script: 'menus',
-    blurb: 'Printed and digital menus, laid out to be read fast.',
-    projects: [
-      { id: 'harrods', name: 'Harrods Pizza', script: 'menus', slug: 'harrods',
-        sector: 'Pizza restaurant · menu',
-        scope: 'Menu · Print', tools: ['Ai', 'Ps'], pages: [35] },
-      { id: 'la-rosto', name: 'La Rosto', script: 'menus', slug: 'la-rosto',
-        sector: 'Restaurant · menu',
-        scope: 'Menu · Print', tools: ['Ai', 'Ps'], pages: [36] },
-      { id: 'pizza-pino', name: 'Pizza Pino', script: 'menus', slug: 'pizza-pino',
-        sector: 'Pizza restaurant · menu',
-        scope: 'Menu · Print', tools: ['Ai', 'Ps'], pages: [37] }
+      { id: 'chicken-cheese', name: 'Chicken & Cheese', script: 'outdoor', slug: 'ev-chicken',
+        sector: 'Restaurant · outdoor campaign', scope: 'Outdoor · Poster',
+        tools: ['Ai', 'Ps'], pages: [32] },
+      { id: 'crepe-outdoor', name: 'The Crepe Company', script: 'shop front', slug: 'crepe',
+        sector: 'Restaurant · branch launch', scope: 'Outdoor · Signage',
+        tools: ['Ai', 'Ps'], pages: [34] }
     ]
   }
 ];
@@ -110,12 +108,9 @@ const findProj = (secId, pid) => {
   return s ? { sec: s, proj: s.projects.find(p => p.id === pid) } : {};
 };
 
-/* the eight pieces that open the site */
-const SELECTED = ['wood-b', 'salint', 'two-world', 'crepe', 'the-bun', 'ev-shorouk', 'harrods', 'half-million'];
-
 const CLIENTS = ['Wood-B', "Woody's", 'Elghrabawy', 'Salint Games', '2 World', 'The Crepe Company',
   'The Bun', 'Banino', 'Crave', 'Koffee Rise', 'Half Million', 'Shiba Dental', 'G-Empire',
-  'Harrods Pizza', 'La Rosto', 'Pizza Pino', 'Shorouk'];
+  'Harrods Pizza', 'La Rosto', 'Pizza Pino', 'Chicken & Cheese'];
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -125,6 +120,7 @@ const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const view = $('#view');
 const toolName = t => (t === 'Ai' ? 'Illustrator' : 'Photoshop');
+const countOf = p => (p.pages || []).length + (p.campaigns || []).reduce((n, c) => n + c.pages.length, 0);
 
 /* ---------------- nav ---------------- */
 $('#navlinks').innerHTML = SECTIONS.map(s =>
@@ -133,17 +129,6 @@ $('#navlinks').innerHTML = SECTIONS.map(s =>
 
 /* ---------------- home ---------------- */
 function homeView() {
-  const tiles = SELECTED.map((id, i) => {
-    const p = ALL.find(x => x.id === id);
-    return `<a class="tile t-${'abcdefgh'[i]}" href="#/work/${p.sec.id}/${p.id}" data-cat="${p.sec.title}"
-       aria-label="${esc(p.name)} — ${esc(p.sec.title)}">
-      <img src="${cover(p.slug)}" alt=""${STILL ? '' : ' loading="lazy" decoding="async"'}>
-      <span class="scrim"></span>
-      <span class="tile-num">${p.sec.num}</span>
-      <span class="tile-cap"><b>${esc(p.name)}</b><em>${esc(p.sec.title)}</em></span>
-    </a>`;
-  }).join('');
-
   const strip = SECTIONS.map(s => `
     <a class="seccard" href="#/work/${s.id}">
       <span class="seccard-n">${s.num}</span>
@@ -191,78 +176,19 @@ function homeView() {
     </div>
   </section>
 
-  <!-- SELECTED WORK -->
-  <section class="work" id="work">
-    <div class="eyebrow reveal"><b>01</b><i></i>Selected work</div>
-    <div class="work-top">
-      <div class="title title-work reveal">
-        <span class="script">selected</span>
-        <h2 class="word display">Work</h2>
-      </div>
-      <div class="work-meta reveal">
-        <div class="count"><b>19</b> <span>/ Projects</span></div>
-        <div class="cats">Branding · Campaigns · Social · Events · Menus</div>
-        <p class="lead">Five sections, one system: black, white and red.</p>
-      </div>
-    </div>
-    <div class="filters reveal" role="group" aria-label="Filter work by section">
-      <button class="chip is-on" data-filter="all">All <em>08</em></button>
-      ${SECTIONS.map(s => `<button class="chip" data-filter="${s.title}">${s.title} <em>${s.projects.length}</em></button>`).join('')}
-    </div>
-    <div class="bento" id="bento">${tiles}
-      <a class="cta" href="#sections">
-        <div class="k">Five sections</div>
-        <div class="t">Enter a section</div>
-        <div class="a"><i></i>Browse</div>
-        <svg width="200" height="200" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-          <circle cx="100" cy="100" r="60" stroke="#F9272C" stroke-opacity=".35"/>
-          <circle cx="100" cy="100" r="80" stroke="#F9272C" stroke-opacity=".22"/>
-          <circle cx="100" cy="100" r="98" stroke="#F9272C" stroke-opacity=".12"/>
-        </svg>
-      </a>
-    </div>
-  </section>
-
   <!-- SECTIONS -->
   <section class="sections" id="sections">
-    <div class="eyebrow reveal"><b>02</b><i></i>Sections</div>
+    <div class="eyebrow reveal"><b>01</b><i></i>Sections</div>
     <div class="sec-top reveal">
       <h2 class="display h2-lg">Enter a<br>section</h2>
-      <p class="sec-lead">Every section is its own page: the clients in it, then each client's complete work.</p>
+      <p class="sec-lead">Four sections, each its own page: the clients in it, then each client's own work.</p>
     </div>
     <div class="seclist reveal">${strip}</div>
   </section>
 
-  <!-- ABOUT -->
-  <section class="about" id="about">
-    <div class="eyebrow reveal"><b>03</b><i></i>About</div>
-    <div class="about-grid">
-      <div class="title-block reveal">
-        <div class="title">
-          <span class="script">with intent</span>
-          <h2 class="word display">Design</h2>
-        </div>
-      </div>
-      <div class="about-copy">
-        <p class="lead reveal">I'm Hassan Aboelnour, a graphic designer working across brand identity, campaigns, social media and menu design. Most of my work is for food and drink brands in Egypt.</p>
-        <p class="reveal">I start from the mark and build outward — a palette, a type pairing, a grid, a photo language — until the same idea survives on a menu, a post and a box.</p>
-        <ul class="disciplines reveal">
-          <li><span>Brand identity</span><em>Marks, systems, packaging</em></li>
-          <li><span>Campaigns</span><em>Seasonal and product pushes</em></li>
-          <li><span>Social media</span><em>Feeds, campaigns, templates</em></li>
-          <li><span>Menus</span><em>Print, layout, ordering</em></li>
-        </ul>
-        <dl class="facts reveal">
-          <div><dt>Tools</dt><dd>Adobe Illustrator · Adobe Photoshop</dd></div>
-          <div><dt>Elsewhere</dt><dd><a href="https://www.behance.net/itzwo_ody" target="_blank" rel="noopener">Behance</a></dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
   <!-- CONTACT -->
   <section class="contact" id="contact">
-    <div class="eyebrow reveal"><b>04</b><i></i>Contact</div>
+    <div class="eyebrow reveal"><b>02</b><i></i>Contact</div>
     <div class="contact-inner reveal">
       <div class="title title-center">
         <span class="script">let's talk</span>
@@ -290,7 +216,7 @@ function sectionView(sec) {
         <b>${esc(p.name)}</b>
         <em class="script">${esc(p.script)}</em>
       </span>
-      <span class="prow-meta">${esc(p.scope)}<br><span>${p.pages.length} ${p.pages.length === 1 ? 'plate' : 'plates'} · ${p.tools.join(' ')}</span></span>
+      <span class="prow-meta">${esc(p.scope)}<br><span>${countOf(p)} ${sec.layout === 'grid' ? (countOf(p) === 1 ? 'design' : 'designs') : (countOf(p) === 1 ? 'plate' : 'plates')} · ${p.tools.join(' ')}</span></span>
       <span class="prow-go">Open<i></i></span>
     </a>`).join('');
 
@@ -401,6 +327,134 @@ function projectView(sec, p) {
   </section>`;
 }
 
+/* ---------------- social client page (plain grid) ---------------- */
+function designTiles(sec, p, pages, offset) {
+  return pages.map((n, i) => `
+    <a class="gtile" href="#/work/${sec.id}/${p.id}/${n}" style="--d:${Math.min(i, 9) * 45}ms"
+       aria-label="${esc(p.name)} — design ${offset + i + 1}">
+      <img src="${plate(n)}" alt="${esc(p.name)} — design ${offset + i + 1}"${STILL ? '' : ' loading="lazy" decoding="async"'}>
+      <span class="gtile-ov"><span>Open design<i></i></span></span>
+    </a>`).join('');
+}
+
+function socialView(sec, p) {
+  const groups = [];
+  if (p.pages.length) groups.push({ name: null, pages: p.pages });
+  (p.campaigns || []).forEach(c => groups.push({ name: c.name, pages: c.pages }));
+
+  const total = groups.reduce((n, g) => n + g.pages.length, 0);
+  let offset = 0;
+  const body = groups.map(g => {
+    const grid = `<div class="ggrid${g.name ? ' ggrid-camp' : ''} reveal">${designTiles(sec, p, g.pages, offset)}</div>`;
+    offset += g.pages.length;
+    if (!g.name) return grid;
+    return `
+      <div class="gcamp reveal">
+        <span class="gcamp-k">Campaign</span>
+        <b class="gcamp-n">${esc(g.name)}</b>
+        <i></i>
+        <span class="gcamp-c">${g.pages.length} ${g.pages.length === 1 ? 'design' : 'designs'}</span>
+      </div>${grid}`;
+  }).join('');
+
+  const i = sec.projects.findIndex(x => x.id === p.id);
+  const prev = sec.projects[(i - 1 + sec.projects.length) % sec.projects.length];
+  const next = sec.projects[(i + 1) % sec.projects.length];
+
+  return `
+  <section class="page socialpage">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="#/">Home</a><i>/</i><a href="#/work/${sec.id}">${sec.title}</a><i>/</i><span>${esc(p.name)}</span>
+      </nav>
+
+      <header class="shead">
+        <div class="shead-grid">
+          <span class="shead-logo reveal"><img src="${cover(p.slug)}" alt="${esc(p.name)}"></span>
+          <div class="shead-id">
+            <span class="shead-k reveal">${sec.num} · ${sec.title}</span>
+            <h1 class="display reveal">${esc(p.name)}</h1>
+            <span class="script shead-script reveal">${esc(p.script)}</span>
+          </div>
+          <dl class="shead-meta reveal">
+            <div><dt>Sector</dt><dd>${esc(p.sector)}</dd></div>
+            <div><dt>Scope</dt><dd>${esc(p.scope)}</dd></div>
+            <div><dt>Designs</dt><dd>${String(total).padStart(2, '0')}</dd></div>
+            <div><dt>Tools</dt><dd>${p.tools.map(toolName).join(' · ')}</dd></div>
+          </dl>
+        </div>
+      </header>
+
+      <div class="gbar reveal">
+        <span>The feed</span>
+        <span>${String(total).padStart(2, '0')} designs</span>
+      </div>
+
+      ${body}
+
+      <div class="pagefoot reveal">
+        <a class="backlink" href="#/work/${sec.id}">Back to ${sec.title}<i></i></a>
+        <div class="siblings">
+          <a href="#/work/${sec.id}/${prev.id}"><span>Previous</span><b>${esc(prev.name)}</b></a>
+          <a href="#/work/${sec.id}/${next.id}"><span>Next</span><b>${esc(next.name)}</b></a>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ---------------- one design (case study) ---------------- */
+function designView(sec, p, n) {
+  const pages = (p.pages || []).concat(...(p.campaigns || []).map(c => c.pages));
+  const idx = pages.indexOf(Number(n));
+  if (idx < 0) return socialView(sec, p);
+  const num = pages[idx];
+  const prevN = pages[(idx - 1 + pages.length) % pages.length];
+  const nextN = pages[(idx + 1) % pages.length];
+
+  return `
+  <section class="page designpage">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="#/">Home</a><i>/</i><a href="#/work/${sec.id}">${sec.title}</a><i>/</i>
+        <a href="#/work/${sec.id}/${p.id}">${esc(p.name)}</a><i>/</i><span>Design ${String(idx + 1).padStart(2, '0')}</span>
+      </nav>
+
+      <header class="dhead">
+        <div class="phead-row">
+          <span class="phead-sec">${sec.num} · ${sec.title}</span>
+          <img class="phead-mark" src="assets/img/monogram.png" alt="">
+          <span class="phead-right">
+            <span class="phead-idx">${String(idx + 1).padStart(2, '0')} <em>/</em> ${String(pages.length).padStart(2, '0')}</span>
+            <span class="badges">${p.tools.map(t => `<b>${t}</b>`).join('')}</span>
+          </span>
+        </div>
+        <div class="ptitle">
+          <h1 class="display">${esc(p.name)}</h1>
+          <span class="script ptitle-script">design ${String(idx + 1).padStart(2, '0')}</span>
+        </div>
+      </header>
+
+      <figure class="design-full reveal">
+        <img src="${plate(num)}" alt="${esc(p.name)} — design ${idx + 1}">
+        <figcaption>
+          <b>${esc(p.name)}</b>
+          <span>${esc(p.scope)}</span>
+          <span>${String(idx + 1).padStart(2, '0')} / ${String(pages.length).padStart(2, '0')}</span>
+        </figcaption>
+      </figure>
+
+      <div class="pagefoot reveal">
+        <a class="backlink" href="#/work/${sec.id}/${p.id}">Back to the feed<i></i></a>
+        <div class="siblings">
+          <a href="#/work/${sec.id}/${p.id}/${prevN}"><span>Previous</span><b>Design ${String((idx - 1 + pages.length) % pages.length + 1).padStart(2, '0')}</b></a>
+          <a href="#/work/${sec.id}/${p.id}/${nextN}"><span>Next</span><b>Design ${String((idx + 1) % pages.length + 1).padStart(2, '0')}</b></a>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
 /* ---------------- contact page ---------------- */
 function contactView() {
   return `
@@ -443,7 +497,12 @@ function route() {
     sec = findSec(path[1]);
     if (path[2]) {
       const found = findProj(path[1], path[2]);
-      if (found.proj) { proj = found.proj; html = projectView(sec, proj); }
+      if (found.proj) {
+        proj = found.proj;
+        html = path[3]
+          ? designView(sec, proj, path[3])
+          : (sec.layout === 'grid' ? socialView(sec, proj) : projectView(sec, proj));
+      }
     }
     if (!html) html = sectionView(sec);
   } else if (path[0] === 'contact') {
