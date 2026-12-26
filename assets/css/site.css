@@ -5,8 +5,8 @@
    red script crossing them, hairline kickers, red section numerals.
    ============================================================ */
 
-@font-face{font-family:'Script';src:url('../fonts/script.ttf') format('truetype');font-weight:400;font-display:swap}
-@font-face{font-family:'Mont';src:url('../fonts/mont.ttf') format('truetype');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Script';src:url('../../fonts/script.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Mont';src:url('../../fonts/mont.ttf') format('truetype');font-weight:100 900;font-display:swap}
 
 :root{
   --ink:#0C0C0C;
