@@ -202,15 +202,18 @@ function homeView() {
     <a class="folder closed f${4 - i}" href="#/work/${s.id}">
       <span class="ftab ${tabPos[i]}"><b>${s.num}</b>${s.title}</span>
     </a>`).join('');
-  // the panel is the heading, the kicker and the copy only: no client cells and
-  // no count, so it never singles out one client or disagrees with the strip
+  // the panel carries no client names: the row stays but empty, and the corner
+  // reads a fixed 99+ CLIENTS, so it reads as scale rather than a tally of what
+  // happens to be listed
   const strip = `
     ${closedRows}
     <a class="folder open f1" href="#/work/${openSec.id}">
       <span class="ftab left"><b>${openSec.num}</b>${openSec.title}</span>
       <span class="fcontents">
         <span class="fmeta"><b>${openSec.num}</b><em>${esc(openSec.script)}</em></span>
+        <span class="fcount">99+ clients</span>
         <span class="ftitle">${esc(openSec.blurb)}</span>
+        <span class="flist" style="--n:4"></span>
       </span>
     </a>`;
 

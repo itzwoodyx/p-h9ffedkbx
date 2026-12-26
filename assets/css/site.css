@@ -347,6 +347,10 @@ ul{list-style:none}
 .fmeta b{font-weight:800;font-size:11px;letter-spacing:.1em;color:#fff;line-height:1.6}
 .fmeta em{font-style:normal;font-family:'Antro','Script',cursive;font-size:21px;line-height:1;letter-spacing:0;text-transform:none;color:#fff;margin-top:-2px}
 .ftitle{grid-column:1/-1;margin:clamp(4px,.8vw,12px) 0 0;font-weight:800;font-size:clamp(21px,2.5vw,36px);line-height:1.12;letter-spacing:-.01em;max-width:24ch}
+.fcount{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.66);text-align:right;white-space:nowrap}
+.flist{grid-column:1/-1;margin-top:clamp(10px,1.4vw,18px);display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:clamp(14px,1.8vw,26px)}
+/* the row is kept in the panel but carries no names, so it must not leave a gap */
+.flist:empty{display:none}
 
 @media(max-width:860px){
   .deck{--band:42px;--tabh:28px}
@@ -362,6 +366,7 @@ ul{list-style:none}
   .fmeta{font-size:8.5px;letter-spacing:.14em;gap:8px}
   .fmeta b{font-size:8.5px}
   .fmeta em{font-size:15px}
+  .fcount{font-size:8.5px;letter-spacing:.14em}
   .ftitle{font-size:19px;line-height:1.16;max-width:none}
 }
 
@@ -564,9 +569,10 @@ a.plate .plate-frame{display:block}
 .js .deck.reveal.in .folder:nth-child(2){animation-delay:.16s}
 .js .deck.reveal.in .folder:nth-child(3){animation-delay:.27s}
 .js .deck.reveal.in .folder:nth-child(4){animation-delay:.38s}
-.js .deck.reveal .fmeta,.js .deck.reveal .ftitle{opacity:0;translate:0 22px}
-.js .deck.reveal.in .fmeta,.js .deck.reveal.in .ftitle{animation:rvRise .8s cubic-bezier(.19,1,.22,1) both}
+.js .deck.reveal .fmeta,.js .deck.reveal .fcount,.js .deck.reveal .ftitle{opacity:0;translate:0 22px}
+.js .deck.reveal.in .fmeta,.js .deck.reveal.in .fcount,.js .deck.reveal.in .ftitle{animation:rvRise .8s cubic-bezier(.19,1,.22,1) both}
 .js .deck.reveal.in .fmeta{animation-delay:.58s}
+.js .deck.reveal.in .fcount{animation-delay:.64s}
 .js .deck.reveal.in .ftitle{animation-delay:.70s}
 
 @keyframes rvRise{from{opacity:0;translate:0 30px}to{opacity:1;translate:0 0}}
