@@ -489,7 +489,7 @@ function homeView() {
 /* ---------------- section page ---------------- */
 function sectionView(sec) {
   const rows = sec.projects.map((p, i) => `
-    <a class="prow" href="#/work/${sec.id}/${p.id}">
+    <a class="prow reveal" style="--d:${(i % 3) * 60}ms" href="#/work/${sec.id}/${p.id}">
       <span class="prow-n">${String(i + 1).padStart(2, '0')}</span>
       <span class="prow-thumb${p.logo ? ' prow-mark' : ''}">${p.logo
         ? `<i class="pmark" role="img" aria-label="${esc(p.name)} logo" style="${logoSize2(p, 11000, 176, 116, 11000, 280, 100)};-webkit-mask-image:url(${p.logo});mask-image:url(${p.logo})"></i>`
@@ -521,7 +521,7 @@ function sectionView(sec) {
         </div>
       </header>
 
-      <div class="plist rv-stagger">${rows}</div>
+      <div class="plist">${rows}</div>
 
       <div class="pagefoot reveal">
         <a class="backlink" href="#/">All sections<i></i></a>
@@ -609,7 +609,7 @@ function projectView(sec, p) {
 /* ---------------- social client page (plain grid) ---------------- */
 function designTiles(sec, p, pages, offset) {
   return pages.map((n, i) => `
-    <a class="gtile" href="#/work/${sec.id}/${p.id}/${n}"
+    <a class="gtile reveal" style="--d:${(i % 4) * 70}ms" href="#/work/${sec.id}/${p.id}/${n}"
        aria-label="${esc(p.name)} — design ${offset + i + 1}">
       <img src="${srcOf(p, n)}" alt="${esc(p.name)} — design ${offset + i + 1}"${STILL ? '' : ' loading="lazy" decoding="async"'}>
       <span class="gtile-ov"><span>Open design<i></i></span></span>
@@ -624,7 +624,7 @@ function socialView(sec, p) {
   const total = groups.reduce((n, g) => n + g.pages.length, 0);
   let offset = 0;
   const body = groups.map(g => {
-    const grid = `<div class="ggrid${g.name ? ' ggrid-camp' : ''} rv-stagger">${designTiles(sec, p, g.pages, offset)}</div>`;
+    const grid = `<div class="ggrid${g.name ? ' ggrid-camp' : ''}">${designTiles(sec, p, g.pages, offset)}</div>`;
     offset += g.pages.length;
     if (!g.name) return grid;
     return `
