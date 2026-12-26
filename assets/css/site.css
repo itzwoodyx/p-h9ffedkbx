@@ -16,7 +16,8 @@
   --fg-2:#A8A6A2;
   --fg-3:#6E6C69;
   --line:rgba(255,255,255,.10);
-  --line-2:rgba(255,255,255,.055);
+  --line-2:rgba(255,255,255,.075);
+  --grid:.3;                 /* one dial for the page grid, behind everything */
   --r1:#F9272C;
   --r2:#DC0000;
   --r3:#9F0202;
@@ -52,7 +53,7 @@ ul{list-style:none}
   background-image:url('../img/grain.png');background-size:180px 180px;
 }
 .gridlines{
-  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.6;
+  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:var(--grid);
   background-image:
     linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),
     linear-gradient(0deg,rgba(255,255,255,.05) 1px,transparent 1px);
