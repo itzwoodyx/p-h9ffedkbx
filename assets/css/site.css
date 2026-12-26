@@ -7,6 +7,8 @@
 
 @font-face{font-family:'Script';src:url('../fonts/script.ttf') format('truetype');font-weight:400;font-display:swap}
 @font-face{font-family:'Mont';src:url('../fonts/mont.ttf') format('truetype');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Didone';src:url('../fonts/bodoni-moda.woff2') format('woff2');font-weight:400 900;font-display:swap}
+@font-face{font-family:'Antro';src:url('../fonts/antro-vectra.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 
 :root{
   --ink:#0C0C0C;
@@ -29,6 +31,9 @@
   --r-xl:34px;
   --ease:cubic-bezier(.22,.68,.16,1);
   --maxw:1680px;
+  --mk1:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20600%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cg%20transform%3D%27rotate%28-0.8%20300%2050%29%27%3E%3Cpath%20d%3D%27M1.5%2C17.5%20C43.6%2C17.5%2043.6%2C14.7%2085.7%2C14.7%20C128.6%2C14.7%20128.6%2C19.1%20171.4%2C19.1%20C214.3%2C19.1%20214.3%2C13.6%20257.1%2C13.6%20C300.0%2C13.6%20300.0%2C14.1%20342.9%2C14.1%20C385.7%2C14.1%20385.7%2C15.0%20428.6%2C15.0%20C471.4%2C15.0%20471.4%2C10.2%20514.3%2C10.2%20C556.1%2C10.2%20556.1%2C11.5%20598.0%2C11.5%20L593.0%2C89.5%20C553.6%2C89.5%20553.6%2C89.3%20514.3%2C89.3%20C471.4%2C89.3%20471.4%2C90.7%20428.6%2C90.7%20C385.7%2C90.7%20385.7%2C82.1%20342.9%2C82.1%20C300.0%2C82.1%20300.0%2C84.6%20257.1%2C84.6%20C214.3%2C84.6%20214.3%2C82.1%20171.4%2C82.1%20C128.6%2C82.1%20128.6%2C90.5%2085.7%2C90.5%20C46.9%2C90.5%2046.9%2C83.0%208.0%2C83.0%20Z%27%20fill%3D%27%23DC0000%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --mk2:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20600%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cg%20transform%3D%27rotate%280.6%20300%2050%29%27%3E%3Cpath%20d%3D%27M1.5%2C14.5%20C43.6%2C14.5%2043.6%2C9.1%2085.7%2C9.1%20C128.6%2C9.1%20128.6%2C15.1%20171.4%2C15.1%20C214.3%2C15.1%20214.3%2C8.5%20257.1%2C8.5%20C300.0%2C8.5%20300.0%2C11.1%20342.9%2C11.1%20C385.7%2C11.1%20385.7%2C9.1%20428.6%2C9.1%20C471.4%2C9.1%20471.4%2C10.0%20514.3%2C10.0%20C556.1%2C10.0%20556.1%2C8.5%20598.0%2C8.5%20L593.0%2C91.5%20C553.6%2C91.5%20553.6%2C90.3%20514.3%2C90.3%20C471.4%2C90.3%20471.4%2C87.0%20428.6%2C87.0%20C385.7%2C87.0%20385.7%2C95.0%20342.9%2C95.0%20C300.0%2C95.0%20300.0%2C87.2%20257.1%2C87.2%20C214.3%2C87.2%20214.3%2C85.7%20171.4%2C85.7%20C128.6%2C85.7%20128.6%2C88.3%2085.7%2C88.3%20C46.9%2C88.3%2046.9%2C85.0%208.0%2C85.0%20Z%27%20fill%3D%27%23DC0000%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --mk3:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20600%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cg%20transform%3D%27rotate%28-1.15%20300%2050%29%27%3E%3Cpath%20d%3D%27M1.5%2C19.5%20C43.6%2C19.5%2043.6%2C17.1%2085.7%2C17.1%20C128.6%2C17.1%20128.6%2C10.2%20171.4%2C10.2%20C214.3%2C10.2%20214.3%2C16.2%20257.1%2C16.2%20C300.0%2C16.2%20300.0%2C21.7%20342.9%2C21.7%20C385.7%2C21.7%20385.7%2C13.5%20428.6%2C13.5%20C471.4%2C13.5%20471.4%2C21.7%20514.3%2C21.7%20C556.1%2C21.7%20556.1%2C13.5%20598.0%2C13.5%20L593.0%2C86.5%20C553.6%2C86.5%20553.6%2C89.7%20514.3%2C89.7%20C471.4%2C89.7%20471.4%2C82.5%20428.6%2C82.5%20C385.7%2C82.5%20385.7%2C85.3%20342.9%2C85.3%20C300.0%2C85.3%20300.0%2C84.2%20257.1%2C84.2%20C214.3%2C84.2%20214.3%2C86.8%20171.4%2C86.8%20C128.6%2C86.8%20128.6%2C78.2%2085.7%2C78.2%20C46.9%2C78.2%2046.9%2C80.0%208.0%2C80.0%20Z%27%20fill%3D%27%23DC0000%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -782,30 +787,60 @@ html[data-rv="b"] .deck.reveal.in .fcell:nth-child(4){animation-delay:.75s}
 .sec-lead,.sum-lead{-webkit-font-smoothing:antialiased}
 
 /* ---------------- summary ---------------- */
-/* pulled up over the pinned entrance: the two are on screen together for the
-   whole hand-off, and the hero fades underneath this one */
-.summary{padding:clamp(72px,10vw,150px) var(--pad);max-width:var(--maxw);
-  margin:-90vh auto 0;position:relative;z-index:2}
+/* His comp, section for section: the name set in a Didone with the red script
+   riding on it, AKA : WOODY under it, then the copy in his own line breaks.
+   The key phrases are not coloured text: a red marker stroke is drawn behind
+   each one in turn as the copy comes into view, and it stays put. */
+.summary{position:relative;z-index:2;max-width:var(--maxw);margin:-90vh auto 0;
+  padding:clamp(56px,6.4vw,104px) var(--pad) clamp(44px,4.4vw,74px)}
 @media(max-width:760px){.summary{margin-top:-75vh}}
 @media(max-width:760px){.still .summary{margin-top:0}}
-.sum-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.78fr);gap:clamp(28px,5vw,80px);align-items:center;min-height:clamp(420px,64vh,720px)}
-.sum-copy{max-width:46ch}
-.sum-label{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:600;color:var(--fg-3);margin-bottom:clamp(16px,2vw,26px)}
-.sum-label::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--r1);flex:none}
-.sum-name{font-family:'Mont',system-ui,sans-serif;font-weight:800;font-size:clamp(34px,5vw,72px);line-height:.98;letter-spacing:-.03em;color:#fff;margin:0}
-.sum-title{font-size:clamp(14px,1.5vw,19px);font-weight:600;color:var(--r1);margin:14px 0 clamp(20px,2.6vw,32px)}
-.sum-lead{font-size:clamp(16.5px,1.5vw,20px);line-height:1.62;color:#E8E5E0;letter-spacing:-.005em;margin:0 0 14px}
-.sum-lead:last-of-type{color:#fff}
-.sum-photo{margin:0;position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:4/5}
-.sum-photo img{width:100%;height:100%;object-fit:cover;object-position:52% 18%;display:block}
-.sum-disc{margin:clamp(22px,2.8vw,34px) 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px 26px;font-size:14px;color:var(--fg-2)}
-.sum-disc li{display:flex;align-items:center;gap:10px}
-.sum-disc li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--r2);flex:none}
-@media(max-width:860px){
-  .sum-grid{grid-template-columns:1fr;gap:clamp(24px,5vw,34px);min-height:0}
+.sum-copy{position:relative;z-index:2;max-width:clamp(660px,56vw,940px)}
+
+/* the lockup */
+.sum-lock{--fs:clamp(31px,3.35vw,57px);position:relative;display:block;margin:0 0 clamp(20px,2.05vw,34px);
+  font-family:'Didone',Georgia,serif;font-weight:700;font-size:var(--fs);
+  font-variation-settings:'opsz' 20;
+  line-height:1.33;letter-spacing:0;color:#fff}
+.sum-l{display:block}
+.sum-aka{display:block;font-size:.445em;line-height:1;letter-spacing:.17em;margin-top:1.02em}
+.sum-sc{position:absolute;font-family:'Antro',cursive;font-style:normal;font-weight:400;
+  color:var(--r2);line-height:.72;white-space:nowrap;pointer-events:none}
+.sum-sc-1{left:calc(var(--fs) * 4.40);top:calc(var(--fs) * .44);font-size:calc(var(--fs) * .86)}
+.sum-sc-2{left:calc(var(--fs) * 4.70);top:calc(var(--fs) * .99);font-size:calc(var(--fs) * .74)}
+.sum-sc-3{left:calc(var(--fs) * 2.39);top:calc(var(--fs) * 2.25);font-size:calc(var(--fs) * .52)}
+
+/* the copy */
+.sum-label{font-family:'Didone',Georgia,serif;font-weight:700;font-size:clamp(15px,1.78vw,29px);
+  line-height:1;letter-spacing:.015em;color:var(--r2);margin:0 0 clamp(10px,1.05vw,17px)}
+.sum-p{font-size:clamp(12.8px,1.05vw,17px);line-height:1.78;color:var(--fg);letter-spacing:-.002em;margin:0}
+.sum-p+.sum-p{margin-top:1.79em}
+.sl{display:block;white-space:pre-wrap}
+
+/* the marker: a stroke drawn behind the words, revealed left to right once */
+.hl{background:none;color:inherit;position:relative;isolation:isolate;padding:0}
+.hl::before{content:'';position:absolute;z-index:-1;left:-.15em;right:-.12em;top:.02em;bottom:-.03em;
+  background-image:var(--mk,var(--mk1));background-repeat:no-repeat;background-position:0 50%;background-size:100% 100%;
+  clip-path:inset(0 100% 0 0);
+  transition:clip-path var(--dur,420ms) cubic-bezier(.4,.05,.2,1) var(--delay,0ms)}
+.hl.is-marked::before{clip-path:inset(0 0 0 0)}
+@media(prefers-reduced-motion:reduce){.hl::before{transition:none}}
+
+/* the figure: his character render, cut out and sitting on the page, with the
+   red arches coming out from behind it and the birthday mark beside the head */
+.sum-fig{position:absolute;top:0;right:0;bottom:0;width:min(48%,660px);pointer-events:none}
+.sum-char{position:absolute;right:0;bottom:-3%;height:88%;width:auto;max-width:none;display:block}
+.sum-arcs{position:absolute;right:42%;bottom:0;width:21vw;height:34vw;min-width:190px}
+.sum-bday{position:absolute;right:3%;top:44%;display:flex;flex-direction:column;align-items:center;gap:.4em;z-index:2}
+.sum-cake{width:clamp(38px,3.5vw,58px);height:auto;color:#fff;opacity:.92}
+.sum-date{font-family:'Didone',Georgia,serif;font-weight:700;font-size:clamp(17px,2.05vw,34px);
+  line-height:1;color:var(--r2);letter-spacing:0}
+@media(max-width:1200px){
   .sum-copy{max-width:none}
-  .sum-photo{order:-1;aspect-ratio:4/5;max-height:none}
-  .sum-photo img{object-position:52% 12%}
+  .sum-fig{position:relative;inset:auto;width:100%;height:min(58vw,460px);margin-top:clamp(24px,4vw,44px)}
+  .sum-char{height:100%;right:auto;left:50%;transform:translateX(-46%)}
+  .sum-arcs{right:auto;left:50%;transform:translateX(-96%)}
+  .sum-bday{right:auto;left:78%;top:34%}
 }
 
 /* ---------------- closing ---------------- */
