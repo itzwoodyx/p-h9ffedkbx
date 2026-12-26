@@ -188,8 +188,8 @@ ul{list-style:none}
   mask-image:linear-gradient(90deg,transparent 0,#000 11vw,#000 calc(100% - 11vw),transparent 100%);
 }
 .marquee + .marquee{margin-top:10px}
-.marquee-track{display:flex;align-items:center;width:max-content;animation:slide 38s linear infinite}
-.marquee-rev .marquee-track{animation-duration:48s;animation-direction:reverse}
+.marquee-track{display:flex;align-items:center;width:max-content;animation:slide 40.5s linear infinite}
+.marquee-rev .marquee-track{animation-duration:51.1s;animation-direction:reverse}
 .marquee:hover .marquee-track{animation-play-state:paused}
 .marquee-track span{
   position:relative;font-family:'Mont',system-ui,sans-serif;font-weight:800;
@@ -211,9 +211,9 @@ ul{list-style:none}
 .marquee-track .mq-logo{padding:0 clamp(22px,3vw,46px);font-size:0;line-height:0;opacity:1}
 .marquee-track .mq-logo::after{content:none}
 .mq-mark{
-  display:block;height:calc(var(--k,1) * clamp(20px,1.98vw,26px));
+  display:block;height:calc(var(--k,1) * clamp(23px,2.28vw,30px));
   width:auto;aspect-ratio:var(--ar);
-  max-width:clamp(96px,11vw,150px);max-height:clamp(30px,3.1vw,42px);min-height:16px;
+  max-width:clamp(110px,12.7vw,173px);max-height:clamp(35px,3.57vw,48px);min-height:18px;
   background-color:rgba(255,255,255,.82);
   -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
   -webkit-mask-position:center;mask-position:center;
