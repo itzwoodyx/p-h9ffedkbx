@@ -322,13 +322,16 @@ ul{list-style:none}
   /* --hide pushes the folder's own bottom edge well under the folder in front,
      so no bottom corner ever shows through as a step at the left edge: the
      folder simply sits behind, continuous. The next folder's top edge is where
-     it always was, because the extra height is taken back by the margin. */
-  --hide:24px;
-  height:calc(var(--band) + var(--ov) + var(--peek) + var(--hide));
-  top:calc(-1 * var(--peek));
-  margin-bottom:calc(-1 * (var(--peek) + var(--ov) + var(--hide)));
-  /* quick to answer the cursor, soft to settle: no snap, no overshoot */
-  transition:height .28s cubic-bezier(.2,.8,.2,1),top .28s cubic-bezier(.2,.8,.2,1),transform .3s cubic-bezier(.2,.8,.2,1);
+     it always was, because the extra height is taken back by the margin.
+     The box never changes size: the peek is a transform, so the lift is painted
+     on the compositor and starts on the first frame - no layout, no stall. */
+  --hide:40px;
+  height:calc(var(--band) + var(--ov) + var(--hide));
+  margin-bottom:calc(-1 * (var(--ov) + var(--hide)));
+  transform:translateY(0);
+  will-change:transform;
+  /* fast off the mark, soft into the stop: no hesitation, no overshoot */
+  transition:transform .28s cubic-bezier(.2,.85,.25,1);
 }
 .folder.closed .fcontents{
   opacity:0;pointer-events:none;
@@ -346,10 +349,12 @@ ul{list-style:none}
    front, so that edge stays whole. */
 .folder.closed .fmeta{white-space:nowrap;align-items:baseline}
 .folder.closed .ftitle,.folder.closed .fdesc{display:none}
-.f5{--c:#3A0000;z-index:0}
-.f4{--c:#5C0000;z-index:1}
-.f3{--c:#9F0202;z-index:2}
-.f2{--c:#DC0000;z-index:3}
+.f5{--c:#3A0000;--hr:#F9272C;z-index:0}
+.f4{--c:#5C0000;--hr:#F9272C;z-index:1}
+.f3{--c:#9F0202;--hr:#F9272C;z-index:2}
+/* 02's band is already the site red, so its word steps DOWN to the deep red -
+   one step is too close to read on that band */
+.f2{--c:#DC0000;--hr:#5C0000;z-index:3}
 .f1{--c:#F9272C;z-index:4}
 
 .ftab{
@@ -972,8 +977,12 @@ a.citem:hover svg{opacity:1}
    ============================================================ */
 @media (hover:hover) and (pointer:fine){
   /* a small peek: the band lifts a touch and the number + script word show */
-  .folder.closed:hover,.folder.closed:focus-visible{--peek:clamp(20px,2.7vw,34px)}
+  .folder.closed:hover,.folder.closed:focus-visible{--peek:clamp(24px,3.4vw,44px);transform:translateY(calc(-1 * var(--peek)))}
   .folder.closed:hover .fcontents,.folder.closed:focus-visible .fcontents{opacity:1;pointer-events:auto;transform:none}
+  /* the number and the script word answer the pointer, the same step the open
+     panel's row makes when it is hovered: white until the word itself is under
+     the cursor, then it steps to the shade that reads on that band */
+  .folder.closed .fmeta:hover b,.folder.closed .fmeta:hover em{color:var(--hr)}
 
   /* the base transition, so the return trip is as smooth as the arrival */
   .cv-job>b,.cv-job>span,.cv-job>em,.cv-plain li,.cv-label,
