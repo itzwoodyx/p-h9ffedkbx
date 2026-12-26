@@ -56,6 +56,11 @@ const logoSize2 = (p, area, maxW, maxH, mArea, mMaxW, mMaxH) => {
 const CREPE_SHOTS = Array.from({ length: 21 }, (_, i) => `assets/art/crepe/d${String(i + 1).padStart(2, '0')}.jpg`);
 const CREPE_PAGES = CREPE_SHOTS.map((_, i) => 101 + i);
 
+/* The client intro under the name. Hassan sends each client's own copy later; until
+   then every project carries the Crepe text as a placeholder, so the space is real.
+   Replacing one is a single string on that project. */
+const INTRO_PLACEHOLDER = "The Crepe Company is a proudly Egyptian brand specializing in fresh, fully-loaded crepes packed with endless sauces and rich fillings. From sweet to savory, and even their unique Pizza Crepe, every bite is crafted to impress. With years of experience in the industry, the brand has consistently maintained top quality and unforgettable flavors, setting a high standard in the market.";
+
 const SECTIONS = [
   {
     id: 'branding', num: '01', title: 'Branding', script: 'identities', layout: 'plates',
@@ -63,18 +68,22 @@ const SECTIONS = [
     desc: `Complete branding projects featuring creative concepts, distinctive logo designs, and thoughtfully crafted visual identities that build strong and memorable brands.`,
     projects: [
       { id: 'wood-b', name: 'Wood-B : Together', script: 'local brand', slug: 'wood-b', mark: 'wood-b',
-        sector: 'Lifestyle · phone cases and accessories',
+        sector: 'Lifestyle',
+        intro: INTRO_PLACEHOLDER,
         scope: 'Identity · Packaging', tools: ['Ai', 'Ps'], pages: [5],
         logo: 'assets/img/clients/wood-b.png' },
       { id: 'woodys', name: "Woody's", script: 'tech & gaming', slug: 'woodys',
         sector: 'Tech and gaming retail',
+        intro: INTRO_PLACEHOLDER,
         scope: 'Identity · Product art', tools: ['Ai', 'Ps'], pages: [6],
         logo: 'assets/img/woody-personal.png' },
       { id: 'elghrabawy', name: 'Elghrabawy', script: 'photography', slug: 'elghrabawy',
         sector: 'Commercial photography studio',
+        intro: INTRO_PLACEHOLDER,
         scope: 'Logo · Identity', tools: ['Ai', 'Ps'], pages: [7] },
       { id: 'salint', name: 'Salint Games', script: 'games', slug: 'salint',
         sector: 'Games studio',
+        intro: INTRO_PLACEHOLDER,
         scope: 'Logo · Identity', tools: ['Ai', 'Ps'], pages: [8] }
     ]
   },
@@ -90,42 +99,52 @@ const SECTIONS = [
     desc: `Social media visuals where every design reflects the brand’s personality and communicates its message clearly, creating engaging content that attracts attention and helps brands stand out online.`,
     projects: [
       { id: 'crepe', name: 'The Crepe Company', script: 'restaurant', slug: 'crepe',
-        sector: 'Restaurant · crepes and pizza', scope: 'Social system · Feed',
+        sector: 'Restaurant', scope: 'Social system · Feed',
+        intro: INTRO_PLACEHOLDER,
         tools: ['Ai', 'Ps'], pages: CREPE_PAGES, art: CREPE_SHOTS,
         logo: 'assets/img/clients/the-crepe-company.png' },
       { id: 'the-bun', name: 'The Bun', script: 'burgers', slug: 'the-bun',
-        sector: 'Burger restaurant', scope: 'Social system · Feed',
+        sector: 'Restaurant', scope: 'Social system · Feed',
+        intro: INTRO_PLACEHOLDER,
         tools: ['Ai', 'Ps'], pages: [15, 16, 17, 18],
         logo: 'assets/img/clients/the-bun.png' },
       { id: 'banino', name: 'Banino', script: 'food', slug: 'banino',
-        sector: 'Food brand · tacos and loaded fries', scope: 'Social system · Feed',
+        sector: 'Food brand', scope: 'Social system · Feed',
+        intro: INTRO_PLACEHOLDER,
         tools: ['Ai', 'Ps'], pages: [19, 20, 21],
         logo: 'assets/img/clients/banino.png' },
       { id: 'crave', name: 'Crave', script: 'café', slug: 'crave',
         sector: 'Café', scope: 'Social system · Feed',
+        intro: INTRO_PLACEHOLDER,
         tools: ['Ai', 'Ps'], pages: [22, 23],
         logo: 'assets/img/clients/crave.png' },
       { id: 'koffee-rise', name: 'Koffee Rise', script: 'café', slug: 'koffee-rise',
         sector: 'Café', scope: 'Social system · Feed',
+        intro: INTRO_PLACEHOLDER,
         tools: ['Ai', 'Ps'], pages: [24],
         logo: 'assets/img/clients/koffee-rise.png' },
       { id: 'half-million', name: 'Half Million', script: 'perfume', slug: 'half-million',
         sector: 'Perfume', scope: 'Social system · Feed',
+        intro: INTRO_PLACEHOLDER,
         tools: ['Ai', 'Ps'], pages: [25, 26, 27],
         logo: 'assets/img/clients/half-million.png' },
       { id: 'shiba-dental', name: 'Shiba Dental', script: 'clinic', slug: 'shiba-dental',
         sector: 'Dental clinic', scope: 'Social system · Feed',
+        intro: INTRO_PLACEHOLDER,
         tools: ['Ai', 'Ps'], pages: [28] },
       { id: 'g-empire', name: 'G-Empire', script: 'retail', slug: 'g-empire',
-        sector: 'Retail brand · business solutions', scope: 'Social system · Feed',
+        sector: 'Retail brand', scope: 'Social system · Feed',
+        intro: INTRO_PLACEHOLDER,
         tools: ['Ai', 'Ps'], pages: [31],
         logo: 'assets/img/clients/g-empire.png' },
       { id: 'wood-b-social', name: 'Wood-B : Together', script: 'local brand', slug: 'wood-b',
-        sector: 'Lifestyle · phone cases and accessories', scope: 'Social system · Feed',
+        sector: 'Lifestyle', scope: 'Social system · Feed',
+        intro: INTRO_PLACEHOLDER,
         tools: ['Ai', 'Ps'], pages: [29, 30],
         logo: 'assets/img/clients/wood-b.png' },
       { id: 'two-world', name: '2 World', script: 'world cup 2026', slug: 'two-world',
-        sector: 'Restaurant · World Cup 2026', scope: 'Campaign · Social',
+        sector: 'Restaurant', scope: 'Campaign · Social',
+        intro: INTRO_PLACEHOLDER,
         tools: ['Ai', 'Ps'], pages: [],
         campaigns: [{ name: 'World Cup 2026', pages: [9, 10] }] }
     ]
@@ -136,10 +155,12 @@ const SECTIONS = [
     desc: `Professional outdoor advertising designs created to capture attention instantly, using bold visuals and clear ideas that draw the viewer’s eye and deliver the message effectively in public spaces.`,
     projects: [
       { id: 'chicken-cheese', name: 'Chicken & Cheese', script: 'outdoor', slug: 'ev-chicken',
-        sector: 'Restaurant · outdoor campaign', scope: 'Outdoor · Poster',
+        sector: 'Restaurant', scope: 'Outdoor · Poster',
+        intro: INTRO_PLACEHOLDER,
         tools: ['Ai', 'Ps'], pages: [32] },
       { id: 'crepe-outdoor', name: 'The Crepe Company', script: 'shop front', slug: 'crepe',
-        sector: 'Restaurant · branch launch', scope: 'Outdoor · Signage',
+        sector: 'Restaurant', scope: 'Outdoor · Signage',
+        intro: INTRO_PLACEHOLDER,
         tools: ['Ai', 'Ps'], pages: [34],
         logo: 'assets/img/clients/the-crepe-company.png' }
     ]
@@ -150,19 +171,23 @@ const SECTIONS = [
     desc: `Menu designs where each piece reflects the brand’s identity with its own unique spirit, featuring creative concepts and diverse styles that bring variety and character to every menu.`,
     projects: [
       { id: 'crepe-menus', name: 'The Crepe Company', script: 'menus', slug: 'crepe',
-        sector: 'Restaurant · crepes and pizza', scope: 'Menu · Print',
+        sector: 'Restaurant', scope: 'Menu · Print',
+        intro: INTRO_PLACEHOLDER,
         tools: ['Ai', 'Ps'], pages: [33],
         logo: 'assets/img/clients/the-crepe-company.png' },
       { id: 'harrods', name: 'Harrods Pizza', script: 'menus', slug: 'harrods',
-        sector: 'Pizza restaurant · menu', scope: 'Menu · Print',
+        sector: 'Restaurant', scope: 'Menu · Print',
+        intro: INTRO_PLACEHOLDER,
         tools: ['Ai', 'Ps'], pages: [35],
         logo: 'assets/img/clients/harrods-pizza.png' },
       { id: 'la-rosetto', name: 'La Rosto', script: 'menus', slug: 'la-rosto',
-        sector: 'Pizza restaurant · menu', scope: 'Menu · Print',
+        sector: 'Restaurant', scope: 'Menu · Print',
+        intro: INTRO_PLACEHOLDER,
         tools: ['Ai', 'Ps'], pages: [36],
         logo: 'assets/img/clients/la-rosto.png' },
       { id: 'pizza-pino', name: 'Pizza Pino', script: 'menus', slug: 'pizza-pino',
-        sector: 'Pizza restaurant · menu', scope: 'Menu · Print',
+        sector: 'Restaurant', scope: 'Menu · Print',
+        intro: INTRO_PLACEHOLDER,
         tools: ['Ai', 'Ps'], pages: [37],
         logo: 'assets/img/clients/pizza-pino.png' }
     ]
@@ -569,7 +594,6 @@ function projectView(sec, p) {
           </span>
         </div>
 
-        ${p.logo ? `<div class="phead-logo reveal"><img style="${logoSize(p, 7000, 300, 92)}" src="${p.logo}" alt="${esc(p.name)}"></div>` : ''}
         <div class="pkick reveal">
           <span>${esc(p.scope)}</span>
           <i></i>
@@ -579,6 +603,7 @@ function projectView(sec, p) {
         <div class="ptitle">
           <h1 class="display rv-mask" style="--d:80ms">${esc(p.name)}</h1>
         </div>
+        ${p.intro ? `<p class="pintro">${esc(p.intro)}</p>` : ''}
 
         <dl class="pfacts rv-stagger">
           <div><dt>Client</dt><dd>${esc(p.name)}</dd></div>
@@ -651,9 +676,9 @@ function socialView(sec, p) {
         <div class="shead-grid${p.logo ? ' no-mark' : ''}">
           ${p.logo ? '' : `<span class="shead-logo reveal"><img src="${cover(p.slug)}" alt="${esc(p.name)}"></span>`}
           <div class="shead-id">
-            ${p.logo ? `<span class="shead-mark reveal"><img style="${logoSize(p, 8000, 240, 96)}" src="${p.logo}" alt="${esc(p.name)}"></span>` : ''}
             <span class="shead-k reveal">${sec.num} · ${sec.title}</span>
             <h1 class="display rv-mask" style="--d:60ms">${esc(p.name)}</h1>
+            ${p.intro ? `<p class="pintro">${esc(p.intro)}</p>` : ''}
           </div>
           <dl class="shead-meta rv-stagger">
             <div><dt>Sector</dt><dd>${esc(p.sector)}</dd></div>

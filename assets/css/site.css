@@ -16,8 +16,8 @@
   --fg:#EDEBE8;
   --fg-2:#A8A6A2;
   --fg-3:#6E6C69;
-  --line:rgba(255,255,255,.10);
-  --line-2:rgba(255,255,255,.075);
+  --line:rgba(255,255,255,.18);
+  --line-2:rgba(255,255,255,.15);
   --grid:.3;                 /* one dial for the page grid, behind everything */
   --r1:#F9272C;
   --r2:#DC0000;
@@ -808,7 +808,7 @@ html[data-rv="b"] .deck.reveal.in .fcell:nth-child(4){animation-delay:.75s}
 .socialpage .crumb{margin-bottom:clamp(24px,3.6vw,46px)}
 .shead{margin-bottom:clamp(22px,3vw,34px)}
 .shead-grid{
-  display:grid;grid-template-columns:auto 1fr minmax(0,420px);
+  display:grid;grid-template-columns:auto 1fr;
   gap:clamp(18px,3vw,44px);align-items:center;
   padding-bottom:clamp(20px,2.6vw,30px);border-bottom:1px solid var(--line-2);
 }
@@ -825,16 +825,23 @@ html[data-rv="b"] .deck.reveal.in .fcell:nth-child(4){animation-delay:.75s}
 .shead-logo.is-mark img{
   width:var(--w,auto);height:var(--h,auto);max-width:100%;max-height:86px;object-fit:contain;
 }
-.shead-grid.no-mark{grid-template-columns:1fr minmax(0,420px)}
+.shead-grid.no-mark{grid-template-columns:1fr}
 .shead-mark{display:block;margin-bottom:clamp(12px,1.5vw,18px)}
 .shead-mark img{width:var(--w,auto);height:var(--h,auto);max-width:min(50vw,260px);object-fit:contain;display:block}
 /* the same mark on the plate pages, above the kicker */
 .phead-logo{margin:clamp(16px,2.4vw,26px) 0 clamp(12px,1.8vw,18px)}
 .phead-logo img{width:var(--w,auto);height:var(--h,auto);max-width:min(52vw,280px);object-fit:contain;display:block}
 .shead-id{display:flex;flex-direction:column;align-items:flex-start}
+/* the client intro: quiet body copy under the name, readable on a phone */
+.pintro{
+  max-width:none;margin:clamp(16px,2.2vw,24px) 0 0;
+  font-size:clamp(14px,1.05vw,15.5px);line-height:1.68;color:var(--fg-2);
+  text-wrap:pretty;
+}
 .shead-k{font-size:12px;font-weight:600;letter-spacing:0;color:var(--r1);margin-bottom:10px}
 .shead-id .display{font-size:clamp(30px,4.8vw,64px);font-weight:800;letter-spacing:-.025em;line-height:1}
-.shead-meta{display:grid;grid-template-columns:1fr 1fr;gap:14px clamp(14px,2vw,26px);margin:0}
+.shead-meta{display:grid;grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px clamp(14px,2vw,26px);margin:0}
 .shead-meta dt{font-size:11px;font-weight:600;letter-spacing:0;color:var(--fg-3);margin-bottom:6px}
 .shead-meta dd{font-size:12.5px;color:#D9D6D1;line-height:1.5;margin:0}
 .gbar{
@@ -906,6 +913,7 @@ html[data-rv="b"] .deck.reveal.in .fcell:nth-child(4){animation-delay:.75s}
 
 @media(max-width:1000px){
   .shead-grid{grid-template-columns:auto 1fr}
+  .shead-grid.no-mark{grid-template-columns:1fr}
   .shead-meta{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}
   .ggrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
