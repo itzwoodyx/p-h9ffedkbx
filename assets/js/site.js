@@ -208,9 +208,16 @@ function homeView() {
   const openSec = SECTIONS[0];
   const backSecs = SECTIONS.slice(1).reverse();
   const tabPos = ['left', 'mid', 'right', 'mid'];
+  // every closed folder carries its own headline and description; hovering pulls
+  // the folder up far enough for them to clear the folder above it (the lift is
+  // measured per folder, see sizeFolders)
   const closedRows = backSecs.map((s, i) => `
     <a class="folder closed f${SECTIONS.length - i}" href="#/work/${s.id}">
       <span class="ftab ${tabPos[i]}"><b>${s.num}</b>${s.title}</span>
+      <span class="fcontents">
+        <span class="ftitle">${esc(s.blurb)}</span>
+        <p class="fdesc">${esc(s.desc)}</p>
+      </span>
     </a>`).join('');
   // the panel carries no client names: the row stays but empty, and the corner
   // reads a fixed 99+ CLIENTS, so it reads as scale rather than a tally of what
@@ -417,6 +424,17 @@ function homeView() {
   <!-- CLOSING -->
   ${closeSection()}`;
 }
+
+/* Each closed folder knows how tall its own copy is, so the hover can lift it
+   exactly far enough to read the headline and the description in full. */
+function sizeFolders() {
+  $$('.folder.closed').forEach(f => {
+    const c = $('.fcontents', f);
+    if (c) f.style.setProperty('--reveal', Math.ceil(c.getBoundingClientRect().height) + 'px');
+  });
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeFolders);
+window.addEventListener('resize', () => { clearTimeout(sizeFolders._t); sizeFolders._t = setTimeout(sizeFolders, 120); });
 
 /* ---------------- section page ---------------- */
 function sectionView(sec) {
@@ -710,6 +728,7 @@ function route() {
   if (!sec && path[0] !== 'contact') {
     initEntrance();
     initBento();
+    sizeFolders();
   }
   initReveals();
   initSummaryMarks();
