@@ -61,6 +61,21 @@ const CREPE_PAGES = CREPE_SHOTS.map((_, i) => 101 + i);
    Replacing one is a single string on that project. */
 const INTRO_PLACEHOLDER = "The Crepe Company is a proudly Egyptian brand specializing in fresh, fully-loaded crepes packed with endless sauces and rich fillings. From sweet to savory, and even their unique Pizza Crepe, every bite is crafted to impress. With years of experience in the industry, the brand has consistently maintained top quality and unforgettable flavors, setting a high standard in the market.";
 
+/* Per-design copy for the viewer panel. Every design is keyed "<client id>/<plate
+   number>"; anything without an entry falls back to the placeholder, so filling
+   one in is a single object and no markup changes. The placeholder is here so
+   the panel has real shape until Hassan sends each design's own words. */
+const DESIGN_NOTE_PLACEHOLDER = {
+  what: 'One piece from the social system, shown at its own 4:5 crop.',
+  feeling: 'Warm and direct: the food carries the frame and the type stays out of its way.',
+  goal: 'Stop the scroll in a fast feed and make the offer readable in the first second.',
+  tags: ['Feed', '4:5', 'Social system']
+};
+const DESIGN_NOTES = {
+  /* 'crepe/105': { what: '...', feeling: '...', goal: '...', tags: ['...'] }, */
+};
+const designNote = (proj, n) => DESIGN_NOTES[proj.id + '/' + n] || DESIGN_NOTE_PLACEHOLDER;
+
 const SECTIONS = [
   {
     id: 'branding', num: '01', title: 'Branding', script: 'identities', layout: 'plates',
@@ -707,56 +722,167 @@ function socialView(sec, p) {
   </section>`;
 }
 
-/* ---------------- one design (case study) ---------------- */
-function designView(sec, p, n) {
-  const pages = (p.pages || []).concat(...(p.campaigns || []).map(c => c.pages));
-  const idx = pages.indexOf(Number(n));
-  if (idx < 0) return socialView(sec, p);
-  const num = pages[idx];
-  const prevN = pages[(idx - 1 + pages.length) % pages.length];
-  const nextN = pages[(idx + 1) % pages.length];
+/* ---------------- the design viewer ---------------- */
+/* A design opens over the page he is already on, the way Instagram opens a
+   post: the page behind dims and softens, the design sits large on the left
+   with a quiet panel of its own notes beside it, and the arrows live outside
+   the whole thing, over the dimmed page, so he can flip without closing.
+   Each design keeps its own address, so a single one can still be linked, and
+   the back button closes the viewer instead of leaving the page. */
+const VIEW = { sec: null, proj: null, pages: [], idx: 0, open: false, pushed: false, lastFocus: null, el: null };
 
-  return `
-  <section class="page designpage">
-    <div class="wrap">
-      <nav class="crumb" aria-label="Breadcrumb">
-        <a href="#/">Home</a><i>/</i><a href="#/work/${sec.id}">${sec.title}</a><i>/</i>
-        <a href="#/work/${sec.id}/${p.id}">${esc(p.name)}</a><i>/</i><span>Design ${String(idx + 1).padStart(2, '0')}</span>
-      </nav>
+const designPages = p => (p.pages || []).concat(...(p.campaigns || []).map(c => c.pages));
 
-      <header class="dhead">
-        <div class="phead-row">
-          <span class="phead-sec">${sec.num} · ${sec.title}</span>
-          <a class="phead-mark" href="#/" aria-label="Hassan Aboelnour, back to the top"><img class="white" src="assets/img/monogram.png" alt=""><img class="red" src="assets/img/monogram-red.png" alt=""></a>
-          <span class="phead-right">
-            <span class="phead-idx">${String(idx + 1).padStart(2, '0')} <em>/</em> ${String(pages.length).padStart(2, '0')}</span>
-            <span class="badges">${p.tools.map(t => `<b>${t}</b>`).join('')}</span>
-          </span>
-        </div>
-        <div class="ptitle">
-          <h1 class="display">${esc(p.name)}</h1>
-        </div>
-      </header>
+const CHEV = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CROSS = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
 
-      <figure class="design-full rv-img reveal">
-        <img src="${srcOf(p, num)}" alt="${esc(p.name)} — design ${idx + 1}">
-        <figcaption>
-          <b>${esc(p.name)}</b>
-          <span>${esc(p.scope)}</span>
-          <span>${String(idx + 1).padStart(2, '0')} / ${String(pages.length).padStart(2, '0')}</span>
-        </figcaption>
-      </figure>
-
-      <div class="pagefoot reveal">
-        <a class="backlink" href="#/work/${sec.id}/${p.id}">Back to the feed<i></i></a>
-        <div class="siblings">
-          <a href="#/work/${sec.id}/${p.id}/${prevN}"><span>Previous</span><b>Design ${String((idx - 1 + pages.length) % pages.length + 1).padStart(2, '0')}</b></a>
-          <a href="#/work/${sec.id}/${p.id}/${nextN}"><span>Next</span><b>Design ${String((idx + 1) % pages.length + 1).padStart(2, '0')}</b></a>
-        </div>
-      </div>
+function mountViewer() {
+  if (VIEW.el) return VIEW.el;
+  const el = document.createElement('div');
+  el.className = 'viewer';
+  el.id = 'viewer';
+  el.hidden = true;
+  el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-modal', 'true');
+  el.setAttribute('aria-label', 'Design viewer');
+  el.innerHTML = `
+    <div class="vwr-scrim" data-vwr-close></div>
+    <div class="vwr-card">
+      <figure class="vwr-fig"><img class="vwr-img" alt=""></figure>
+      <aside class="vwr-panel">
+        <header class="vwr-phead">
+          <span class="vwr-k"></span>
+          <span class="vwr-idx"><b>01</b><i></i><span>01</span></span>
+        </header>
+        <dl class="vwr-notes">
+          <div><dt>The design</dt><dd data-note="what"></dd></div>
+          <div><dt>The feeling</dt><dd data-note="feeling"></dd></div>
+          <div><dt>The goal</dt><dd data-note="goal"></dd></div>
+        </dl>
+        <ul class="vwr-tags"></ul>
+      </aside>
     </div>
-  </section>`;
+    <div class="vwr-nav">
+      <button class="vwr-btn vwr-prev" type="button" aria-label="Previous design">${CHEV}</button>
+      <span class="vwr-mcount" aria-hidden="true"><b>01</b><i></i><span>01</span></span>
+      <button class="vwr-btn vwr-next" type="button" aria-label="Next design">${CHEV}</button>
+    </div>
+    <button class="vwr-x" type="button" data-vwr-close aria-label="Close">${CROSS}</button>`;
+  document.body.appendChild(el);
+
+  el.addEventListener('click', e => {
+    if (e.target.closest('[data-vwr-close]')) { e.preventDefault(); closeDesign(); return; }
+    if (e.target.closest('.vwr-prev')) { e.preventDefault(); stepDesign(-1); return; }
+    if (e.target.closest('.vwr-next')) { e.preventDefault(); stepDesign(1); }
+  });
+
+  let sx = 0, sy = 0;
+  el.addEventListener('touchstart', e => {
+    const t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY;
+  }, { passive: true });
+  el.addEventListener('touchend', e => {
+    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) stepDesign(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
+  VIEW.el = el;
+  return el;
 }
+
+const designHash = () => `#/work/${VIEW.sec.id}/${VIEW.proj.id}/${VIEW.pages[VIEW.idx]}`;
+const two = n => String(n).padStart(2, '0');
+
+function showDesign(idx) {
+  const el = VIEW.el, img = $('.vwr-img', el);
+  VIEW.idx = (idx + VIEW.pages.length) % VIEW.pages.length;
+  const n = VIEW.pages[VIEW.idx];
+  const src = srcOf(VIEW.proj, n);
+  if (img.getAttribute('src') !== src) {
+    img.classList.add('is-swapping');
+    img.onload = () => img.classList.remove('is-swapping');
+    img.src = src;
+  }
+  img.alt = `${VIEW.proj.name} — design ${VIEW.idx + 1}`;
+
+  const note = designNote(VIEW.proj, n);
+  $('.vwr-k', el).textContent = `${VIEW.proj.name} · ${VIEW.sec.title}`;
+  ['what', 'feeling', 'goal'].forEach(k => { const dd = $(`[data-note="${k}"]`, el); if (dd) dd.textContent = note[k] || ''; });
+  const tags = $('.vwr-tags', el);
+  tags.innerHTML = (note.tags || []).map(t => `<li>${esc(t)}</li>`).join('');
+  tags.hidden = !(note.tags && note.tags.length);
+
+  $$('.vwr-idx b, .vwr-mcount b', el).forEach(b => { b.textContent = two(VIEW.idx + 1); });
+  $$('.vwr-idx span, .vwr-mcount span', el).forEach(b => { b.textContent = two(VIEW.pages.length); });
+  el.classList.toggle('is-single', VIEW.pages.length < 2);
+
+  if (VIEW.open && location.hash !== designHash()) history.replaceState(null, '', designHash());
+  [1, -1].forEach(d => {
+    const im = new Image();
+    im.src = srcOf(VIEW.proj, VIEW.pages[(VIEW.idx + d + VIEW.pages.length) % VIEW.pages.length]);
+  });
+}
+
+function openDesign(sec, proj, n, pushed) {
+  const pages = designPages(proj);
+  const idx = pages.indexOf(Number(n));
+  if (idx < 0) return;
+  const el = mountViewer();
+  VIEW.sec = sec; VIEW.proj = proj; VIEW.pages = pages;
+  if (!VIEW.open) {
+    VIEW.lastFocus = pushed ? document.activeElement : null;
+    VIEW.pushed = !!pushed;
+    document.documentElement.style.setProperty('--sbw', (window.innerWidth - document.documentElement.clientWidth) + 'px');
+    document.documentElement.classList.add('is-viewer');
+    el.hidden = false;
+    void el.offsetWidth;
+    el.classList.add('is-open');
+    VIEW.open = true;
+  }
+  showDesign(idx);
+  $('.vwr-x', el).focus({ preventScroll: true });
+}
+
+function stepDesign(dir) {
+  if (!VIEW.open) return;
+  showDesign(VIEW.idx + dir);
+}
+
+function closeDesign(opts) {
+  opts = opts || {};
+  if (!VIEW.open) return;
+  const el = VIEW.el;
+  VIEW.open = false;
+  el.classList.remove('is-open');
+  document.documentElement.classList.remove('is-viewer');
+  const finish = () => { if (!VIEW.open) { el.hidden = true; el.classList.remove('is-single'); } };
+  if (opts.immediate) finish();
+  else {
+    const onEnd = e => { if (e.target === el) { el.removeEventListener('transitionend', onEnd); finish(); } };
+    el.addEventListener('transitionend', onEnd);
+    setTimeout(finish, 460);
+  }
+  if (VIEW.lastFocus && VIEW.lastFocus.isConnected) VIEW.lastFocus.focus({ preventScroll: true });
+  VIEW.lastFocus = null;
+  if (opts.syncUrl !== false) {
+    if (VIEW.pushed) { VIEW.pushed = false; history.back(); }
+    else history.replaceState(null, '', `#/work/${VIEW.sec.id}/${VIEW.proj.id}`);
+  }
+}
+
+document.addEventListener('keydown', e => {
+  if (!VIEW.open) return;
+  if (e.key === 'Escape') { e.preventDefault(); closeDesign(); return; }
+  if (e.key === 'ArrowRight') { e.preventDefault(); stepDesign(1); return; }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); stepDesign(-1); return; }
+  if (e.key === 'Tab') {
+    const stops = $$('.vwr-prev,.vwr-next,.vwr-x', VIEW.el).filter(b => b.offsetParent !== null);
+    if (!stops.length) return;
+    const i = stops.indexOf(document.activeElement);
+    e.preventDefault();
+    const next = e.shiftKey ? (i <= 0 ? stops.length - 1 : i - 1) : (i === stops.length - 1 ? 0 : i + 1);
+    stops[next].focus({ preventScroll: true });
+  }
+});
 
 /* ---------------- contact page ---------------- */
 function contactView() {
@@ -766,12 +892,17 @@ function contactView() {
 /* ---------------- router ---------------- */
 let entranceBound = false;
 let firstRoute = true;
+let renderedKey = null;      /* which client page is currently in the DOM */
+let pendingDesign = null;    /* a design to open once its page has rendered */
 
 function route() {
   let path = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   if (params.get('v')) path = params.get('v').split('/').filter(Boolean);
+  if (VIEW.open && !(path[0] === 'work' && VIEW.sec && path[1] === VIEW.sec.id && path[2] === VIEW.proj.id)) {
+    closeDesign({ syncUrl: false, immediate: true });
+  }
 
-  let html, sec = null, proj = null;
+  let html, sec = null, proj = null, key = null;
 
   if (path[0] === 'work' && path[1] && findSec(path[1])) {
     sec = findSec(path[1]);
@@ -779,9 +910,18 @@ function route() {
       const found = findProj(path[1], path[2]);
       if (found.proj) {
         proj = found.proj;
-        html = path[3]
-          ? designView(sec, proj, path[3])
-          : (sec.layout === 'grid' ? socialView(sec, proj) : projectView(sec, proj));
+        key = sec.id + '/' + proj.id;
+        /* the viewer sits on top of the client page: when that page is already
+           the one on screen, opening or closing a design only toggles the
+           overlay, so the page underneath is never re-rendered and his scroll
+           position is never disturbed */
+        if (key === renderedKey) {
+          if (path[3]) openDesign(sec, proj, path[3], true);
+          else if (VIEW.open) closeDesign({ syncUrl: false });
+          return;
+        }
+        html = sec.layout === 'grid' ? socialView(sec, proj) : projectView(sec, proj);
+        pendingDesign = path[3] || null;
       }
     }
     if (!html) html = sectionView(sec);
@@ -817,6 +957,9 @@ function route() {
     $$('#view > section').forEach(x => { if (x.id !== only) x.style.display = 'none'; });
   }
   if (!params.get('v')) window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+
+  renderedKey = key;
+  if (pendingDesign) { const n = pendingDesign; pendingDesign = null; openDesign(sec, proj, n, false); }
 }
 
 /* ---------------- entrance ---------------- */

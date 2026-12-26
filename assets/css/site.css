@@ -896,20 +896,93 @@ html[data-rv="b"] .deck.reveal.in .fcell:nth-child(4){animation-delay:.75s}
 .gcamp i{flex:1;height:1px;background:var(--line-2);min-width:20px}
 .gcamp-c{font-size:11px;letter-spacing:0;color:var(--fg-3)}
 
-/* one design */
-.dhead{margin-bottom:clamp(22px,3vw,38px)}
-.dhead .ptitle{margin:clamp(20px,3vw,32px) 0 0}
-.design-full{margin:0}
-.design-full img{
-  width:100%;height:auto;display:block;border-radius:20px;
-  border:1px solid rgba(255,255,255,.07);background:#000;
+/* ---------------- the design viewer ---------------- */
+/* A design opens over the page he is already on: the page dims and softens
+   behind it, the design sits large on the left with its own notes beside it,
+   and the arrows live outside the whole thing so he can flip without closing. */
+html.is-viewer,html.is-viewer body{overflow:hidden}
+html.is-viewer body{padding-right:var(--sbw,0px)}
+.viewer{
+  --vh:min(86vh,900px);
+  position:fixed;inset:0;z-index:120;display:grid;place-items:center;
+  opacity:0;transition:opacity .26s var(--ease);
 }
-.design-full figcaption{
-  display:flex;align-items:baseline;justify-content:space-between;gap:16px;
-  margin-top:12px;padding-top:11px;border-top:1px solid var(--line-2);
-  font-size:11px;letter-spacing:0;color:var(--fg-3);
+.viewer[hidden]{display:none}
+.viewer.is-open{opacity:1}
+.vwr-scrim{
+  position:absolute;inset:0;background:rgba(6,6,6,.76);
+  -webkit-backdrop-filter:blur(18px) saturate(.85);backdrop-filter:blur(18px) saturate(.85);
 }
-.design-full figcaption b{color:var(--fg-2);font-weight:400}
+.vwr-card{
+  position:relative;z-index:2;display:flex;height:var(--vh);max-width:94vw;
+  background:var(--ink);border:1px solid rgba(255,255,255,.09);border-radius:16px;overflow:hidden;
+  box-shadow:0 60px 140px -60px rgba(0,0,0,.95);
+  opacity:0;transform:translateY(14px) scale(.965);
+  transition:opacity .3s var(--ease),transform .46s var(--ease);
+}
+.viewer.is-open .vwr-card{opacity:1;transform:none}
+.vwr-fig{margin:0;flex:0 0 auto;height:100%;aspect-ratio:4/5;background:#0C0C0C}
+.vwr-img{display:block;width:100%;height:100%;object-fit:contain;transition:opacity .22s var(--ease)}
+.vwr-img.is-swapping{opacity:0}
+.vwr-panel{
+  flex:0 0 auto;width:calc(var(--vh) * .576);display:flex;flex-direction:column;
+  padding:clamp(20px,1.9vw,30px);overflow-y:auto;
+  background:var(--ink-2);border-left:1px solid rgba(255,255,255,.09);
+}
+.vwr-phead{display:flex;align-items:baseline;justify-content:space-between;gap:14px;
+  padding-bottom:14px;border-bottom:1px solid var(--line-2)}
+.vwr-k{font-size:11px;font-weight:600;color:var(--fg-3)}
+.vwr-idx{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--fg-3);white-space:nowrap}
+.vwr-idx b{color:var(--fg);font-weight:600}
+.vwr-idx i,.vwr-mcount i{width:12px;height:1px;background:rgba(255,255,255,.28);display:block}
+.vwr-notes{margin:0;display:flex;flex-direction:column;gap:clamp(16px,1.7vw,22px);
+  padding:clamp(18px,2vw,24px) 0 0}
+.vwr-notes dt{font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--fg-3);margin-bottom:7px}
+.vwr-notes dd{margin:0;font-size:13px;line-height:1.62;color:#D9D6D1}
+.vwr-tags{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:auto 0 0;
+  padding:clamp(18px,2vw,24px) 0 0}
+.vwr-tags li{font-size:10.5px;line-height:1.5;color:var(--fg-2);
+  border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 10px}
+.vwr-nav{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(10px,1.6vw,26px);pointer-events:none}
+.vwr-mcount{display:none}
+.vwr-btn,.vwr-x{
+  display:grid;place-items:center;padding:0;cursor:pointer;pointer-events:auto;
+  width:46px;height:46px;border-radius:999px;color:#fff;
+  background:rgba(14,14,14,.72);border:1px solid rgba(255,255,255,.18);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  transition:background .25s var(--ease),border-color .25s var(--ease);
+}
+.vwr-btn:hover,.vwr-x:hover{background:rgba(249,39,44,.92);border-color:rgba(249,39,44,.92)}
+.vwr-btn svg{width:18px;height:18px}
+.vwr-prev svg{transform:rotate(180deg)}
+.vwr-x{position:absolute;z-index:4;top:clamp(14px,2.2vw,26px);right:clamp(14px,2.2vw,26px);
+  width:42px;height:42px}
+.vwr-x svg{width:15px;height:15px}
+.viewer.is-single .vwr-btn,.viewer.is-single .vwr-mcount{display:none}
+html.still .viewer,html.still .vwr-card,html.still .vwr-img{transition:none}
+@media(max-width:760px){
+  .viewer{--vh:auto}
+  .vwr-card{flex-direction:column;height:auto;max-height:82vh;max-width:94vw;overflow-y:auto}
+  .vwr-fig{width:100%;height:auto;aspect-ratio:4/5}
+  .vwr-img{height:100%}
+  .vwr-panel{width:auto;border-left:0;border-top:1px solid rgba(255,255,255,.09);padding:16px 18px 18px}
+  .vwr-phead{padding-bottom:12px}
+  .vwr-idx{display:none}
+  .vwr-notes{gap:12px;padding-top:14px}
+  .vwr-notes dt{margin-bottom:5px}
+  .vwr-notes dd{font-size:12.5px}
+  .vwr-tags{padding-top:16px}
+  .vwr-nav{align-items:flex-end;justify-content:center;gap:18px;padding-bottom:clamp(10px,3vw,18px)}
+  .vwr-mcount{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--fg-3)}
+  .vwr-mcount b{color:var(--fg);font-weight:600}
+  .vwr-btn{width:40px;height:40px}
+  .vwr-x{width:38px;height:38px;top:12px;right:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .viewer,.vwr-card,.vwr-img{transition:none}
+}
 
 @media(max-width:1000px){
   .shead-grid{grid-template-columns:auto 1fr}
@@ -927,8 +1000,6 @@ html[data-rv="b"] .deck.reveal.in .fcell:nth-child(4){animation-delay:.75s}
   .ggrid{gap:6px}
   .gtile{border-radius:12px}
   .gtile-ov{display:none}
-  .design-full img{border-radius:14px}
-  .design-full figcaption{font-size:10.5px;gap:10px}
 }
 /* on a phone the grid keeps two across: the tiles stay big enough to read the
    design, and 21 designs do not become a 21-screen scroll. */
