@@ -23,6 +23,34 @@ const srcOf = (p, n) => {
   return (p.art && i > -1) ? p.art[i] : plate(n);
 };
 
+/* the client marks are white-on-transparent at very different shapes (a 4.8:1
+   wordmark next to a round badge), so they are sized by optical area, not by a
+   box, and then capped so the widest still fits its slot. */
+const LOGO_AR = {
+  'wood-b': 230 / 82, 'the-crepe-company': 186 / 158, 'the-bun': 200 / 158,
+  'banino': 1, 'crave': 158 / 29, 'koffee-rise': 97 / 130,
+  'half-million': 216 / 74, 'g-empire': 239 / 59, 'harrods-pizza': 183 / 75,
+  'la-rosto': 222 / 64, 'pizza-pino': 157 / 103, 'woody-personal': 1691 / 2805
+};
+const logoAr = p => LOGO_AR[(p.logo || '').split('/').pop().replace('.png', '')] || 1;
+const fitMark = (ar, area, maxW, maxH) => {
+  let h = Math.sqrt(area / ar), w = h * ar;
+  if (w > maxW) { w = maxW; h = w / ar; }
+  if (h > maxH) { h = maxH; w = h * ar; }
+  return [w, h];
+};
+const logoSize = (p, area, maxW, maxH) => {
+  const [w, h] = fitMark(logoAr(p), area, maxW, maxH);
+  return `--w:${w.toFixed(1)}px;--h:${h.toFixed(1)}px`;
+};
+/* same mark, sized separately for the wide layout and the phone one */
+const logoSize2 = (p, area, maxW, maxH, mArea, mMaxW, mMaxH) => {
+  const ar = logoAr(p);
+  const [w, h] = fitMark(ar, area, maxW, maxH);
+  const [mw, mh] = fitMark(ar, mArea, mMaxW, mMaxH);
+  return `--w:${w.toFixed(1)}px;--h:${h.toFixed(1)}px;--mw:${mw.toFixed(1)}px;--mh:${mh.toFixed(1)}px`;
+};
+
 /* The Crepe Company: the four presentation boards cut apart into the 21
    designs they held, so each tile is one design and nothing is cropped. */
 const CREPE_SHOTS = Array.from({ length: 21 }, (_, i) => `assets/art/crepe/d${String(i + 1).padStart(2, '0')}.jpg`);
@@ -36,10 +64,12 @@ const SECTIONS = [
     projects: [
       { id: 'wood-b', name: 'Wood-B : Together', script: 'local brand', slug: 'wood-b', mark: 'wood-b',
         sector: 'Lifestyle · phone cases and accessories',
-        scope: 'Identity · Packaging', tools: ['Ai', 'Ps'], pages: [5] },
+        scope: 'Identity · Packaging', tools: ['Ai', 'Ps'], pages: [5],
+        logo: 'assets/img/clients/wood-b.png' },
       { id: 'woodys', name: "Woody's", script: 'tech & gaming', slug: 'woodys',
         sector: 'Tech and gaming retail',
-        scope: 'Identity · Product art', tools: ['Ai', 'Ps'], pages: [6] },
+        scope: 'Identity · Product art', tools: ['Ai', 'Ps'], pages: [6],
+        logo: 'assets/img/woody-personal.png' },
       { id: 'elghrabawy', name: 'Elghrabawy', script: 'photography', slug: 'elghrabawy',
         sector: 'Commercial photography studio',
         scope: 'Logo · Identity', tools: ['Ai', 'Ps'], pages: [7] },
@@ -61,31 +91,39 @@ const SECTIONS = [
     projects: [
       { id: 'crepe', name: 'The Crepe Company', script: 'restaurant', slug: 'crepe',
         sector: 'Restaurant · crepes and pizza', scope: 'Social system · Feed',
-        tools: ['Ai', 'Ps'], pages: CREPE_PAGES, art: CREPE_SHOTS },
+        tools: ['Ai', 'Ps'], pages: CREPE_PAGES, art: CREPE_SHOTS,
+        logo: 'assets/img/clients/the-crepe-company.png' },
       { id: 'the-bun', name: 'The Bun', script: 'burgers', slug: 'the-bun',
         sector: 'Burger restaurant', scope: 'Social system · Feed',
-        tools: ['Ai', 'Ps'], pages: [15, 16, 17, 18] },
+        tools: ['Ai', 'Ps'], pages: [15, 16, 17, 18],
+        logo: 'assets/img/clients/the-bun.png' },
       { id: 'banino', name: 'Banino', script: 'food', slug: 'banino',
         sector: 'Food brand · tacos and loaded fries', scope: 'Social system · Feed',
-        tools: ['Ai', 'Ps'], pages: [19, 20, 21] },
+        tools: ['Ai', 'Ps'], pages: [19, 20, 21],
+        logo: 'assets/img/clients/banino.png' },
       { id: 'crave', name: 'Crave', script: 'café', slug: 'crave',
         sector: 'Café', scope: 'Social system · Feed',
-        tools: ['Ai', 'Ps'], pages: [22, 23] },
+        tools: ['Ai', 'Ps'], pages: [22, 23],
+        logo: 'assets/img/clients/crave.png' },
       { id: 'koffee-rise', name: 'Koffee Rise', script: 'café', slug: 'koffee-rise',
         sector: 'Café', scope: 'Social system · Feed',
-        tools: ['Ai', 'Ps'], pages: [24] },
+        tools: ['Ai', 'Ps'], pages: [24],
+        logo: 'assets/img/clients/koffee-rise.png' },
       { id: 'half-million', name: 'Half Million', script: 'perfume', slug: 'half-million',
         sector: 'Perfume', scope: 'Social system · Feed',
-        tools: ['Ai', 'Ps'], pages: [25, 26, 27] },
+        tools: ['Ai', 'Ps'], pages: [25, 26, 27],
+        logo: 'assets/img/clients/half-million.png' },
       { id: 'shiba-dental', name: 'Shiba Dental', script: 'clinic', slug: 'shiba-dental',
         sector: 'Dental clinic', scope: 'Social system · Feed',
         tools: ['Ai', 'Ps'], pages: [28] },
       { id: 'g-empire', name: 'G-Empire', script: 'retail', slug: 'g-empire',
         sector: 'Retail brand · business solutions', scope: 'Social system · Feed',
-        tools: ['Ai', 'Ps'], pages: [31] },
+        tools: ['Ai', 'Ps'], pages: [31],
+        logo: 'assets/img/clients/g-empire.png' },
       { id: 'wood-b-social', name: 'Wood-B : Together', script: 'local brand', slug: 'wood-b',
         sector: 'Lifestyle · phone cases and accessories', scope: 'Social system · Feed',
-        tools: ['Ai', 'Ps'], pages: [29, 30] },
+        tools: ['Ai', 'Ps'], pages: [29, 30],
+        logo: 'assets/img/clients/wood-b.png' },
       { id: 'two-world', name: '2 World', script: 'world cup 2026', slug: 'two-world',
         sector: 'Restaurant · World Cup 2026', scope: 'Campaign · Social',
         tools: ['Ai', 'Ps'], pages: [],
@@ -102,7 +140,8 @@ const SECTIONS = [
         tools: ['Ai', 'Ps'], pages: [32] },
       { id: 'crepe-outdoor', name: 'The Crepe Company', script: 'shop front', slug: 'crepe',
         sector: 'Restaurant · branch launch', scope: 'Outdoor · Signage',
-        tools: ['Ai', 'Ps'], pages: [34] }
+        tools: ['Ai', 'Ps'], pages: [34],
+        logo: 'assets/img/clients/the-crepe-company.png' }
     ]
   },
   {
@@ -112,16 +151,20 @@ const SECTIONS = [
     projects: [
       { id: 'crepe-menus', name: 'The Crepe Company', script: 'menus', slug: 'crepe',
         sector: 'Restaurant · crepes and pizza', scope: 'Menu · Print',
-        tools: ['Ai', 'Ps'], pages: [33] },
+        tools: ['Ai', 'Ps'], pages: [33],
+        logo: 'assets/img/clients/the-crepe-company.png' },
       { id: 'harrods', name: 'Harrods Pizza', script: 'menus', slug: 'harrods',
         sector: 'Pizza restaurant · menu', scope: 'Menu · Print',
-        tools: ['Ai', 'Ps'], pages: [35] },
+        tools: ['Ai', 'Ps'], pages: [35],
+        logo: 'assets/img/clients/harrods-pizza.png' },
       { id: 'la-rosetto', name: 'La Rosto', script: 'menus', slug: 'la-rosto',
         sector: 'Pizza restaurant · menu', scope: 'Menu · Print',
-        tools: ['Ai', 'Ps'], pages: [36] },
+        tools: ['Ai', 'Ps'], pages: [36],
+        logo: 'assets/img/clients/la-rosto.png' },
       { id: 'pizza-pino', name: 'Pizza Pino', script: 'menus', slug: 'pizza-pino',
         sector: 'Pizza restaurant · menu', scope: 'Menu · Print',
-        tools: ['Ai', 'Ps'], pages: [37] }
+        tools: ['Ai', 'Ps'], pages: [37],
+        logo: 'assets/img/clients/pizza-pino.png' }
     ]
   }
 ];
@@ -448,7 +491,9 @@ function sectionView(sec) {
   const rows = sec.projects.map((p, i) => `
     <a class="prow" href="#/work/${sec.id}/${p.id}">
       <span class="prow-n">${String(i + 1).padStart(2, '0')}</span>
-      <span class="prow-thumb"><img src="${cover(p.slug)}" alt="" loading="lazy"></span>
+      <span class="prow-thumb${p.logo ? ' prow-mark' : ''}">${p.logo
+        ? `<img style="${logoSize2(p, 11000, 176, 116, 11000, 280, 100)}" src="${p.logo}" alt="${esc(p.name)} logo"${STILL ? '' : ' loading="lazy" decoding="async"'}>`
+        : `<img src="${cover(p.slug)}" alt=""${STILL ? '' : ' loading="lazy"'}>`}</span>
       <span class="prow-t">
         <b>${esc(p.name)}</b>
         <em>${esc(p.script)}</em>
@@ -524,6 +569,7 @@ function projectView(sec, p) {
           </span>
         </div>
 
+        ${p.logo ? `<div class="phead-logo reveal"><img style="${logoSize(p, 7000, 300, 92)}" src="${p.logo}" alt="${esc(p.name)}"></div>` : ''}
         <div class="pkick reveal">
           <span>${esc(p.scope)}</span>
           <i></i>
@@ -602,9 +648,10 @@ function socialView(sec, p) {
       </nav>
 
       <header class="shead">
-        <div class="shead-grid">
-          <span class="shead-logo reveal"><img src="${cover(p.slug)}" alt="${esc(p.name)}"></span>
+        <div class="shead-grid${p.logo ? ' no-mark' : ''}">
+          ${p.logo ? '' : `<span class="shead-logo reveal"><img src="${cover(p.slug)}" alt="${esc(p.name)}"></span>`}
           <div class="shead-id">
+            ${p.logo ? `<span class="shead-mark reveal"><img style="${logoSize(p, 8000, 240, 96)}" src="${p.logo}" alt="${esc(p.name)}"></span>` : ''}
             <span class="shead-k reveal">${sec.num} · ${sec.title}</span>
             <h1 class="display rv-mask" style="--d:60ms">${esc(p.name)}</h1>
           </div>
