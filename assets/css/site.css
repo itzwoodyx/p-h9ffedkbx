@@ -346,16 +346,10 @@ ul{list-style:none}
 .fmeta{display:flex;align-items:flex-start;gap:12px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.66)}
 .fmeta b{font-weight:800;font-size:11px;letter-spacing:.1em;color:#fff;line-height:1.6}
 .fmeta em{font-style:normal;font-family:'Antro','Script',cursive;font-size:21px;line-height:1;letter-spacing:0;text-transform:none;color:#fff;margin-top:-2px}
-.fcount{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.66);text-align:right;white-space:nowrap}
 .ftitle{grid-column:1/-1;margin:clamp(4px,.8vw,12px) 0 0;font-weight:800;font-size:clamp(21px,2.5vw,36px);line-height:1.12;letter-spacing:-.01em;max-width:24ch}
-.flist{grid-column:1/-1;margin-top:clamp(10px,1.4vw,18px);display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:clamp(14px,1.8vw,26px)}
-.fcell{border-top:1px solid rgba(255,255,255,.34);padding-top:11px}
-.fcell b{display:block;font-weight:800;font-size:clamp(12px,1.05vw,14.5px);text-transform:uppercase;letter-spacing:.02em;line-height:1.2}
-.fcell em{display:block;margin-top:6px;font-style:normal;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.66);line-height:1.5}
 
 @media(max-width:860px){
   .deck{--band:42px;--tabh:28px}
-  .flist{grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:14px 18px}
   .ftab{font-size:10px;padding:0 15px;gap:8px}
 }
 @media(max-width:560px){
@@ -368,11 +362,7 @@ ul{list-style:none}
   .fmeta{font-size:8.5px;letter-spacing:.14em;gap:8px}
   .fmeta b{font-size:8.5px}
   .fmeta em{font-size:15px}
-  .fcount{font-size:8.5px;letter-spacing:.14em}
   .ftitle{font-size:19px;line-height:1.16;max-width:none}
-  .flist{gap:12px 14px}
-  .fcell b{font-size:11.5px}
-  .fcell em{font-size:7.5px;letter-spacing:.12em;margin-top:4px}
 }
 
 /* ---------------- about ---------------- */
@@ -574,15 +564,10 @@ a.plate .plate-frame{display:block}
 .js .deck.reveal.in .folder:nth-child(2){animation-delay:.16s}
 .js .deck.reveal.in .folder:nth-child(3){animation-delay:.27s}
 .js .deck.reveal.in .folder:nth-child(4){animation-delay:.38s}
-.js .deck.reveal .fmeta,.js .deck.reveal .fcount,.js .deck.reveal .ftitle,.js .deck.reveal .fcell{opacity:0;translate:0 22px}
-.js .deck.reveal.in .fmeta,.js .deck.reveal.in .fcount,.js .deck.reveal.in .ftitle,.js .deck.reveal.in .fcell{animation:rvRise .8s cubic-bezier(.19,1,.22,1) both}
+.js .deck.reveal .fmeta,.js .deck.reveal .ftitle{opacity:0;translate:0 22px}
+.js .deck.reveal.in .fmeta,.js .deck.reveal.in .ftitle{animation:rvRise .8s cubic-bezier(.19,1,.22,1) both}
 .js .deck.reveal.in .fmeta{animation-delay:.58s}
-.js .deck.reveal.in .fcount{animation-delay:.64s}
 .js .deck.reveal.in .ftitle{animation-delay:.70s}
-.js .deck.reveal.in .fcell{animation-delay:.78s}
-.js .deck.reveal.in .fcell:nth-child(2){animation-delay:.84s}
-.js .deck.reveal.in .fcell:nth-child(3){animation-delay:.90s}
-.js .deck.reveal.in .fcell:nth-child(4){animation-delay:.96s}
 
 @keyframes rvRise{from{opacity:0;translate:0 30px}to{opacity:1;translate:0 0}}
 @keyframes rvMask{

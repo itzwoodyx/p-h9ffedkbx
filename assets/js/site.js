@@ -202,21 +202,15 @@ function homeView() {
     <a class="folder closed f${4 - i}" href="#/work/${s.id}">
       <span class="ftab ${tabPos[i]}"><b>${s.num}</b>${s.title}</span>
     </a>`).join('');
-  // the panel lists only the clients this section has a mark for: nothing here
-  // names a client the strip cannot show
-  const markedClients = openSec.projects.filter(p => p.mark);
-  const nClients = markedClients.length;
-  const clientCells = markedClients.slice(0, 4).map(p => `
-      <span class="fcell"><b>${esc(p.name)}</b><em>${esc(p.sector.split('·')[0].trim())}</em></span>`).join('');
+  // the panel is the heading, the kicker and the copy only: no client cells and
+  // no count, so it never singles out one client or disagrees with the strip
   const strip = `
     ${closedRows}
     <a class="folder open f1" href="#/work/${openSec.id}">
       <span class="ftab left"><b>${openSec.num}</b>${openSec.title}</span>
       <span class="fcontents">
         <span class="fmeta"><b>${openSec.num}</b><em>${esc(openSec.script)}</em></span>
-        <span class="fcount">${String(nClients).padStart(2, '0')} ${nClients === 1 ? 'client' : 'clients'}</span>
         <span class="ftitle">${esc(openSec.blurb)}</span>
-        <span class="flist" style="--n:${nClients}">${clientCells}</span>
       </span>
     </a>`;
 
