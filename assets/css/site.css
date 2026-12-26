@@ -898,7 +898,7 @@ a.citem:hover svg{opacity:1}
   /* the base transition, so the return trip is as smooth as the arrival */
   .cv-job>b,.cv-job>span,.cv-job>em,.cv-plain li,.cv-label,
   .sum-label,.eyebrow,.clab,.sk-body b,.sk-ic,.fcell b,.fcell em,
-  .fmeta em,.ftitle,.prow-t b,.prow-meta,.secbar p,.secbar-count,
+  .fmeta b,.fmeta em,.fcount,.ftitle,.prow-t b,.prow-meta,.secbar p,.secbar-count,
   .pfacts dt,.pfacts dd,.plate-cap,.gbar span,.gbar b,.platebar span,
   .shead-k,.shead-meta dt,.shead-meta dd,.phead-sec,.foot span,
   .sum-accent,.sum-title,.sum-disc li{
@@ -923,8 +923,11 @@ a.citem:hover svg{opacity:1}
   .sk:hover .sk-ic img{filter:brightness(0) invert(1)}
   .sk:hover .sk-body b{color:var(--r2)}
 
-  /* the folder: client cells, the script line, the blurb */
-  .fcell:hover b,.fcell:hover em,.fmeta:hover em,.ftitle:hover{color:var(--r2)}
+  /* the folder: this one sits on the bright red panel, so its text steps
+     DOWN to the darker red - the mid red would vanish on the red */
+  .folder.open .fmeta:hover b,.folder.open .fmeta:hover em,
+  .folder.open .fcount:hover,.folder.open .ftitle:hover,
+  .folder.open .fcell:hover b,.folder.open .fcell:hover em{color:var(--r3)}
 
   /* work-page rows: the client name and the meta follow the row */
   .prow:hover .prow-t b,.prow:hover .prow-meta{color:var(--r2)}
