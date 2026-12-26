@@ -890,7 +890,7 @@ a.citem:hover svg{opacity:1}
 
 /* ============================================================
    HOVER — the page answers the mouse
-   Colour only, one step into the darker site red, short enough to
+   Colour only, one step into the mid site red, short enough to
    feel alive and long enough not to snap. Nothing moves, nothing
    changes size. Gated so a touch screen never gets a stuck state.
    ============================================================ */
@@ -907,33 +907,33 @@ a.citem:hover svg{opacity:1}
   .sk-ic img{transition:filter .16s ease}
 
   /* his copy: the accent line, AKA, the category row, the highlighted phrases */
-  .sum-accent:hover,.sum-title:hover,.sum-disc li:hover{color:var(--r3)}
+  .sum-accent:hover,.sum-title:hover,.sum-disc li:hover{color:var(--r2)}
 
   /* section labels and kickers */
   .cv-label:hover,.sum-label:hover,.eyebrow:hover,.clab:hover,
   .shead-k:hover,.phead-sec:hover,.gbar span:hover,.gbar b:hover,
-  .platebar span:hover{color:var(--r3)}
+  .platebar span:hover{color:var(--r2)}
 
   /* an entry in the CV: hovering it brings its own lines up in red */
-  .cv-job:hover>span,.cv-job:hover>em,.cv-job:hover>b{color:var(--r3)}
-  .cv-plain li:hover{color:var(--r3)}
+  .cv-job:hover>span,.cv-job:hover>em,.cv-job:hover>b{color:var(--r2)}
+  .cv-plain li:hover{color:var(--r2)}
 
   /* the skills: the plate goes red and the glyph flips to white, the name follows */
-  .sk:hover .sk-ic{background-color:var(--r3)}
+  .sk:hover .sk-ic{background-color:var(--r2)}
   .sk:hover .sk-ic img{filter:brightness(0) invert(1)}
-  .sk:hover .sk-body b{color:var(--r3)}
+  .sk:hover .sk-body b{color:var(--r2)}
 
   /* the folder: client cells, the script line, the blurb */
-  .fcell:hover b,.fcell:hover em,.fmeta:hover em,.ftitle:hover{color:var(--r3)}
+  .fcell:hover b,.fcell:hover em,.fmeta:hover em,.ftitle:hover{color:var(--r2)}
 
   /* work-page rows: the client name and the meta follow the row */
-  .prow:hover .prow-t b,.prow:hover .prow-meta{color:var(--r3)}
-  .secbar p:hover,.secbar-count:hover{color:var(--r3)}
+  .prow:hover .prow-t b,.prow:hover .prow-meta{color:var(--r2)}
+  .secbar p:hover,.secbar-count:hover{color:var(--r2)}
 
   /* project pages: the facts, the gallery captions */
   .pfacts>div:hover dt,.pfacts>div:hover dd,.plate-cap:hover,
-  .shead-meta dt:hover,.shead-meta dd:hover{color:var(--r3)}
+  .shead-meta dt:hover,.shead-meta dd:hover{color:var(--r2)}
 
   /* the footer line */
-  .foot span:hover{color:var(--r3)}
+  .foot span:hover{color:var(--r2)}
 }
