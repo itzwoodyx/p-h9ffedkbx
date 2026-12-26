@@ -218,16 +218,20 @@ function homeView() {
     <div class="wrap sum-grid">
       <div class="sum-copy">
         <div class="sum-label reveal">Summary</div>
-        <h2 class="sum-name rv-mask" style="--d:90ms">Hassan Aboelnour</h2>
-        <div class="sum-title reveal" style="--d:260ms">Graphic Designer</div>
-        <p class="sum-lead reveal" style="--d:360ms">I'm a graphic designer with nearly four years in social media design and branding. I build bold, eye-catching visuals with a blend of vintage charm and modern elegance.</p>
-        <p class="sum-lead reveal" style="--d:450ms">I've worked with local and international clients, including Wood‑B, a brand I co-founded, C‑Empire Business Solutions and two companies in Germany. I'm happiest working with restaurants and cafés, and I bring speed, elegance and strong organization to every project.</p>
-        <p class="sum-lead reveal" style="--d:540ms">I believe in designs that don't just get noticed. They make an impact.</p>
+        <div class="sum-accent reveal" style="--d:60ms">Graphic Designer</div>
+        <h2 class="sum-name rv-mask" style="--d:90ms">HASSAN ABOELNOUR</h2>
+        <div class="sum-title reveal" style="--d:260ms">AKA : WOODY</div>
+        <div class="sum-body">
+          <p class="sum-lead reveal" style="--d:360ms">Hi, I’m Hassan Mostafa Aboelnour a <mark class="hl">graphic designer</mark> with nearly <mark class="hl">6 years of experience</mark> in social media design and branding. I specialize in crafting bold, eye-catching visuals with a blend of  vintage charm and modern elegance.</p>
+          <p class="sum-lead reveal" style="--d:450ms">I’ve worked with <mark class="hl">local and international clients</mark>, including Wood-B, a brand I proudly <mark class="hl">co-founded</mark>, G-Empire Business Solutions, and two companies based in Germany. I’m passionate about the food industry, <mark class="hl">especially working with restaurants</mark>, and I bring creativity, speed, elegance, and strong organization to every project.</p>
+          <p class="sum-lead reveal" style="--d:540ms">Fluent in <mark class="hl">Photoshop and Illustrator</mark>, and recently expanding into UI/UX design, I believe in creating designs that don’t just get noticed — <mark class="hl">they make an impact</mark>.</p>
+          <p class="sum-lead reveal" style="--d:630ms">My next chapter? <mark class="hl">Growing my brand and exploring new creative fields</mark>.</p>
+        </div>
         <ul class="sum-disc reveal" style="--d:640ms">
           <li>Branding</li><li>Social media</li><li>Menus</li><li>Outdoors</li>
         </ul>
       </div>
-      <figure class="sum-photo rv-img reveal" style="--d:200ms"><img src="assets/img/portrait.jpg" alt="Hassan Aboelnour, graphic designer"></figure>
+      <figure class="sum-fig rv-img reveal" style="--d:200ms" aria-hidden="true"><img class="sum-char" src="assets/img/char.webp" alt="" width="1237" height="1298" decoding="async"></figure>
     </div>
   </section>
 
@@ -550,6 +554,7 @@ function route() {
     initBento();
   }
   initReveals();
+  initSummaryMarks();
   spyNav();
 
   const only = params.get('only');
@@ -661,6 +666,52 @@ document.addEventListener('click', e => {
   e.preventDefault();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
+
+/* ---------------- summary marker ---------------- */
+/* The key phrases are not red text. Each one gets a red marker stroke drawn
+   behind it, left to right, one after another as the copy comes into view,
+   and it stays put: the run happens once per page load, never on scroll back. */
+let marksDone = false;
+function initSummaryMarks() {
+  const body = $('#summary .sum-body');
+  if (!body) return;
+  const marks = $$('.hl', body);
+  if (!marks.length) return;
+
+  marks.forEach((m, i) => {
+    m.style.setProperty('--mk', 'var(--mk' + ((i % 3) + 1) + ')');
+    const w = m.getBoundingClientRect().width || 140;
+    m.style.setProperty('--dur', Math.round(Math.min(560, Math.max(300, 250 + w * 0.6))) + 'ms');
+    m.style.setProperty('--delay', Math.round(i * 150) + 'ms');
+  });
+
+  const settle = () => marks.forEach(m => m.classList.add('is-marked'));
+  if (STILL || REDUCED || marksDone) {
+    marks.forEach(m => { m.style.setProperty('--dur', '0ms'); m.style.setProperty('--delay', '0ms'); });
+    settle(); return;
+  }
+
+  const go = () => { if (marksDone) return; marksDone = true; settle(); };
+  const off = () => {
+    window.removeEventListener('scroll', onScroll2);
+    window.removeEventListener('resize', onScroll2);
+  };
+  let ticking2 = false;
+  function onScroll2() {
+    if (ticking2) return;
+    ticking2 = true;
+    requestAnimationFrame(() => {
+      ticking2 = false;
+      if (!body.isConnected) { off(); return; }
+      const r = body.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      if (r.top < vh * 0.82 && r.bottom > 0) { off(); setTimeout(go, 340); }
+    });
+  }
+  window.addEventListener('scroll', onScroll2, { passive: true });
+  window.addEventListener('resize', onScroll2);
+  onScroll2();
+}
 
 /* ---------------- nav state ---------------- */
 const nav = $('#nav');
