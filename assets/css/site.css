@@ -850,7 +850,7 @@ html[data-rv="b"] .deck.reveal.in .fcell:nth-child(4){animation-delay:.75s}
    filled for now. */
 .ggrid{
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:clamp(12px,1.6vw,20px);
+  gap:clamp(5px,.55vw,8px);
 }
 .gtile{
   display:block;position:relative;aspect-ratio:4/5;
@@ -913,7 +913,7 @@ html[data-rv="b"] .deck.reveal.in .fcell:nth-child(4){animation-delay:.75s}
   .shead-mark img{width:min(52vw,140px);height:60px;object-fit:contain}
   .phead-logo img{width:min(56vw,150px);height:62px;object-fit:contain}
   .shead-meta{grid-template-columns:1fr 1fr}
-  .ggrid{gap:10px}
+  .ggrid{gap:6px}
   .gtile{border-radius:12px}
   .gtile-ov{display:none}
   .design-full img{border-radius:14px}
@@ -1090,3 +1090,11 @@ a.citem:hover svg{opacity:1}
   /* the footer line */
   .foot span:hover{color:var(--r2)}
 }
+
+/* The 21 carved Crepe tiles are 800x1000 with the design 800x800 and a 100px
+   band top and bottom, so the tile is square here and the image is pulled up by
+   exactly that band (10% of its own height) and clipped. No artwork file is
+   touched. When Hassan's own 4:5 exports replace these files, drop this block:
+   the tile goes back to 4:5 and nothing is offset or cropped. */
+.gtile:has(img[src*="art/crepe/"]){aspect-ratio:1/1}
+.gtile:has(img[src*="art/crepe/"]) img{height:auto;object-fit:contain;translate:0 -10%}
