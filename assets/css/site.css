@@ -887,3 +887,53 @@ a.citem:hover svg{opacity:1}
 @media(max-width:560px){.cicon{width:46px;height:46px}.cicon svg{width:20px;height:20px}}
 .page-close{min-height:calc(100vh - 96px);display:flex;flex-direction:column;justify-content:center;padding-top:clamp(60px,10vw,120px);padding-bottom:clamp(60px,10vw,120px)}
 @media(max-width:560px){.page-close{min-height:calc(100vh - 140px)}}
+
+/* ============================================================
+   HOVER — the page answers the mouse
+   Colour only, one step into the darker site red, short enough to
+   feel alive and long enough not to snap. Nothing moves, nothing
+   changes size. Gated so a touch screen never gets a stuck state.
+   ============================================================ */
+@media (hover:hover) and (pointer:fine){
+  /* the base transition, so the return trip is as smooth as the arrival */
+  .cv-job>b,.cv-job>span,.cv-job>em,.cv-plain li,.cv-label,
+  .sum-label,.eyebrow,.clab,.sk-body b,.sk-ic,.fcell b,.fcell em,
+  .fmeta em,.ftitle,.prow-t b,.prow-meta,.secbar p,.secbar-count,
+  .pfacts dt,.pfacts dd,.plate-cap,.gbar span,.gbar b,.platebar span,
+  .shead-k,.shead-meta dt,.shead-meta dd,.phead-sec,.foot span,
+  .sum-accent,.sum-title,.sum-disc li{
+    transition:color .16s ease,background-color .16s ease
+  }
+  .sk-ic img{transition:filter .16s ease}
+
+  /* his copy: the accent line, AKA, the category row, the highlighted phrases */
+  .sum-accent:hover,.sum-title:hover,.sum-disc li:hover{color:var(--r3)}
+
+  /* section labels and kickers */
+  .cv-label:hover,.sum-label:hover,.eyebrow:hover,.clab:hover,
+  .shead-k:hover,.phead-sec:hover,.gbar span:hover,.gbar b:hover,
+  .platebar span:hover{color:var(--r3)}
+
+  /* an entry in the CV: hovering it brings its own lines up in red */
+  .cv-job:hover>span,.cv-job:hover>em,.cv-job:hover>b{color:var(--r3)}
+  .cv-plain li:hover{color:var(--r3)}
+
+  /* the skills: the plate goes red and the glyph flips to white, the name follows */
+  .sk:hover .sk-ic{background-color:var(--r3)}
+  .sk:hover .sk-ic img{filter:brightness(0) invert(1)}
+  .sk:hover .sk-body b{color:var(--r3)}
+
+  /* the folder: client cells, the script line, the blurb */
+  .fcell:hover b,.fcell:hover em,.fmeta:hover em,.ftitle:hover{color:var(--r3)}
+
+  /* work-page rows: the client name and the meta follow the row */
+  .prow:hover .prow-t b,.prow:hover .prow-meta{color:var(--r3)}
+  .secbar p:hover,.secbar-count:hover{color:var(--r3)}
+
+  /* project pages: the facts, the gallery captions */
+  .pfacts dt:hover,.pfacts dd:hover,.plate-cap:hover,
+  .shead-meta dt:hover,.shead-meta dd:hover{color:var(--r3)}
+
+  /* the footer line */
+  .foot span:hover{color:var(--r3)}
+}
