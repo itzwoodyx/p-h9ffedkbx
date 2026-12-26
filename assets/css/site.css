@@ -183,10 +183,13 @@ ul{list-style:none}
 /* the edge fade is a mask on the marquee itself, so the page grid keeps running
    through the logo band instead of being covered by two blocks of ink */
 .clients::before,.clients::after{content:none}
-.marquee{overflow:hidden;
+.marquee{overflow-x:clip;overflow-y:visible;position:relative;z-index:1;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 11vw,#000 calc(100% - 11vw),transparent 100%);
   mask-image:linear-gradient(90deg,transparent 0,#000 11vw,#000 calc(100% - 11vw),transparent 100%);
 }
+/* the hovered row lifts so a popped mark in the top row is never covered by the
+   row below it; the rows are only 10px apart and a popped mark grows past that */
+.marquee:hover{z-index:3}
 .marquee + .marquee{margin-top:10px}
 .marquee-track{display:flex;align-items:center;width:max-content;animation:slide 40.5s linear infinite}
 .marquee-rev .marquee-track{animation-duration:51.1s;animation-direction:reverse}
@@ -218,9 +221,14 @@ ul{list-style:none}
   -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
   -webkit-mask-position:center;mask-position:center;
   -webkit-mask-size:contain;mask-size:contain;
-  transition:background-color .16s ease;
+  transform-origin:50% 50%;
+  transition:background-color .16s ease,transform .24s cubic-bezier(.16,.84,.24,1);
 }
-.mq-logo:hover .mq-mark{background-color:var(--r2)}
+/* hover pop: the mark reads bigger and stays the full site red. Only the mark
+   scales, so the row's rhythm and the band's height do not move, and the row is
+   clipped on x only, which gives the pop the vertical room it needs. */
+.mq-logo:hover{z-index:5}
+.mq-logo:hover .mq-mark{background-color:var(--r2);transform:scale(1.3)}
 @keyframes slide{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
 
