@@ -16,6 +16,18 @@ if (STILL) document.documentElement.classList.add('still');
 const plate = n => `assets/art/p${String(n).padStart(2, '0')}.jpg`;
 const cover = slug => `assets/img/covers2/${slug}.jpg`;
 
+/* a project can ship its designs already carved, one 4:5 file each (art, in
+   the same order as pages) instead of one plate holding several designs. */
+const srcOf = (p, n) => {
+  const i = (p.pages || []).indexOf(Number(n));
+  return (p.art && i > -1) ? p.art[i] : plate(n);
+};
+
+/* The Crepe Company: the four presentation boards cut apart into the 21
+   designs they held, so each tile is one design and nothing is cropped. */
+const CREPE_SHOTS = Array.from({ length: 21 }, (_, i) => `assets/art/crepe/d${String(i + 1).padStart(2, '0')}.jpg`);
+const CREPE_PAGES = CREPE_SHOTS.map((_, i) => 101 + i);
+
 const SECTIONS = [
   {
     id: 'branding', num: '01', title: 'Branding', script: 'identities', layout: 'plates',
@@ -49,7 +61,7 @@ const SECTIONS = [
     projects: [
       { id: 'crepe', name: 'The Crepe Company', script: 'restaurant', slug: 'crepe',
         sector: 'Restaurant · crepes and pizza', scope: 'Social system · Feed',
-        tools: ['Ai', 'Ps'], pages: [11, 12, 13, 14] },
+        tools: ['Ai', 'Ps'], pages: CREPE_PAGES, art: CREPE_SHOTS },
       { id: 'the-bun', name: 'The Bun', script: 'burgers', slug: 'the-bun',
         sector: 'Burger restaurant', scope: 'Social system · Feed',
         tools: ['Ai', 'Ps'], pages: [15, 16, 17, 18] },
@@ -553,7 +565,7 @@ function designTiles(sec, p, pages, offset) {
   return pages.map((n, i) => `
     <a class="gtile" href="#/work/${sec.id}/${p.id}/${n}"
        aria-label="${esc(p.name)} — design ${offset + i + 1}">
-      <img src="${plate(n)}" alt="${esc(p.name)} — design ${offset + i + 1}"${STILL ? '' : ' loading="lazy" decoding="async"'}>
+      <img src="${srcOf(p, n)}" alt="${esc(p.name)} — design ${offset + i + 1}"${STILL ? '' : ' loading="lazy" decoding="async"'}>
       <span class="gtile-ov"><span>Open design<i></i></span></span>
     </a>`).join('');
 }
@@ -655,7 +667,7 @@ function designView(sec, p, n) {
       </header>
 
       <figure class="design-full rv-img reveal">
-        <img src="${plate(num)}" alt="${esc(p.name)} — design ${idx + 1}">
+        <img src="${srcOf(p, num)}" alt="${esc(p.name)} — design ${idx + 1}">
         <figcaption>
           <b>${esc(p.name)}</b>
           <span>${esc(p.scope)}</span>
