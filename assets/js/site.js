@@ -112,42 +112,42 @@ const findProj = (secId, pid) => {
 };
 
 const CLIENT_LOGOS = [
-  ['wood-b', 'Wood-B', 230, 82],
-  ['the-crepe-company', 'The Crepe Company', 197, 158],
-  ['the-bun', 'The Bun', 200, 158],
-  ['banino', 'Banino', 158, 158],
-  ['crave', 'Crave', 158, 51],
-  ['koffee-rise', 'Koffee Rise', 97, 130],
-  ['half-million', 'Half Million', 216, 74],
-  ['g-empire', 'G-Empire Business Solutions', 239, 59],
-  ['harrods-pizza', 'Harrods Pizza', 183, 77],
-  ['la-rosto', 'La Rosto', 222, 64],
-  ['pizza-pino', 'Pizza Pino', 157, 113],
-  ['al-halawany', 'Al Halawany', 94, 164],
-  ['al-pasha', 'Al Pasha', 194, 153],
-  ['aladawi', 'Aladawi', 213, 68],
-  ['click-solutions', 'Click Solutions', 120, 164],
-  ['classic-bakery', 'Classic Bakery', 228, 76],
-  ['crispo', 'Crispo', 181, 124],
-  ['cursor', 'Cursor', 239, 56],
-  ['fish-club', 'Fish Club', 222, 57],
-  ['fo-taste', 'FO Taste', 152, 154],
-  ['food-corner', 'Food Corner', 199, 47],
-  ['mediglow', 'MediGlow', 184, 96],
-  ['micro-vision', 'Micro Vision', 118, 135],
-  ['oros', 'ORO\'S', 158, 80],
-  ['papa-kufta', 'Papa Kufta', 158, 81],
-  ['pura', 'Pura', 199, 43],
-  ['qada', 'Qada', 138, 87],
-  ['sirina-dental', 'Sirina Dental', 192, 56],
-  ['smart', 'Smart', 158, 75],
-  ['streak', 'Streak', 158, 113],
-  ['taco', 'Taco', 193, 86],
-  ['tastro', 'Tastro', 141, 75],
-  ['tokyo-grill', 'Tokyo Grill', 205, 130],
-  ['toskanini', 'Toskanini', 114, 119],
-  ['trago', 'Trago', 207, 43],
-  ['ura-sushi', 'Ura Sushi', 158, 130]
+  ['wood-b', 'Wood-B', 230, 82, 0.968],
+  ['the-crepe-company', 'The Crepe Company', 186, 158, 1.265],
+  ['the-bun', 'The Bun', 200, 158, 1.225],
+  ['banino', 'Banino', 158, 158, 1.304],
+  ['crave', 'Crave', 158, 51, 0.949],
+  ['koffee-rise', 'Koffee Rise', 97, 130, 1.344],
+  ['half-million', 'Half Million', 216, 74, 0.949],
+  ['g-empire', 'G-Empire Business Solutions', 239, 59, 0.889],
+  ['harrods-pizza', 'Harrods Pizza', 183, 76, 0.988],
+  ['la-rosto', 'La Rosto', 222, 64, 0.909],
+  ['pizza-pino', 'Pizza Pino', 157, 103, 1.146],
+  ['al-halawany', 'Al Halawany', 94, 164, 1.383],
+  ['al-pasha', 'Al Pasha', 194, 153, 1.186],
+  ['aladawi', 'Aladawi', 213, 68, 0.949],
+  ['click-solutions', 'Click Solutions', 120, 164, 1.344],
+  ['classic-bakery', 'Classic Bakery', 228, 76, 0.949],
+  ['crispo', 'Crispo', 181, 124, 1.107],
+  ['cursor', 'Cursor', 239, 56, 0.889],
+  ['fish-club', 'Fish Club', 222, 57, 0.909],
+  ['fo-taste', 'FO Taste', 152, 154, 1.304],
+  ['food-corner', 'Food Corner', 198, 47, 0.889],
+  ['mediglow', 'MediGlow', 184, 96, 1.028],
+  ['micro-vision', 'Micro Vision', 118, 135, 1.344],
+  ['oros', 'ORO\'S', 158, 80, 1.028],
+  ['papa-kufta', 'Papa Kufta', 158, 81, 1.028],
+  ['pura', 'Pura', 199, 43, 0.870],
+  ['qada', 'Qada', 138, 87, 1.107],
+  ['sirina-dental', 'Sirina Dental', 192, 56, 0.929],
+  ['smart', 'Smart', 158, 75, 1.008],
+  ['streak', 'Streak', 158, 113, 1.107],
+  ['taco', 'Taco', 193, 86, 1.008],
+  ['tastro', 'Tastro', 141, 75, 1.047],
+  ['tokyo-grill', 'Tokyo Grill', 205, 130, 1.107],
+  ['toskanini', 'Toskanini', 114, 119, 1.304],
+  ['trago', 'Trago', 207, 43, 0.870],
+  ['ura-sushi', 'Ura Sushi', 158, 130, 1.186]
 ];
 
 /* ---------------- helpers ---------------- */
@@ -223,8 +223,11 @@ function homeView() {
   // the marks are white PNGs used as masks, so their colour is set in CSS:
   // steady white at rest, the site red on hover. Width follows the mark's
   // own proportion, capped, so one optical height holds across the set.
-  const marquee = arr => arr.map(([slug, name, w, h]) =>
-    `<span class="mq-logo${(w / h) < 1.1 ? ' sq' : ''}" role="img" aria-label="${esc(name)}" style="--ar:${w}/${h}"><i class="mq-mark" style="-webkit-mask-image:url(assets/img/clients/${slug}.png);mask-image:url(assets/img/clients/${slug}.png)"></i></span>`).join('');
+  // the marks are white PNGs used as masks, so their colour is set in CSS:
+  // steady white at rest, the site red on hover. Each carries its own optical
+  // factor --k, so a badge reads level with a wordmark instead of small.
+  const marquee = arr => arr.map(([slug, name, w, h, k]) =>
+    `<span class="mq-logo" role="img" aria-label="${esc(name)}" style="--ar:${w}/${h};--k:${k}"><i class="mq-mark" style="-webkit-mask-image:url(assets/img/clients/${slug}.png);mask-image:url(assets/img/clients/${slug}.png)"></i></span>`).join('');
 
   return `
   <!-- ENTRANCE: image alone → the figure falls → PORTFOLIO arrives -->
