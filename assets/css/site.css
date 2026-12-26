@@ -931,7 +931,7 @@ a.citem:hover svg{opacity:1}
   .secbar p:hover,.secbar-count:hover{color:var(--r3)}
 
   /* project pages: the facts, the gallery captions */
-  .pfacts dt:hover,.pfacts dd:hover,.plate-cap:hover,
+  .pfacts>div:hover dt,.pfacts>div:hover dd,.plate-cap:hover,
   .shead-meta dt:hover,.shead-meta dd:hover{color:var(--r3)}
 
   /* the footer line */
