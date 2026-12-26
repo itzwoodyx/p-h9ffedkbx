@@ -875,7 +875,7 @@ html[data-rv="b"] .deck.reveal.in .fcell:nth-child(4){animation-delay:.75s}
 .gtile:hover{transform:translateY(-4px) scale(1.015);border-color:rgba(249,39,44,.28);box-shadow:0 26px 50px -30px rgba(0,0,0,.95)}
 /* the design drains to grey and softens as the tile lifts: a small move, and the
    colour going is what carries the hover, not the movement */
-.gtile:hover img{transform:scale(1.015);filter:grayscale(1) blur(.5px)}
+.gtile:hover img{transform:scale(1.015);filter:grayscale(1) blur(1px)}
 .gtile:hover .gtile-ov{opacity:1}
 .gcamp{
   display:flex;align-items:center;gap:clamp(10px,1.6vw,18px);flex-wrap:wrap;
