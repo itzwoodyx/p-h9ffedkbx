@@ -936,8 +936,17 @@ html.is-viewer body{padding-right:var(--sbw,0px)}
 .vwr-notes dd{margin:0;font-size:13px;line-height:1.62;color:#D9D6D1}
 .vwr-tags{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:auto 0 0;
   padding:clamp(18px,2vw,24px) 0 0}
+/* the tags under the notes fill solid on hover: white ground, black text, fast
+   enough to read as a press rather than a fade. Shape, size and spacing are
+   untouched, and nothing fires on touch, where there is no hover to leave. */
 .vwr-tags li{font-size:10.5px;line-height:1.5;color:var(--fg-2);
-  border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 10px}
+  border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 10px;
+  transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease)}
+@media (hover:hover){
+  .vwr-tags li:hover{background:#fff;border-color:#fff;color:#0C0C0C}
+}
+.vwr-tags li:focus-visible{background:#fff;border-color:#fff;color:#0C0C0C;
+  outline:2px solid #fff;outline-offset:2px}
 .vwr-nav{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:space-between;
   padding:0 clamp(10px,1.6vw,26px);pointer-events:none}
 .vwr-mcount{display:none}
