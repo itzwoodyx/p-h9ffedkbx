@@ -884,17 +884,11 @@ html[data-rv="b"] .deck.reveal.in .fcell:nth-child(4){animation-delay:.75s}
    colour going is what carries the hover, not the movement */
 .gtile:hover img{transform:scale(1.015);filter:grayscale(1) blur(1px)}
 .gtile:hover .gtile-ov{opacity:1}
-.gcamp{
-  display:flex;align-items:center;gap:clamp(10px,1.6vw,18px);flex-wrap:wrap;
-  margin:clamp(26px,3.4vw,44px) 0 clamp(14px,2vw,20px);
-}
-.gcamp-k{font-size:12px;font-weight:600;letter-spacing:0;color:var(--r1)}
-.gcamp-n{
-  font-family:'Mont',system-ui,sans-serif;font-weight:800;
-  font-size:clamp(19px,2.4vw,30px);color:#fff;letter-spacing:-.02em;line-height:1;
-}
-.gcamp i{flex:1;height:1px;background:var(--line-2);min-width:20px}
-.gcamp-c{font-size:11px;letter-spacing:0;color:var(--fg-3)}
+/* campaign sections sit below the feed with nothing between them but their own
+   label row: the rule under the label is what starts the designs, and the row's
+   own top margin is the whole gap, so no band of empty space opens above a
+   campaign and the word is not boxed in by two rules */
+.gsec + .gsec{margin-top:0}
 
 /* ---------------- the design viewer ---------------- */
 /* A design opens over the page he is already on: the page dims and softens
@@ -1011,7 +1005,7 @@ html.still .viewer,html.still .vwr-card,html.still .vwr-img{transition:none}
    TYPE SYSTEM — one scale, display caps only where the name is loud
    ============================================================ */
 .display,.lockup-word .word,.marquee-track span,.prow-t b,.fcell b,
-.nextsec b,.siblings b,.gcamp-n,.tile-cap b,.cta .t,.mail{text-transform:uppercase}
+.nextsec b,.siblings b,.tile-cap b,.cta .t,.mail{text-transform:uppercase}
 .display{letter-spacing:-.025em;line-height:.95}
 .h1-lg{font-size:clamp(34px,5.8vw,86px)}
 .h2-lg{font-size:clamp(28px,4.4vw,58px)}

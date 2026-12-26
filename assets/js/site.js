@@ -16,12 +16,10 @@ if (STILL) document.documentElement.classList.add('still');
 const plate = n => `assets/art/p${String(n).padStart(2, '0')}.jpg`;
 const cover = slug => `assets/img/covers2/${slug}.jpg`;
 
-/* a project can ship its designs already carved, one 4:5 file each (art, in
-   the same order as pages) instead of one plate holding several designs. */
-const srcOf = (p, n) => {
-  const i = (p.pages || []).indexOf(Number(n));
-  return (p.art && i > -1) ? p.art[i] : plate(n);
-};
+/* a project can ship its designs already carved, one 4:5 file each, keyed by
+   the design's own number, so a design keeps its artwork wherever it is placed:
+   in the feed or in a campaign section below it. */
+const srcOf = (p, n) => (p.art && p.art[String(n)]) ? p.art[String(n)] : plate(n);
 
 /* the client marks are white-on-transparent at very different shapes (a 4.8:1
    wordmark next to a round badge), so they are sized by optical area, not by a
@@ -55,6 +53,7 @@ const logoSize2 = (p, area, maxW, maxH, mArea, mMaxW, mMaxH) => {
    designs they held, so each tile is one design and nothing is cropped. */
 const CREPE_SHOTS = Array.from({ length: 21 }, (_, i) => `assets/art/crepe/d${String(i + 1).padStart(2, '0')}.jpg`);
 const CREPE_PAGES = CREPE_SHOTS.map((_, i) => 101 + i);
+const CREPE_ART = Object.fromEntries(CREPE_PAGES.map((n, i) => [n, CREPE_SHOTS[i]]));
 
 /* The client intro under the name. Hassan sends each client's own copy later; until
    then every project carries the Crepe text as a placeholder, so the space is real.
@@ -113,10 +112,20 @@ const SECTIONS = [
     blurb: 'Feeds, post systems and templates, client by client.',
     desc: `Social media visuals where every design reflects the brand’s personality and communicates its message clearly, creating engaging content that attracts attention and helps brands stand out online.`,
     projects: [
+      /* The 21 carved designs, split by what the artwork actually is: the
+         soft opening, the seven new branches and the Faisal opening are one
+         campaign; the three "free wrap" giveaway posts are another; everything
+         else runs in the feed. */
       { id: 'crepe', name: 'The Crepe Company', script: 'restaurant', slug: 'crepe',
         sector: 'Restaurant', scope: 'Social system · Feed',
         intro: INTRO_PLACEHOLDER,
-        tools: ['Ai', 'Ps'], pages: CREPE_PAGES, art: CREPE_SHOTS,
+        tools: ['Ai', 'Ps'],
+        pages: [101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 113, 114, 116, 117, 118],
+        campaigns: [
+          { name: 'Opening campaign', pages: [112, 119, 121] },
+          { name: 'Giveaway campaign', pages: [111, 115, 120] }
+        ],
+        art: CREPE_ART,
         logo: 'assets/img/clients/the-crepe-company.png' },
       { id: 'the-bun', name: 'The Bun', script: 'burgers', slug: 'the-bun',
         sector: 'Restaurant', scope: 'Social system · Feed',
@@ -657,23 +666,25 @@ function designTiles(sec, p, pages, offset) {
 }
 
 function socialView(sec, p) {
-  const groups = [];
-  if (p.pages.length) groups.push({ name: null, pages: p.pages });
-  (p.campaigns || []).forEach(c => groups.push({ name: c.name, pages: c.pages }));
+  /* the feed first, then one section per named campaign: each with its own
+     label row and count, divided from the one before it */
+  const sections = [];
+  if (p.pages.length) sections.push({ name: 'The feed', pages: p.pages });
+  (p.campaigns || []).forEach(c => { if (c.pages.length) sections.push({ name: c.name, pages: c.pages }); });
 
-  const total = groups.reduce((n, g) => n + g.pages.length, 0);
+  const total = sections.reduce((n, s) => n + s.pages.length, 0);
   let offset = 0;
-  const body = groups.map(g => {
-    const grid = `<div class="ggrid${g.name ? ' ggrid-camp' : ''}">${designTiles(sec, p, g.pages, offset)}</div>`;
-    offset += g.pages.length;
-    if (!g.name) return grid;
+  const body = sections.map((s, i) => {
+    const grid = `<div class="ggrid">${designTiles(sec, p, s.pages, offset)}</div>`;
+    offset += s.pages.length;
     return `
-      <div class="gcamp reveal">
-        <span class="gcamp-k">Campaign</span>
-        <b class="gcamp-n">${esc(g.name)}</b>
-        <i></i>
-        <span class="gcamp-c">${g.pages.length} ${g.pages.length === 1 ? 'design' : 'designs'}</span>
-      </div>${grid}`;
+      <section class="gsec">
+        <div class="gbar${i ? ' gbar-camp' : ''} reveal">
+          <span>${esc(s.name)}</span>
+          <span>${s.pages.length} ${s.pages.length === 1 ? 'design' : 'designs'}</span>
+        </div>
+        ${grid}
+      </section>`;
   }).join('');
 
   const i = sec.projects.findIndex(x => x.id === p.id);
@@ -703,11 +714,6 @@ function socialView(sec, p) {
           </dl>
         </div>
       </header>
-
-      <div class="gbar reveal">
-        <span>The feed</span>
-        <span>${String(total).padStart(2, '0')} designs</span>
-      </div>
 
       ${body}
 
