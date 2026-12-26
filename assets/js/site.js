@@ -208,12 +208,14 @@ function homeView() {
   const openSec = SECTIONS[0];
   const backSecs = SECTIONS.slice(1).reverse();
   const tabPos = ['left', 'mid', 'right', 'mid'];
-  // every closed folder carries its own copy; hovering peeks at the first line
-  // of it (see .folder.closed in the stylesheet)
+  // every closed folder carries the same row the open panel leads with - its
+  // number and its script word - and hovering peeks at exactly that row
+  // (see .folder.closed in the stylesheet)
   const closedRows = backSecs.map((s, i) => `
     <a class="folder closed f${SECTIONS.length - i}" href="#/work/${s.id}">
       <span class="ftab ${tabPos[i]}"><b>${s.num}</b>${s.title}</span>
       <span class="fcontents">
+        <span class="fmeta"><b>${s.num}</b><em>${esc(s.script)}</em></span>
         <span class="ftitle">${esc(s.blurb)}</span>
         <p class="fdesc">${esc(s.desc)}</p>
       </span>
