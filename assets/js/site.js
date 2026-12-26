@@ -218,7 +218,7 @@ function homeView() {
     </a>`;
 
   const marquee = arr => arr.map(([slug, name, w, h]) =>
-    `<span class="mq-logo${(w / h) < 1.1 ? ' sq' : ''}"><img src="assets/img/clients/${slug}.png" alt="${esc(name)}" width="${w}" height="${h}" loading="lazy" decoding="async"></span>`).join('');
+    `<span class="mq-logo${(w / h) < 1.1 ? ' sq' : ''}"><img src="assets/img/clients/${slug}.png" alt="${esc(name)}" width="${w}" height="${h}" decoding="async"></span>`).join('');
 
   return `
   <!-- ENTRANCE: image alone → the figure falls → PORTFOLIO arrives -->
