@@ -466,9 +466,59 @@ a.plate .plate-frame{display:block}
 
 
 /* ---------------- reveals ---------------- */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0ms)}
-.reveal.in{opacity:1;transform:none}
-.still .reveal{opacity:1;transform:none;transition:none}
+/* Hidden states only exist while the script runs, so nothing can be left
+   invisible if JS fails. Reveals are CSS *animations*, not transitions: an
+   element keeps its own hover transition (the drawer's lift, the tile hover)
+   instead of having it overwritten. `translate` / `scale` are used rather
+   than `transform` so a reveal never fights a layout or hover transform. */
+.js .reveal{opacity:0}
+.js .reveal.in{animation:rvRise .9s cubic-bezier(.19,1,.22,1) both;animation-delay:var(--d,0ms)}
+
+/* big type rises out of its own mask */
+.js .rv-mask{clip-path:inset(0 0 106% 0);opacity:.35;translate:0 16px}
+.js .rv-mask.in{animation:rvMask 1.15s cubic-bezier(.19,1,.22,1) both;animation-delay:var(--d,0ms)}
+
+/* children arrive one after another */
+.js .rv-stagger>*{opacity:0}
+.js .rv-stagger.in>*{animation:rvRise .85s cubic-bezier(.19,1,.22,1) both;animation-delay:calc(var(--i,0) * 90ms + var(--d,0ms))}
+
+/* images settle out of a slight zoom */
+.js .rv-img{overflow:hidden}
+.js .rv-img img{scale:1.07}
+.js .rv-img.in img{animation:rvImg 1.4s cubic-bezier(.19,1,.22,1) both;animation-delay:var(--d,0ms)}
+
+/* the drawer: folders stack in, then the open folder's contents follow */
+.js .deck.reveal .folder{opacity:0;translate:0 34px}
+.js .deck.reveal.in .folder{animation:rvRise .95s cubic-bezier(.19,1,.22,1) both}
+.js .deck.reveal.in .folder:nth-child(1){animation-delay:.05s}
+.js .deck.reveal.in .folder:nth-child(2){animation-delay:.16s}
+.js .deck.reveal.in .folder:nth-child(3){animation-delay:.27s}
+.js .deck.reveal.in .folder:nth-child(4){animation-delay:.38s}
+.js .deck.reveal .fmeta,.js .deck.reveal .fcount,.js .deck.reveal .ftitle,.js .deck.reveal .fcell{opacity:0;translate:0 22px}
+.js .deck.reveal.in .fmeta,.js .deck.reveal.in .fcount,.js .deck.reveal.in .ftitle,.js .deck.reveal.in .fcell{animation:rvRise .8s cubic-bezier(.19,1,.22,1) both}
+.js .deck.reveal.in .fmeta{animation-delay:.58s}
+.js .deck.reveal.in .fcount{animation-delay:.64s}
+.js .deck.reveal.in .ftitle{animation-delay:.70s}
+.js .deck.reveal.in .fcell{animation-delay:.78s}
+.js .deck.reveal.in .fcell:nth-child(2){animation-delay:.84s}
+.js .deck.reveal.in .fcell:nth-child(3){animation-delay:.90s}
+.js .deck.reveal.in .fcell:nth-child(4){animation-delay:.96s}
+
+@keyframes rvRise{from{opacity:0;translate:0 30px}to{opacity:1;translate:0 0}}
+@keyframes rvMask{
+  from{clip-path:inset(0 0 106% 0);opacity:.35;translate:0 16px}
+  to{clip-path:inset(0 0 -18% 0);opacity:1;translate:0 0}
+}
+@keyframes rvImg{from{scale:1.07}to{scale:1}}
+
+/* reduced motion: everything simply visible */
+@media(prefers-reduced-motion:reduce){
+  .js .reveal,.js .rv-mask,.js .rv-stagger>*,.js .rv-img img,
+  .js .deck.reveal .folder,.js .deck.reveal .fmeta,.js .deck.reveal .fcount,
+  .js .deck.reveal .ftitle,.js .deck.reveal .fcell{
+    opacity:1!important;translate:0 0!important;clip-path:none!important;scale:1!important;animation:none!important;
+  }
+}
 
 /* ---------------- responsive ---------------- */
 @media(max-width:1000px){
@@ -533,7 +583,7 @@ a.plate .plate-frame{display:block}
 /* ---------------- still / screenshot mode ---------------- */
 .still .entrance{height:900px}
 .still .pin{position:relative;height:900px}
-.still .reveal{opacity:1;transform:none;transition:none}
+.still .reveal,.still .rv-mask,.still .rv-stagger>*,.still .rv-img img,.still .deck.reveal .folder,.still .deck.reveal .fmeta,.still .deck.reveal .fcount,.still .deck.reveal .ftitle,.still .deck.reveal .fcell{opacity:1!important;translate:0 0!important;clip-path:none!important;scale:1!important;animation:none!important}
 @media(max-width:760px){.still .entrance,.still .pin{height:780px}}
 
 /* ============================================================

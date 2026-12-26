@@ -6,6 +6,7 @@
 
 const params = new URLSearchParams(location.search);
 const STILL = params.has('still');
+document.documentElement.classList.add('js');
 if (STILL) document.documentElement.classList.add('still');
 
 /* ---------------- data ---------------- */
@@ -138,7 +139,7 @@ const ICON_PIN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 function closeSection(cls) {
   return `
   <section class="close ${cls || ''}" id="contact">
-    <div class="wrap close-inner reveal">
+    <div class="wrap close-inner rv-stagger">
       <p class="close-lead">Have a brand to build?</p>
       <div class="close-items">
         <a class="citem" href="tel:+201206988079">${ICON_PHONE}+20 120 698 8079</a>
@@ -203,29 +204,29 @@ function homeView() {
 
   <!-- SUMMARY -->
   <section class="summary" id="summary">
-    <div class="wrap sum-grid reveal">
+    <div class="wrap sum-grid">
       <div class="sum-copy">
-        <div class="sum-label">Summary</div>
-        <h2 class="sum-name">Hassan Aboelnour</h2>
-        <div class="sum-title">Graphic Designer</div>
-        <p class="sum-lead">I'm a graphic designer with nearly four years in social media design and branding. I build bold, eye-catching visuals with a blend of vintage charm and modern elegance.</p>
-        <p class="sum-lead">I've worked with local and international clients, including Wood‑B, a brand I co-founded, C‑Empire Business Solutions and two companies in Germany. I'm happiest working with restaurants and cafés, and I bring speed, elegance and strong organization to every project.</p>
-        <p class="sum-lead">I believe in designs that don't just get noticed. They make an impact.</p>
-        <ul class="sum-disc">
+        <div class="sum-label reveal">Summary</div>
+        <h2 class="sum-name rv-mask" style="--d:90ms">Hassan Aboelnour</h2>
+        <div class="sum-title reveal" style="--d:260ms">Graphic Designer</div>
+        <p class="sum-lead reveal" style="--d:360ms">I'm a graphic designer with nearly four years in social media design and branding. I build bold, eye-catching visuals with a blend of vintage charm and modern elegance.</p>
+        <p class="sum-lead reveal" style="--d:450ms">I've worked with local and international clients, including Wood‑B, a brand I co-founded, C‑Empire Business Solutions and two companies in Germany. I'm happiest working with restaurants and cafés, and I bring speed, elegance and strong organization to every project.</p>
+        <p class="sum-lead reveal" style="--d:540ms">I believe in designs that don't just get noticed. They make an impact.</p>
+        <ul class="sum-disc reveal" style="--d:640ms">
           <li>Branding</li><li>Social media</li><li>Menus</li><li>Outdoors</li>
         </ul>
       </div>
-      <figure class="sum-photo"><img src="assets/img/portrait.jpg" alt="Hassan Aboelnour, graphic designer"></figure>
+      <figure class="sum-photo rv-img reveal" style="--d:200ms"><img src="assets/img/portrait.jpg" alt="Hassan Aboelnour, graphic designer"></figure>
     </div>
   </section>
 
   <!-- CLIENTS -->
   <section class="clients" id="clients" aria-label="Clients">
-    <div class="clab">Clients &amp; brands</div>
-    <div class="marquee">
+    <div class="clab reveal">Clients &amp; brands</div>
+    <div class="marquee reveal" style="--d:80ms">
       <div class="marquee-track">${marquee(CLIENTS)}${marquee(CLIENTS)}</div>
     </div>
-    <div class="marquee marquee-rev">
+    <div class="marquee marquee-rev reveal" style="--d:160ms">
       <div class="marquee-track">${marquee(CLIENTS.slice().reverse())}${marquee(CLIENTS.slice().reverse())}</div>
     </div>
   </section>
@@ -270,14 +271,14 @@ function sectionView(sec) {
 
       <header class="sechead">
         <div class="divider reveal"><span class="div-num">${sec.num}</span></div>
-        <h1 class="display h1-lg reveal">${sec.title}</h1>
+        <h1 class="display h1-lg rv-mask" style="--d:60ms">${sec.title}</h1>
         <div class="secbar reveal">
           <p>${esc(sec.blurb)}</p>
           <span class="secbar-count">${sec.projects.length} ${sec.projects.length === 1 ? 'client' : 'clients'}</span>
         </div>
       </header>
 
-      <div class="plist reveal">${rows}</div>
+      <div class="plist rv-stagger">${rows}</div>
 
       <div class="pagefoot reveal">
         <a class="backlink" href="#/">All sections<i></i></a>
@@ -294,7 +295,7 @@ function sectionView(sec) {
 function projectView(sec, p) {
   const idx = sec.projects.findIndex(x => x.id === p.id);
   const plates = p.pages.map((n, i) => `
-    <figure class="plate reveal" style="--d:${Math.min(i, 6) * 70}ms">
+    <figure class="plate rv-img reveal" style="--d:${Math.min(i, 6) * 70}ms">
       <a class="plate-frame" href="${plate(n)}" target="_blank" rel="noopener" aria-label="Open plate ${i + 1} full size">
         <img src="${plate(n)}" alt="${esc(p.name)} — plate ${i + 1}"${STILL ? '' : ' loading="lazy" decoding="async"'}>
       </a>
@@ -331,11 +332,11 @@ function projectView(sec, p) {
           <span>${p.pages.length} ${p.pages.length === 1 ? 'plate' : 'plates'}</span>
         </div>
 
-        <div class="ptitle reveal">
-          <h1 class="display">${esc(p.name)}</h1>
+        <div class="ptitle">
+          <h1 class="display rv-mask" style="--d:80ms">${esc(p.name)}</h1>
         </div>
 
-        <dl class="pfacts reveal">
+        <dl class="pfacts rv-stagger">
           <div><dt>Client</dt><dd>${esc(p.name)}</dd></div>
           <div><dt>Sector</dt><dd>${esc(p.sector)}</dd></div>
           <div><dt>Scope</dt><dd>${esc(p.scope)}</dd></div>
@@ -364,7 +365,7 @@ function projectView(sec, p) {
 /* ---------------- social client page (plain grid) ---------------- */
 function designTiles(sec, p, pages, offset) {
   return pages.map((n, i) => `
-    <a class="gtile" href="#/work/${sec.id}/${p.id}/${n}" style="--d:${Math.min(i, 9) * 45}ms"
+    <a class="gtile" href="#/work/${sec.id}/${p.id}/${n}"
        aria-label="${esc(p.name)} — design ${offset + i + 1}">
       <img src="${plate(n)}" alt="${esc(p.name)} — design ${offset + i + 1}"${STILL ? '' : ' loading="lazy" decoding="async"'}>
       <span class="gtile-ov"><span>Open design<i></i></span></span>
@@ -379,7 +380,7 @@ function socialView(sec, p) {
   const total = groups.reduce((n, g) => n + g.pages.length, 0);
   let offset = 0;
   const body = groups.map(g => {
-    const grid = `<div class="ggrid${g.name ? ' ggrid-camp' : ''} reveal">${designTiles(sec, p, g.pages, offset)}</div>`;
+    const grid = `<div class="ggrid${g.name ? ' ggrid-camp' : ''} rv-stagger">${designTiles(sec, p, g.pages, offset)}</div>`;
     offset += g.pages.length;
     if (!g.name) return grid;
     return `
@@ -407,9 +408,9 @@ function socialView(sec, p) {
           <span class="shead-logo reveal"><img src="${cover(p.slug)}" alt="${esc(p.name)}"></span>
           <div class="shead-id">
             <span class="shead-k reveal">${sec.num} · ${sec.title}</span>
-            <h1 class="display reveal">${esc(p.name)}</h1>
+            <h1 class="display rv-mask" style="--d:60ms">${esc(p.name)}</h1>
           </div>
-          <dl class="shead-meta reveal">
+          <dl class="shead-meta rv-stagger">
             <div><dt>Sector</dt><dd>${esc(p.sector)}</dd></div>
             <div><dt>Scope</dt><dd>${esc(p.scope)}</dd></div>
             <div><dt>Designs</dt><dd>${String(total).padStart(2, '0')}</dd></div>
@@ -467,7 +468,7 @@ function designView(sec, p, n) {
         </div>
       </header>
 
-      <figure class="design-full reveal">
+      <figure class="design-full rv-img reveal">
         <img src="${plate(num)}" alt="${esc(p.name)} — design ${idx + 1}">
         <figcaption>
           <b>${esc(p.name)}</b>
@@ -569,16 +570,55 @@ function initBento() {
 }
 
 /* ---------------- reveals ---------------- */
-let io = null;
+/* Every block arrives as it enters the viewport instead of being present from
+   the first frame. The check is a rect scan on scroll rather than an
+   IntersectionObserver, because a masked headline has a clipped (zero area)
+   box and an observer would never fire for it. Anything already on screen at
+   load is released on the next frame so its transition still plays. */
+let rvPending = [];
+let rvTicking = false;
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RV = '.reveal,.rv-mask,.rv-stagger,.rv-img';
+
+function rvScan() {
+  if (!rvPending.length) return;
+  const vh = window.innerHeight || 800;
+  rvPending = rvPending.filter(el => {
+    if (!el.isConnected) return false;
+    const r = el.getBoundingClientRect();
+    if (r.top < vh * 0.94 && r.bottom > -60) { el.classList.add('in'); return false; }
+    return true;
+  });
+  if (!rvPending.length) {
+    window.removeEventListener('scroll', rvOnScroll);
+    window.removeEventListener('resize', rvOnScroll);
+  }
+}
+
+function rvOnScroll() {
+  if (rvTicking) return;
+  rvTicking = true;
+  requestAnimationFrame(() => { rvTicking = false; rvScan(); });
+}
+
 function initReveals() {
-  if (io) io.disconnect();
-  io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  // number the children of every stagger group so CSS can delay them in order
+  $$('.rv-stagger').forEach(group => {
+    Array.from(group.children).forEach((child, i) => {
+      if (!child.style.getPropertyValue('--i')) child.style.setProperty('--i', Math.min(i, 9));
     });
-  }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
-  $$('.reveal').forEach(el => io.observe(el));
-  if (STILL) $$('.reveal').forEach(el => el.classList.add('in'));
+  });
+
+  const targets = $$(RV);
+  window.removeEventListener('scroll', rvOnScroll);
+  window.removeEventListener('resize', rvOnScroll);
+
+  if (STILL || REDUCED) { targets.forEach(el => el.classList.add('in')); rvPending = []; return; }
+
+  rvPending = targets;
+  window.addEventListener('scroll', rvOnScroll, { passive: true });
+  window.addEventListener('resize', rvOnScroll, { passive: true });
+  requestAnimationFrame(rvScan);
 }
 
 /* ---------------- nav state ---------------- */
