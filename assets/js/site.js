@@ -646,6 +646,18 @@ function initReveals() {
 
 /* ---------------- nav state ---------------- */
 const nav = $('#nav');
+
+/* the logo is the way home: it reacts on hover, and clicking it returns to the
+   top of the page. On any other route the router already lands at the top. */
+const brandLink = $('.brand');
+if (brandLink) {
+  brandLink.addEventListener('click', e => {
+    const here = !location.hash || location.hash === '#' || location.hash === '#/';
+    if (!here) return;
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
 function spyNav() {
   if (nav) nav.classList.toggle('is-stuck', window.scrollY > 40 || !document.documentElement.classList.contains('is-home'));
 }
