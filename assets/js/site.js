@@ -177,7 +177,7 @@ function closeSection(cls) {
   return `
   <section class="close ${cls || ''}" id="contact">
     <div class="wrap close-inner rv-stagger">
-      <p class="close-lead">Have a brand to build?</p>
+      <p class="close-lead">Design that moves business.</p>
       <div class="close-items">
         <a class="citem" href="tel:+201206988079">${ICON_PHONE}+20 120 698 8079</a>
         <a class="citem" href="mailto:hassan7772300@gmail.com">${ICON_MAIL}hassan7772300@gmail.com</a>
