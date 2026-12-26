@@ -313,22 +313,33 @@ ul{list-style:none}
   transition:transform .35s var(--ease);
 }
 .folder+.folder{margin-top:calc(-1 * var(--ov))}
-/* A closed folder holds its own headline and description. At rest they sit
-   outside its band, invisible; on hover the folder grows upward by exactly the
-   height of that copy (--reveal, measured in site.js) while its bottom edge stays
-   put, so the copy clears the folder above and can be read. */
+/* A closed folder carries its own copy, but only ever peeks at it: on hover the
+   folder lifts a little and the first line of its headline shows in the band. The
+   band's bottom edge never moves, so the folder in front keeps its edge, and the
+   peek is pulled out of the flow so nothing below the deck shifts. */
 .folder.closed{
-  --rv:0px;
-  height:calc(var(--band) + var(--ov) + var(--rv));
-  top:calc(-1 * var(--rv));
-  /* the growth is pulled back out of the flow, so nothing below the folder moves
-     (adjacent margins collapse, so the overlap is folded in here) */
-  margin-bottom:calc(-1 * var(--rv) - var(--ov));
-  transition:height .55s var(--ease),top .55s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease);
+  --peek:0px;
+  height:calc(var(--band) + var(--ov) + var(--peek));
+  top:calc(-1 * var(--peek));
+  margin-bottom:calc(-1 * var(--peek) - var(--ov));
+  /* quick to answer the cursor, soft to settle: no snap, no overshoot */
+  transition:height .28s cubic-bezier(.2,.8,.2,1),top .28s cubic-bezier(.2,.8,.2,1),transform .3s cubic-bezier(.2,.8,.2,1);
 }
-.folder.closed .fcontents{opacity:0;pointer-events:none;transition:opacity .28s var(--ease);padding-bottom:clamp(16px,2vw,24px)}
-.folder.closed .ftab{transition:top .55s var(--ease),color .3s var(--ease)}
-.folder.closed .fdesc{min-height:0;margin-top:clamp(10px,1.2vw,16px)}
+.folder.closed .fcontents{
+  opacity:0;pointer-events:none;
+  padding-top:calc(var(--ov) - 4px);padding-bottom:0;
+  /* the line rises the last few pixels as the band lifts, so the peek reads as
+     the folder answering the cursor */
+  transform:translateY(7px);
+  transition:opacity .2s var(--ease),transform .3s cubic-bezier(.2,.8,.2,1);
+}
+/* one small line of the headline, cut clean if it runs long, and nothing under it.
+   It sits above the tab of the folder in front, so that edge stays whole. */
+.folder.closed .ftitle{
+  font-size:clamp(12.5px,1.05vw,15px);line-height:1.25;letter-spacing:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:none;
+}
+.folder.closed .fdesc{display:none}
 .f5{--c:#3A0000;z-index:0}
 .f4{--c:#5C0000;z-index:1}
 .f3{--c:#9F0202;z-index:2}
@@ -349,7 +360,9 @@ ul{list-style:none}
 .ftab.mid{left:50%;--tx:-50%}
 .ftab.right{right:0}
 
-.folder.closed:hover{transform:translateY(-8px);z-index:9;box-shadow:0 26px 40px -32px rgba(0,0,0,.95)}
+/* the peeked folder stays behind the ones in front of it, so their top edges
+   keep showing on top of it and the open panel is never swallowed */
+.folder.closed:hover{transform:translateY(-8px)}
 .folder.closed:hover .ftab{color:#fff}
 .folder.closed:hover .ftab b{color:#fff}
 
@@ -953,11 +966,9 @@ a.citem:hover svg{opacity:1}
    changes size. Gated so a touch screen never gets a stuck state.
    ============================================================ */
 @media (hover:hover) and (pointer:fine){
-  /* a closed folder pulls up far enough to read its own headline and description */
-  .folder.closed:hover,.folder.closed:focus-visible{--rv:calc(var(--reveal,0px) - var(--band) - var(--ov))}
-  .folder.closed:hover .fcontents,.folder.closed:focus-visible .fcontents{opacity:1;pointer-events:auto}
-  /* the tab rides into the top of the raised folder, so the label stays readable */
-  .folder.closed:hover .ftab,.folder.closed:focus-visible .ftab{top:0}
+  /* a small peek: the band lifts a touch and the first line of the copy shows */
+  .folder.closed:hover,.folder.closed:focus-visible{--peek:14px}
+  .folder.closed:hover .fcontents,.folder.closed:focus-visible .fcontents{opacity:1;pointer-events:auto;transform:none}
 
   /* the base transition, so the return trip is as smooth as the arrival */
   .cv-job>b,.cv-job>span,.cv-job>em,.cv-plain li,.cv-label,
