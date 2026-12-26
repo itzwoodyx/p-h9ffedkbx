@@ -190,6 +190,7 @@ function homeView() {
     <div class="pin">
       <img class="art" src="assets/img/hero-plate.jpg" alt="">
       <div class="veil" aria-hidden="true"></div>
+      <div class="hgrid" aria-hidden="true"></div>
 
       <div class="lockup">
         <img class="mark" src="assets/img/monogram.png" alt="">
@@ -566,9 +567,10 @@ function initEntrance() {
    the same move continuing, with the page grid already running underneath. */
 function entranceFade() {
   if (!ent || !ent.isConnected) return;
-  const h = ent.offsetHeight || window.innerHeight || 1;
-  const p = Math.min(1, Math.max(0, window.scrollY / h));
-  const t = Math.min(1, Math.max(0, (p - 0.30) / 0.60));
+  const vh = window.innerHeight || 900;
+  const travel = Math.max(1, (ent.offsetHeight || vh) - vh);
+  const p = Math.min(1, Math.max(0, window.scrollY / travel));
+  const t = Math.min(1, Math.max(0, (p - 0.08) / 0.92));
   const e = t * t * (3 - 2 * t);
   ent.style.setProperty('--out', e.toFixed(4));
 }

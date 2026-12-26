@@ -112,8 +112,10 @@ ul{list-style:none}
 #view.is-swapping{opacity:0}
 
 /* ---------------- entrance ---------------- */
-.entrance{position:relative;height:100vh;height:100svh;background:transparent}
-.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
+/* the entrance is a stage taller than the screen: the pin holds still while
+   the summary travels up over it, so the hand-off is a real dissolve */
+.entrance{position:relative;height:190vh;background:transparent}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;z-index:1;
   opacity:calc(1 - var(--out,0));will-change:opacity}
 .pin .art{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:44% 50%;
@@ -124,6 +126,16 @@ ul{list-style:none}
   background:
     radial-gradient(120% 80% at 50% 40%,rgba(7,7,7,0) 0%,rgba(7,7,7,.35) 55%,rgba(7,7,7,.92) 100%),
     linear-gradient(180deg,rgba(7,7,7,.55),rgba(7,7,7,0) 28%,rgba(7,7,7,.9) 100%);
+}
+/* the same grid, drawn again over the hero artwork so the surface never stops
+   at the entrance's edge: identical lines, identical 32px rhythm, same origin */
+.pin .hgrid{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),
+    linear-gradient(0deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:32px 32px;background-position:0 0;
+  opacity:var(--grid);
 }
 .lockup{
   position:absolute;left:0;right:0;top:50%;
@@ -643,9 +655,13 @@ html[data-rv="b"] .deck.reveal.in .fcell:nth-child(4){animation-delay:.75s}
 
 /* ---------------- still / screenshot mode ---------------- */
 .still .entrance{height:900px}
+.still .summary{margin-top:0}
 .still .pin{position:relative;height:900px}
 .still .reveal,.still .rv-mask,.still .rv-stagger>*,.still .rv-img img,.still .deck.reveal .folder,.still .deck.reveal .fmeta,.still .deck.reveal .fcount,.still .deck.reveal .ftitle,.still .deck.reveal .fcell,html[data-rv="b"] .reveal,html[data-rv="b"] .rv-mask,html[data-rv="b"] .rv-stagger>*,html[data-rv="b"] .rv-img img,html[data-rv="b"] .deck.reveal .folder,html[data-rv="b"] .deck.reveal .fmeta,html[data-rv="b"] .deck.reveal .fcount,html[data-rv="b"] .deck.reveal .ftitle,html[data-rv="b"] .deck.reveal .fcell{opacity:1!important;translate:0 0!important;clip-path:none!important;scale:1!important;filter:none!important;animation:none!important}
-@media(max-width:760px){.still .entrance,.still .pin{height:780px}}
+@media(max-width:760px){
+  .entrance{height:175vh}
+  .still .entrance,.still .pin{height:780px}
+}
 
 /* ============================================================
    SOCIAL CLIENT PAGE — plain grid, like opening the feed
@@ -756,7 +772,12 @@ html[data-rv="b"] .deck.reveal.in .fcell:nth-child(4){animation-delay:.75s}
 .sec-lead,.sum-lead{-webkit-font-smoothing:antialiased}
 
 /* ---------------- summary ---------------- */
-.summary{padding:clamp(72px,10vw,150px) var(--pad);max-width:var(--maxw);margin:0 auto;border-top:1px solid var(--line-2)}
+/* pulled up over the pinned entrance: the two are on screen together for the
+   whole hand-off, and the hero fades underneath this one */
+.summary{padding:clamp(72px,10vw,150px) var(--pad);max-width:var(--maxw);
+  margin:-90vh auto 0;position:relative;z-index:2}
+@media(max-width:760px){.summary{margin-top:-75vh}}
+@media(max-width:760px){.still .summary{margin-top:0}}
 .sum-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.78fr);gap:clamp(28px,5vw,80px);align-items:center;min-height:clamp(420px,64vh,720px)}
 .sum-copy{max-width:46ch}
 .sum-label{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:600;color:var(--fg-3);margin-bottom:clamp(16px,2vw,26px)}
