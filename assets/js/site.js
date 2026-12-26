@@ -114,6 +114,11 @@ const SECTIONS = [
   }
 ];
 
+/* the discipline row under the summary: the site's own sections, in the nav's
+   order, so it can never drift from them again. Event Visuals is held back
+   while that section is empty - drop the filter to add it. */
+const DISCIPLINES = SECTIONS.filter(s => s.id !== 'events');
+
 const ALL = SECTIONS.flatMap(s => s.projects.map(p => ({ ...p, sec: s })));
 const findSec = id => SECTIONS.find(s => s.id === id);
 const findProj = (secId, pid) => {
@@ -288,7 +293,7 @@ function homeView() {
           <p class="sum-lead reveal" style="--d:630ms">My next chapter? <mark class="hl">Growing my brand and exploring new creative fields</mark>.</p>
         </div>
         <ul class="sum-disc reveal" style="--d:640ms">
-          <li>Branding</li><li>Social media</li><li>Menus</li><li>Outdoors</li>
+          ${DISCIPLINES.map(s => `<li><a href="#/work/${s.id}">${esc(s.title)}</a></li>`).join('')}
         </ul>
       </div>
       <figure class="sum-fig rv-img reveal" style="--d:200ms" aria-hidden="true"><img class="sum-char" src="assets/img/char.webp" alt="" width="1237" height="1298" decoding="async"></figure>
