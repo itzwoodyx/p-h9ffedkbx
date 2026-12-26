@@ -823,13 +823,12 @@ html[data-rv="b"] .deck.reveal.in .fcell:nth-child(4){animation-delay:.75s}
 .sum-disc li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--r2);flex:none}
 
 /* the marker: a stroke drawn behind the words, revealed left to right once */
-.hl{background:none;color:inherit;position:relative;isolation:isolate;padding:0}
-.hl::before{content:'';position:absolute;z-index:-1;left:-.14em;right:-.1em;top:.42em;bottom:.34em;
-  background-image:var(--mk,var(--mk1));background-repeat:no-repeat;background-position:0 50%;background-size:100% 100%;
-  clip-path:inset(0 100% 0 0);
-  transition:clip-path var(--dur,420ms) cubic-bezier(.4,.05,.2,1) var(--delay,0ms)}
-.hl.is-marked::before{clip-path:inset(0 0 0 0)}
-@media(prefers-reduced-motion:reduce){.hl::before{transition:none}}
+.hl{color:inherit;padding:0;background-color:transparent;
+  background-image:var(--mk,var(--mk1));background-repeat:no-repeat;background-position:0 62%;
+  background-size:0% 82%;-webkit-box-decoration-break:clone;box-decoration-break:clone;
+  transition:background-size var(--dur,420ms) cubic-bezier(.4,.05,.2,1) var(--delay,0ms)}
+.hl.is-marked{background-size:100% 82%}
+@media(prefers-reduced-motion:reduce){.hl{transition:none}}
 @media(max-width:860px){
   .sum-grid{grid-template-columns:1fr;gap:clamp(24px,5vw,34px);min-height:0}
   .sum-copy{max-width:none}
