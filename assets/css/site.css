@@ -349,8 +349,10 @@ ul{list-style:none}
 .ftitle{grid-column:1/-1;margin:clamp(4px,.8vw,12px) 0 0;font-weight:800;font-size:clamp(21px,2.5vw,36px);line-height:1.12;letter-spacing:-.01em;max-width:24ch}
 .fcount{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.66);text-align:right;white-space:nowrap}
 .flist{grid-column:1/-1;margin-top:clamp(10px,1.4vw,18px);display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:clamp(14px,1.8vw,26px)}
-/* the row is kept in the panel but carries no names, so it must not leave a gap */
-.flist:empty{display:none}
+/* the row is kept in the panel but carries no names; it still holds the height of one
+   client cell (border + padding + the two text lines) so the panel keeps the height
+   it had when the names were there. Keep these numbers in step with .fcell. */
+.flist:empty{min-height:calc(12px + 1.2 * clamp(12px,1.05vw,14.5px) + 6px + 14.25px)}
 
 @media(max-width:860px){
   .deck{--band:42px;--tabh:28px}
@@ -368,6 +370,7 @@ ul{list-style:none}
   .fmeta em{font-size:15px}
   .fcount{font-size:8.5px;letter-spacing:.14em}
   .ftitle{font-size:19px;line-height:1.16;max-width:none}
+  .flist:empty{min-height:calc(12px + 1.2 * 11.5px + 4px + 11.25px)}
 }
 
 /* ---------------- about ---------------- */
