@@ -492,7 +492,7 @@ function sectionView(sec) {
     <a class="prow" href="#/work/${sec.id}/${p.id}">
       <span class="prow-n">${String(i + 1).padStart(2, '0')}</span>
       <span class="prow-thumb${p.logo ? ' prow-mark' : ''}">${p.logo
-        ? `<img style="${logoSize2(p, 11000, 176, 116, 11000, 280, 100)}" src="${p.logo}" alt="${esc(p.name)} logo"${STILL ? '' : ' loading="lazy" decoding="async"'}>`
+        ? `<i class="pmark" role="img" aria-label="${esc(p.name)} logo" style="${logoSize2(p, 11000, 176, 116, 11000, 280, 100)};-webkit-mask-image:url(${p.logo});mask-image:url(${p.logo})"></i>`
         : `<img src="${cover(p.slug)}" alt=""${STILL ? '' : ' loading="lazy"'}>`}</span>
       <span class="prow-t">
         <b>${esc(p.name)}</b>
