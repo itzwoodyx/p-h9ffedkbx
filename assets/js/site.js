@@ -7,8 +7,8 @@
 const params = new URLSearchParams(location.search);
 const STILL = params.has('still');
 document.documentElement.classList.add('js');
-/* reveal variant: b (smoother) is the default, ?rv=a brings back variant a */
-document.documentElement.dataset.rv = params.get('rv') === 'a' ? 'a' : 'b';
+/* reveal variant: a (the crisp one) is the default, ?rv=b still opens variant b */
+document.documentElement.dataset.rv = params.get('rv') === 'b' ? 'b' : 'a';
 if (STILL) document.documentElement.classList.add('still');
 
 /* ---------------- data ---------------- */
@@ -497,6 +497,7 @@ function contactView() {
 
 /* ---------------- router ---------------- */
 let entranceBound = false;
+let firstRoute = true;
 
 function route() {
   let path = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
@@ -522,7 +523,12 @@ function route() {
     html = homeView();
   }
 
-  view.innerHTML = html;
+  if (firstRoute) { view.innerHTML = html; firstRoute = false; }
+  else {
+    view.classList.add('is-swapping');
+    view.innerHTML = html;
+    requestAnimationFrame(() => requestAnimationFrame(() => view.classList.remove('is-swapping')));
+  }
   document.documentElement.classList.toggle('is-home', !sec && path[0] !== 'contact');
   document.documentElement.classList.toggle('is-proj', !!proj);
 
@@ -552,6 +558,19 @@ function initEntrance() {
   if (!ent) return;
   art = $('.art', ent); veil = $('.veil', ent); lockup = $('.lockup', ent); cue = $('.cue', ent);
   requestAnimationFrame(() => ent.classList.add('is-in'));
+  ent.style.setProperty('--out', '0');
+}
+
+/* The hero does not stop and hand over to the summary, it dissolves: the pin
+   loses opacity across the last stretch of the entrance so the summary reads as
+   the same move continuing, with the page grid already running underneath. */
+function entranceFade() {
+  if (!ent || !ent.isConnected) return;
+  const h = ent.offsetHeight || window.innerHeight || 1;
+  const p = Math.min(1, Math.max(0, window.scrollY / h));
+  const t = Math.min(1, Math.max(0, (p - 0.30) / 0.60));
+  const e = t * t * (3 - 2 * t);
+  ent.style.setProperty('--out', e.toFixed(4));
 }
 
 /* ---------------- home interactions ---------------- */
@@ -635,9 +654,13 @@ function onScroll() {
   ticking = true;
   requestAnimationFrame(() => {
     spyNav();
+    entranceFade();
     ticking = false;
   });
 }
+
+window.addEventListener('scroll', onScroll, { passive: true });
+window.addEventListener('resize', onScroll);
 
 window.addEventListener('hashchange', route);
 route();
