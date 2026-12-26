@@ -314,6 +314,7 @@ ul{list-style:none}
 }
 .folder+.folder{margin-top:calc(-1 * var(--ov))}
 .folder.closed{height:calc(var(--band) + var(--ov))}
+.f5{--c:#3A0000;z-index:0}
 .f4{--c:#5C0000;z-index:1}
 .f3{--c:#9F0202;z-index:2}
 .f2{--c:#DC0000;z-index:3}
@@ -348,11 +349,15 @@ ul{list-style:none}
 .fmeta em{font-style:normal;font-family:'Antro','Script',cursive;font-size:21px;line-height:1;letter-spacing:0;text-transform:none;color:#fff;margin-top:-2px}
 .ftitle{grid-column:1/-1;margin:clamp(4px,.8vw,12px) 0 0;font-weight:800;font-size:clamp(21px,2.5vw,36px);line-height:1.12;letter-spacing:-.01em;max-width:24ch}
 .fcount{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.66);text-align:right;white-space:nowrap}
-.flist{grid-column:1/-1;margin-top:clamp(10px,1.4vw,18px);display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:clamp(14px,1.8vw,26px)}
-/* the row is kept in the panel but carries no names; it still holds the height of one
-   client cell (border + padding + the two text lines) so the panel keeps the height
-   it had when the names were there. Keep these numbers in step with .fcell. */
-.flist:empty{min-height:calc(12px + 1.2 * clamp(12px,1.05vw,14.5px) + 6px + 14.25px)}
+/* the section description sits in the space the client row used to take: body copy
+   under the headline, at least as tall as one client cell was, so the panel keeps
+   the height it had when the names were there */
+.fdesc{
+  grid-column:1/-1;margin:clamp(10px,1.4vw,18px) 0 0;
+  min-height:calc(12px + 1.2 * clamp(12px,1.05vw,14.5px) + 6px + 14.25px);
+  font-size:clamp(12.5px,1.02vw,13.5px);line-height:1.55;color:rgba(255,255,255,.86);
+  letter-spacing:0;max-width:96ch;
+}
 
 @media(max-width:860px){
   .deck{--band:42px;--tabh:28px}
@@ -370,7 +375,7 @@ ul{list-style:none}
   .fmeta em{font-size:15px}
   .fcount{font-size:8.5px;letter-spacing:.14em}
   .ftitle{font-size:19px;line-height:1.16;max-width:none}
-  .flist:empty{min-height:calc(12px + 1.2 * 11.5px + 4px + 11.25px)}
+  .fdesc{font-size:11.5px;line-height:1.5;min-height:calc(12px + 1.2 * 11.5px + 4px + 11.25px)}
 }
 
 /* ---------------- about ---------------- */
@@ -572,11 +577,14 @@ a.plate .plate-frame{display:block}
 .js .deck.reveal.in .folder:nth-child(2){animation-delay:.16s}
 .js .deck.reveal.in .folder:nth-child(3){animation-delay:.27s}
 .js .deck.reveal.in .folder:nth-child(4){animation-delay:.38s}
+.js .deck.reveal.in .folder:nth-child(5){animation-delay:.49s}
 .js .deck.reveal .fmeta,.js .deck.reveal .fcount,.js .deck.reveal .ftitle{opacity:0;translate:0 22px}
 .js .deck.reveal.in .fmeta,.js .deck.reveal.in .fcount,.js .deck.reveal.in .ftitle{animation:rvRise .8s cubic-bezier(.19,1,.22,1) both}
 .js .deck.reveal.in .fmeta{animation-delay:.58s}
 .js .deck.reveal.in .fcount{animation-delay:.64s}
 .js .deck.reveal.in .ftitle{animation-delay:.70s}
+.js .deck.reveal .fdesc{opacity:0;translate:0 22px}
+.js .deck.reveal.in .fdesc{animation:rvRise .8s cubic-bezier(.19,1,.22,1) both;animation-delay:.78s}
 
 @keyframes rvRise{from{opacity:0;translate:0 30px}to{opacity:1;translate:0 0}}
 @keyframes rvMask{
@@ -608,6 +616,7 @@ html[data-rv="b"] .deck.reveal.in .folder:nth-child(1){animation-delay:.02s}
 html[data-rv="b"] .deck.reveal.in .folder:nth-child(2){animation-delay:.10s}
 html[data-rv="b"] .deck.reveal.in .folder:nth-child(3){animation-delay:.18s}
 html[data-rv="b"] .deck.reveal.in .folder:nth-child(4){animation-delay:.26s}
+html[data-rv="b"] .deck.reveal.in .folder:nth-child(5){animation-delay:.34s}
 html[data-rv="b"] .deck.reveal .fmeta,
 html[data-rv="b"] .deck.reveal .fcount,
 html[data-rv="b"] .deck.reveal .ftitle,
@@ -619,6 +628,8 @@ html[data-rv="b"] .deck.reveal.in .fcell{animation:rvRiseB 1.25s cubic-bezier(.2
 html[data-rv="b"] .deck.reveal.in .fmeta{animation-delay:.44s}
 html[data-rv="b"] .deck.reveal.in .fcount{animation-delay:.49s}
 html[data-rv="b"] .deck.reveal.in .ftitle{animation-delay:.54s}
+html[data-rv="b"] .deck.reveal .fdesc{opacity:0;translate:0 14px;filter:blur(4px)}
+html[data-rv="b"] .deck.reveal.in .fdesc{animation:rvRiseB 1.25s cubic-bezier(.25,1,.5,1) both;animation-delay:.60s}
 html[data-rv="b"] .deck.reveal.in .fcell{animation-delay:.60s}
 html[data-rv="b"] .deck.reveal.in .fcell:nth-child(2){animation-delay:.65s}
 html[data-rv="b"] .deck.reveal.in .fcell:nth-child(3){animation-delay:.70s}
@@ -647,6 +658,11 @@ html[data-rv="b"] .deck.reveal.in .fcell:nth-child(4){animation-delay:.75s}
     filter:none!important;animation:none!important;
   }
 }
+
+@media(prefers-reduced-motion:reduce){
+  .js .deck.reveal .fdesc,html[data-rv="b"] .deck.reveal .fdesc{opacity:1!important;translate:0 0!important;filter:none!important;animation:none!important}
+}
+.still .deck.reveal .fdesc{opacity:1!important;translate:0 0!important;filter:none!important;animation:none!important}
 
 /* ---------------- responsive ---------------- */
 @media(max-width:1000px){

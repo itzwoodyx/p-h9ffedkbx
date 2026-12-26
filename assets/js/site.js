@@ -20,6 +20,7 @@ const SECTIONS = [
   {
     id: 'branding', num: '01', title: 'Branding', script: 'identities', layout: 'plates',
     blurb: 'Marks, palettes and packaging, built from the ground up.',
+    desc: `Complete branding projects featuring creative concepts, distinctive logo designs, and thoughtfully crafted visual identities that build strong and memorable brands.`,
     projects: [
       { id: 'wood-b', name: 'Wood-B : Together', script: 'local brand', slug: 'wood-b', mark: 'wood-b',
         sector: 'Lifestyle · phone cases and accessories',
@@ -36,8 +37,15 @@ const SECTIONS = [
     ]
   },
   {
-    id: 'social', num: '02', title: 'Social Media', script: 'social media', layout: 'grid',
+    id: 'events', num: '02', title: 'Event Visuals', script: 'events', layout: 'plates',
+    blurb: 'Posters, flyers and visuals made to carry the moment.',
+    desc: `Creative visual experiences inspired by major events, special occasions, and cultural moments, combining distinctive concepts, bold visuals, and engaging storytelling to capture the spirit of every event.`,
+    projects: []
+  },
+  {
+    id: 'social', num: '03', title: 'Social Media', script: 'social media', layout: 'grid',
     blurb: 'Feeds, post systems and templates, client by client.',
+    desc: `Social media visuals where every design reflects the brand’s personality and communicates its message clearly, creating engaging content that attracts attention and helps brands stand out online.`,
     projects: [
       { id: 'crepe', name: 'The Crepe Company', script: 'restaurant', slug: 'crepe',
         sector: 'Restaurant · crepes and pizza', scope: 'Social system · Feed',
@@ -73,8 +81,22 @@ const SECTIONS = [
     ]
   },
   {
-    id: 'menus', num: '03', title: 'Menus', script: 'print & digital', layout: 'plates',
+    id: 'outdoors', num: '04', title: 'Outdoors', script: 'on the street', layout: 'plates',
+    blurb: 'Work made for the street, the branch and the launch.',
+    desc: `Professional outdoor advertising designs created to capture attention instantly, using bold visuals and clear ideas that draw the viewer’s eye and deliver the message effectively in public spaces.`,
+    projects: [
+      { id: 'chicken-cheese', name: 'Chicken & Cheese', script: 'outdoor', slug: 'ev-chicken',
+        sector: 'Restaurant · outdoor campaign', scope: 'Outdoor · Poster',
+        tools: ['Ai', 'Ps'], pages: [32] },
+      { id: 'crepe-outdoor', name: 'The Crepe Company', script: 'shop front', slug: 'crepe',
+        sector: 'Restaurant · branch launch', scope: 'Outdoor · Signage',
+        tools: ['Ai', 'Ps'], pages: [34] }
+    ]
+  },
+  {
+    id: 'menus', num: '05', title: 'Menus', script: 'print & digital', layout: 'plates',
     blurb: 'Menus laid out to be read fast, in print and on the phone.',
+    desc: `Menu designs where each piece reflects the brand’s identity with its own unique spirit, featuring creative concepts and diverse styles that bring variety and character to every menu.`,
     projects: [
       { id: 'crepe-menus', name: 'The Crepe Company', script: 'menus', slug: 'crepe',
         sector: 'Restaurant · crepes and pizza', scope: 'Menu · Print',
@@ -88,18 +110,6 @@ const SECTIONS = [
       { id: 'pizza-pino', name: 'Pizza Pino', script: 'menus', slug: 'pizza-pino',
         sector: 'Pizza restaurant · menu', scope: 'Menu · Print',
         tools: ['Ai', 'Ps'], pages: [37] }
-    ]
-  },
-  {
-    id: 'outdoors', num: '04', title: 'Outdoors', script: 'on the street', layout: 'plates',
-    blurb: 'Work made for the street, the branch and the launch.',
-    projects: [
-      { id: 'chicken-cheese', name: 'Chicken & Cheese', script: 'outdoor', slug: 'ev-chicken',
-        sector: 'Restaurant · outdoor campaign', scope: 'Outdoor · Poster',
-        tools: ['Ai', 'Ps'], pages: [32] },
-      { id: 'crepe-outdoor', name: 'The Crepe Company', script: 'shop front', slug: 'crepe',
-        sector: 'Restaurant · branch launch', scope: 'Outdoor · Signage',
-        tools: ['Ai', 'Ps'], pages: [34] }
     ]
   }
 ];
@@ -197,9 +207,9 @@ function homeView() {
   // the drawer: Branding is the open folder, the other three are closed above it
   const openSec = SECTIONS[0];
   const backSecs = SECTIONS.slice(1).reverse();
-  const tabPos = ['left', 'right', 'mid'];
+  const tabPos = ['left', 'mid', 'right', 'mid'];
   const closedRows = backSecs.map((s, i) => `
-    <a class="folder closed f${4 - i}" href="#/work/${s.id}">
+    <a class="folder closed f${SECTIONS.length - i}" href="#/work/${s.id}">
       <span class="ftab ${tabPos[i]}"><b>${s.num}</b>${s.title}</span>
     </a>`).join('');
   // the panel carries no client names: the row stays but empty, and the corner
@@ -213,7 +223,7 @@ function homeView() {
         <span class="fmeta"><b>${openSec.num}</b><em>${esc(openSec.script)}</em></span>
         <span class="fcount">99+ clients</span>
         <span class="ftitle">${esc(openSec.blurb)}</span>
-        <span class="flist" style="--n:4"></span>
+        <p class="fdesc">${esc(openSec.desc)}</p>
       </span>
     </a>`;
 
@@ -399,7 +409,7 @@ function homeView() {
     <div class="eyebrow reveal"><b>01</b><i></i>Sections</div>
     <div class="sec-top reveal">
       <h2 class="display h2-lg">Enter a<br>section</h2>
-      <p class="sec-lead">Four sections, each its own page: the clients in it, then each client's own work.</p>
+      <p class="sec-lead">Five sections, each its own page: the clients in it, then each client's own work.</p>
     </div>
     <div class="deck reveal">${strip}</div>
   </section>
@@ -436,8 +446,8 @@ function sectionView(sec) {
         <div class="divider reveal"><span class="div-num">${sec.num}</span></div>
         <h1 class="display h1-lg rv-mask" style="--d:60ms">${sec.title}</h1>
         <div class="secbar reveal">
-          <p>${esc(sec.blurb)}</p>
-          <span class="secbar-count">${sec.projects.length} ${sec.projects.length === 1 ? 'client' : 'clients'}</span>
+          <p>${esc(sec.desc)}</p>
+          ${sec.projects.length ? `<span class="secbar-count">${sec.projects.length} ${sec.projects.length === 1 ? 'client' : 'clients'}</span>` : ''}
         </div>
       </header>
 
