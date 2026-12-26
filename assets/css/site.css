@@ -313,21 +313,28 @@ ul{list-style:none}
   transition:transform .35s var(--ease);
 }
 .folder+.folder{margin-top:calc(-1 * var(--ov))}
-/* A closed folder carries its own copy, but only ever peeks at it: on hover the
-   folder lifts a little and the first line of its headline shows in the band. The
-   band's bottom edge never moves, so the folder in front keeps its edge, and the
-   peek is pulled out of the flow so nothing below the deck shifts. */
+/* A closed folder carries the same row the open panel leads with, but only ever
+   peeks at it: on hover the band lifts and the number with its script word shows.
+   The folder in front keeps its top edge, and the peek is pulled out of the flow
+   so nothing below the deck shifts. */
 .folder.closed{
   --peek:0px;
-  height:calc(var(--band) + var(--ov) + var(--peek));
+  /* --hide pushes the folder's own bottom edge well under the folder in front,
+     so no bottom corner ever shows through as a step at the left edge: the
+     folder simply sits behind, continuous. The next folder's top edge is where
+     it always was, because the extra height is taken back by the margin. */
+  --hide:24px;
+  height:calc(var(--band) + var(--ov) + var(--peek) + var(--hide));
   top:calc(-1 * var(--peek));
-  margin-bottom:calc(-1 * var(--peek) - var(--ov));
+  margin-bottom:calc(-1 * (var(--peek) + var(--ov) + var(--hide)));
   /* quick to answer the cursor, soft to settle: no snap, no overshoot */
   transition:height .28s cubic-bezier(.2,.8,.2,1),top .28s cubic-bezier(.2,.8,.2,1),transform .3s cubic-bezier(.2,.8,.2,1);
 }
 .folder.closed .fcontents{
   opacity:0;pointer-events:none;
-  padding-top:calc(var(--ov) + 4px);padding-bottom:0;
+  /* same top and side padding as the open panel, so the row sits exactly where
+     "01 identities" sits in Branding */
+  padding-bottom:0;
   /* the line rises the last few pixels as the band lifts, so the peek reads as
      the folder answering the cursor */
   transform:translateY(7px);
@@ -361,7 +368,6 @@ ul{list-style:none}
 
 /* the peeked folder stays behind the ones in front of it, so their top edges
    keep showing on top of it and the open panel is never swallowed */
-.folder.closed:hover{transform:translateY(-8px)}
 .folder.closed:hover .ftab{color:#fff}
 .folder.closed:hover .ftab b{color:#fff}
 
@@ -966,7 +972,7 @@ a.citem:hover svg{opacity:1}
    ============================================================ */
 @media (hover:hover) and (pointer:fine){
   /* a small peek: the band lifts a touch and the number + script word show */
-  .folder.closed:hover,.folder.closed:focus-visible{--peek:14px}
+  .folder.closed:hover,.folder.closed:focus-visible{--peek:clamp(20px,2.7vw,34px)}
   .folder.closed:hover .fcontents,.folder.closed:focus-visible .fcontents{opacity:1;pointer-events:auto;transform:none}
 
   /* the base transition, so the return trip is as smooth as the arrival */
