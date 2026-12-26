@@ -7,6 +7,8 @@
 const params = new URLSearchParams(location.search);
 const STILL = params.has('still');
 document.documentElement.classList.add('js');
+/* reveal variant: b (smoother) is the default, ?rv=a brings back variant a */
+document.documentElement.dataset.rv = params.get('rv') === 'a' ? 'a' : 'b';
 if (STILL) document.documentElement.classList.add('still');
 
 /* ---------------- data ---------------- */

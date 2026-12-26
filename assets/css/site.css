@@ -511,12 +511,66 @@ a.plate .plate-frame{display:block}
 }
 @keyframes rvImg{from{scale:1.07}to{scale:1}}
 
+/* ---------------- variant B: smoother, settling ---------------- */
+/* Switched on with data-rv="b" on <html> (default). ?rv=a restores variant A.
+   Longer expo-out easing, a shorter rise with a gentle scale and a blur that
+   clears as the element lands, and a tighter, overlapping stagger so the
+   sequence reads as one motion instead of a queue. */
+html[data-rv="b"] .reveal{opacity:0;translate:0 14px;scale:.992;filter:blur(6px)}
+html[data-rv="b"] .reveal.in{animation:rvRiseB 1.5s cubic-bezier(.25,1,.5,1) both;animation-delay:var(--d,0ms)}
+
+html[data-rv="b"] .rv-mask{clip-path:inset(0 0 104% 0);opacity:.2;translate:0 26px;filter:blur(4px)}
+html[data-rv="b"] .rv-mask.in{animation:rvMaskB 1.85s cubic-bezier(.22,1,.42,1) both;animation-delay:var(--d,0ms)}
+
+html[data-rv="b"] .rv-stagger>*{opacity:0;translate:0 16px;scale:.994;filter:blur(5px)}
+html[data-rv="b"] .rv-stagger.in>*{animation:rvRiseB 1.35s cubic-bezier(.25,1,.5,1) both;animation-delay:calc(var(--i,0) * 55ms + var(--d,0ms))}
+
+html[data-rv="b"] .rv-img img{scale:1.045}
+html[data-rv="b"] .rv-img.in img{animation:rvImgB 1.9s cubic-bezier(.25,1,.5,1) both;animation-delay:var(--d,0ms)}
+
+html[data-rv="b"] .deck.reveal .folder{opacity:0;translate:0 18px;filter:blur(5px)}
+html[data-rv="b"] .deck.reveal.in .folder{animation:rvRiseB 1.45s cubic-bezier(.25,1,.5,1) both}
+html[data-rv="b"] .deck.reveal.in .folder:nth-child(1){animation-delay:.02s}
+html[data-rv="b"] .deck.reveal.in .folder:nth-child(2){animation-delay:.10s}
+html[data-rv="b"] .deck.reveal.in .folder:nth-child(3){animation-delay:.18s}
+html[data-rv="b"] .deck.reveal.in .folder:nth-child(4){animation-delay:.26s}
+html[data-rv="b"] .deck.reveal .fmeta,
+html[data-rv="b"] .deck.reveal .fcount,
+html[data-rv="b"] .deck.reveal .ftitle,
+html[data-rv="b"] .deck.reveal .fcell{opacity:0;translate:0 14px;filter:blur(4px)}
+html[data-rv="b"] .deck.reveal.in .fmeta,
+html[data-rv="b"] .deck.reveal.in .fcount,
+html[data-rv="b"] .deck.reveal.in .ftitle,
+html[data-rv="b"] .deck.reveal.in .fcell{animation:rvRiseB 1.25s cubic-bezier(.25,1,.5,1) both}
+html[data-rv="b"] .deck.reveal.in .fmeta{animation-delay:.44s}
+html[data-rv="b"] .deck.reveal.in .fcount{animation-delay:.49s}
+html[data-rv="b"] .deck.reveal.in .ftitle{animation-delay:.54s}
+html[data-rv="b"] .deck.reveal.in .fcell{animation-delay:.60s}
+html[data-rv="b"] .deck.reveal.in .fcell:nth-child(2){animation-delay:.65s}
+html[data-rv="b"] .deck.reveal.in .fcell:nth-child(3){animation-delay:.70s}
+html[data-rv="b"] .deck.reveal.in .fcell:nth-child(4){animation-delay:.75s}
+
+@keyframes rvRiseB{
+  from{opacity:0;translate:0 14px;scale:.992;filter:blur(6px)}
+  to{opacity:1;translate:0 0;scale:1;filter:blur(0)}
+}
+@keyframes rvMaskB{
+  from{clip-path:inset(0 0 104% 0);opacity:.2;translate:0 26px;filter:blur(4px)}
+  to{clip-path:inset(0 0 -14% 0);opacity:1;translate:0 0;filter:blur(0)}
+}
+@keyframes rvImgB{from{scale:1.045}to{scale:1}}
+
 /* reduced motion: everything simply visible */
 @media(prefers-reduced-motion:reduce){
   .js .reveal,.js .rv-mask,.js .rv-stagger>*,.js .rv-img img,
   .js .deck.reveal .folder,.js .deck.reveal .fmeta,.js .deck.reveal .fcount,
-  .js .deck.reveal .ftitle,.js .deck.reveal .fcell{
-    opacity:1!important;translate:0 0!important;clip-path:none!important;scale:1!important;animation:none!important;
+  .js .deck.reveal .ftitle,.js .deck.reveal .fcell,
+  html[data-rv="b"] .reveal,html[data-rv="b"] .rv-mask,html[data-rv="b"] .rv-stagger>*,
+  html[data-rv="b"] .rv-img img,html[data-rv="b"] .deck.reveal .folder,
+  html[data-rv="b"] .deck.reveal .fmeta,html[data-rv="b"] .deck.reveal .fcount,
+  html[data-rv="b"] .deck.reveal .ftitle,html[data-rv="b"] .deck.reveal .fcell{
+    opacity:1!important;translate:0 0!important;clip-path:none!important;scale:1!important;
+    filter:none!important;animation:none!important;
   }
 }
 
@@ -583,7 +637,7 @@ a.plate .plate-frame{display:block}
 /* ---------------- still / screenshot mode ---------------- */
 .still .entrance{height:900px}
 .still .pin{position:relative;height:900px}
-.still .reveal,.still .rv-mask,.still .rv-stagger>*,.still .rv-img img,.still .deck.reveal .folder,.still .deck.reveal .fmeta,.still .deck.reveal .fcount,.still .deck.reveal .ftitle,.still .deck.reveal .fcell{opacity:1!important;translate:0 0!important;clip-path:none!important;scale:1!important;animation:none!important}
+.still .reveal,.still .rv-mask,.still .rv-stagger>*,.still .rv-img img,.still .deck.reveal .folder,.still .deck.reveal .fmeta,.still .deck.reveal .fcount,.still .deck.reveal .ftitle,.still .deck.reveal .fcell,html[data-rv="b"] .reveal,html[data-rv="b"] .rv-mask,html[data-rv="b"] .rv-stagger>*,html[data-rv="b"] .rv-img img,html[data-rv="b"] .deck.reveal .folder,html[data-rv="b"] .deck.reveal .fmeta,html[data-rv="b"] .deck.reveal .fcount,html[data-rv="b"] .deck.reveal .ftitle,html[data-rv="b"] .deck.reveal .fcell{opacity:1!important;translate:0 0!important;clip-path:none!important;scale:1!important;filter:none!important;animation:none!important}
 @media(max-width:760px){.still .entrance,.still .pin{height:780px}}
 
 /* ============================================================
