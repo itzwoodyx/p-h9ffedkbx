@@ -188,7 +188,15 @@ function homeView() {
   <!-- ENTRANCE: image alone → the figure falls → PORTFOLIO arrives -->
   <section class="entrance" id="entrance">
     <div class="pin">
-      <img class="art" src="assets/img/hero-plate.jpg" alt="">
+      <picture>
+        <source media="(max-width:760px)" type="image/webp" srcset="assets/img/hero-moon-phone.webp">
+        <source media="(max-width:760px)" type="image/jpeg" srcset="assets/img/hero-moon-phone.jpg">
+        <source type="image/webp" sizes="100vw"
+          srcset="assets/img/hero-moon-1200.webp 1200w, assets/img/hero-moon-1600.webp 1600w, assets/img/hero-moon-2800.webp 2800w">
+        <img class="art" src="assets/img/hero-moon-1600.jpg" alt="" fetchpriority="high" decoding="async"
+          sizes="100vw"
+          srcset="assets/img/hero-moon-1200.jpg 1200w, assets/img/hero-moon-1600.jpg 1600w, assets/img/hero-moon-2800.jpg 2800w">
+      </picture>
       <div class="veil" aria-hidden="true"></div>
       <div class="hgrid" aria-hidden="true"></div>
 
