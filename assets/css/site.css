@@ -802,11 +802,11 @@ html[data-rv="b"] .deck.reveal.in .fcell:nth-child(4){animation-delay:.75s}
 /* ---------------- summary ---------------- */
 /* pulled up over the pinned entrance: the two are on screen together for the
    whole hand-off, and the hero fades underneath this one */
-.summary{padding:clamp(72px,10vw,150px) var(--pad);max-width:var(--maxw);
+.summary{padding:clamp(72px,10vw,150px) 0;max-width:var(--maxw);
   margin:-90vh auto 0;position:relative;z-index:2}
 @media(max-width:760px){.summary{margin-top:-75vh}}
 @media(max-width:760px){.still .summary{margin-top:0}}
-.sum-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(400px,34vw,700px);gap:clamp(28px,3.4vw,52px);align-items:center;min-height:clamp(380px,54vh,640px)}
+.sum-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(400px,34vw,700px);gap:clamp(28px,3.4vw,52px);align-items:start;min-height:clamp(380px,54vh,640px)}
 .sum-copy{max-width:none}
 .sum-label{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:600;color:var(--fg-3);margin-bottom:clamp(16px,2vw,26px)}
 .sum-label::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--r1);flex:none}
@@ -816,7 +816,7 @@ html[data-rv="b"] .deck.reveal.in .fcell:nth-child(4){animation-delay:.75s}
 .sum-lead{font-size:clamp(13.6px,1vw,16px);line-height:1.72;color:#E8E5E0;letter-spacing:-.005em;margin:0 0 1.05em}
 .sum-lead:last-of-type{color:#fff}
 /* his character, free on the page: no card, no frame, nothing behind it */
-.sum-fig{margin:0;align-self:center;justify-self:end;width:100%;pointer-events:none;display:block}
+.sum-fig{margin:0;align-self:start;justify-self:end;width:100%;pointer-events:none;display:block}
 .sum-char{width:100%;height:auto;max-width:100%;display:block;
   -webkit-mask-image:linear-gradient(to bottom,#000 86%,rgba(0,0,0,0) 100%);
   mask-image:linear-gradient(to bottom,#000 86%,rgba(0,0,0,0) 100%)}
