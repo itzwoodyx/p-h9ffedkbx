@@ -837,6 +837,37 @@ html[data-rv="b"] .deck.reveal.in .fcell:nth-child(4){animation-delay:.75s}
   .sum-photo img{object-position:52% 12%}
 }
 
+/* ---------------- the rest of the cv ---------------- */
+/* experience, education, languages, hobbies and skills, in three columns under
+   the summary: his comp's grouping, in this site's own label and type system */
+.cv{padding:clamp(48px,5.6vw,92px) 0 clamp(24px,3vw,44px);position:relative;z-index:2}
+.cv-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.88fr) minmax(0,.92fr);gap:clamp(28px,4.4vw,72px);align-items:start}
+.cv-label{position:relative;display:flex;align-items:center;font-size:11px;font-weight:600;letter-spacing:0;color:var(--fg-3);margin:0 0 clamp(14px,1.6vw,22px)}
+.cv-label::before{content:'';position:absolute;left:-15px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--r1)}
+.cv-list{margin:0;padding:0;list-style:none}
+.cv-job+.cv-job{margin-top:clamp(15px,1.7vw,22px)}
+.cv-job > b{display:block;font-size:14px;font-weight:600;color:#fff;line-height:1.35}
+.cv-job > span{display:block;font-size:13px;color:var(--fg-2);margin-top:3px;line-height:1.4;text-wrap:balance}
+.cv-job > em{display:block;font-style:normal;font-size:11px;color:var(--fg-3);margin-top:3px;letter-spacing:0;line-height:1.4}
+.cv-block+.cv-block{margin-top:clamp(26px,3.2vw,42px)}
+.cv-plain{margin:0;padding:0;list-style:none}
+.cv-plain li{font-size:13px;color:var(--fg-2);line-height:1.4}
+.cv-plain li+li{margin-top:8px}
+.sk-list{margin:0;padding:0;list-style:none}
+.sk{display:flex;align-items:center;gap:14px}
+.sk+.sk{margin-top:clamp(12px,1.4vw,18px)}
+.sk-ic{width:40px;height:40px;border-radius:10px;background:#fff;flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sk-ic img{width:100%;height:100%;object-fit:contain;display:block}
+.sk-body{display:flex;flex-direction:column;gap:7px;min-width:0}
+.sk-body b{font-size:14px;font-weight:600;color:#fff;line-height:1.2}
+.sk-dots{display:flex;gap:9px}
+.sk-dots i{width:7px;height:7px;border-radius:50%;display:block}
+.sk-dots .on{background:var(--r2)}
+.sk-dots .off{background:rgba(255,255,255,.22)}
+@media(max-width:980px){
+  .cv-grid{grid-template-columns:1fr;gap:clamp(26px,4vw,40px)}
+}
+
 /* ---------------- closing ---------------- */
 .close{padding:clamp(72px,10vw,150px) var(--pad) clamp(40px,6vw,70px);max-width:var(--maxw);margin:0 auto}
 .close-inner{display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(18px,2.2vw,26px)}

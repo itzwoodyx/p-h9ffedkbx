@@ -235,6 +235,112 @@ function homeView() {
     </div>
   </section>
 
+
+  <!-- THE REST OF THE CV: experience, education, languages, hobbies, skills -->
+  <section class="cv" id="cv" aria-label="Experience, education and skills">
+    <div class="wrap cv-grid">
+      <div class="cv-col reveal">
+        <div class="cv-label">Professional experience</div>
+        <ul class="cv-list">
+          <li class="cv-job">
+            <b>Super Cart, Egypt (Online Store)</b>
+            <span>Graphic Designer</span>
+            <em>Nov 2022 – Mar 2023</em>
+          </li>
+          <li class="cv-job">
+            <b>Steuerberater Nord, Germany</b>
+            <span>Graphic Designer</span>
+            <em>Jan 2023 – Mar 2023</em>
+          </li>
+          <li class="cv-job">
+            <b>Brandschutz Ruhrgebiet, Germany</b>
+            <span>Graphic Designer</span>
+            <em>Jan 2023 – Mar 2023</em>
+          </li>
+          <li class="cv-job">
+            <b>WOOD-B: Together, Egypt</b>
+            <span>Founder &amp; Graphic Designer</span>
+            <em>Apr 2024 – Present</em>
+          </li>
+          <li class="cv-job">
+            <b>G-Empire Business Solutions, Egypt</b>
+            <span>Graphic Designer</span>
+            <em>Aug 2024 – Present</em>
+          </li>
+        </ul>
+      </div>
+
+      <div class="cv-col cv-col-mid">
+        <div class="cv-block reveal">
+          <div class="cv-label">Education</div>
+          <ul class="cv-list">
+            <li class="cv-job">
+              <b>Tanta University – Egypt</b>
+              <span>Faculty of Science – Computer Science Department</span>
+              <em>Nov 2022 – Graduated June 2026</em>
+            </li>
+          </ul>
+        </div>
+
+        <div class="cv-block reveal">
+          <div class="cv-label">Languages</div>
+          <ul class="cv-list">
+            <li class="cv-job"><b>Arabic</b><span>Native</span></li>
+            <li class="cv-job"><b>English</b><span>Intermediate (B1)</span></li>
+          </ul>
+        </div>
+
+        <div class="cv-block reveal">
+          <div class="cv-label">Hobbies</div>
+          <ul class="cv-plain">
+            <li>Video Games</li><li>Photography</li><li>Running</li><li>Drawing</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cv-col reveal">
+        <div class="cv-label">Skills and Tools</div>
+        <ul class="sk-list">
+          <li class="sk">
+            <span class="sk-ic"><img src="assets/img/skill-ps.png" alt="" width="40" height="40" decoding="async"></span>
+            <span class="sk-body">
+              <b>Adobe Photoshop</b>
+              <span class="sk-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+            </span>
+          </li>
+          <li class="sk">
+            <span class="sk-ic"><img src="assets/img/skill-aitools.png" alt="" width="40" height="40" decoding="async"></span>
+            <span class="sk-body">
+              <b>AI Creative Tools</b>
+              <span class="sk-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+            </span>
+          </li>
+          <li class="sk">
+            <span class="sk-ic"><img src="assets/img/skill-ai.png" alt="" width="40" height="40" decoding="async"></span>
+            <span class="sk-body">
+              <b>Adobe Illustrator</b>
+              <span class="sk-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i></span>
+            </span>
+          </li>
+          <li class="sk">
+            <span class="sk-ic"><img src="assets/img/skill-lr.png" alt="" width="40" height="40" decoding="async"></span>
+            <span class="sk-body">
+              <b>Adobe Lightroom</b>
+              <span class="sk-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i></span>
+            </span>
+          </li>
+          <li class="sk">
+            <span class="sk-ic"><img src="assets/img/skill-figma.png" alt="" width="40" height="40" decoding="async"></span>
+            <span class="sk-body">
+              <b>Figma</b>
+              <span class="sk-dots"><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i></span>
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <!-- CLIENTS -->
   <section class="clients" id="clients" aria-label="Clients">
     <div class="clab reveal">Clients &amp; brands</div>
