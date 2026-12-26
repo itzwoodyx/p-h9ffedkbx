@@ -802,14 +802,21 @@ html[data-rv="b"] .deck.reveal.in .fcell:nth-child(4){animation-delay:.75s}
   font-size:12px;letter-spacing:0;color:var(--fg-3);
 }
 .gbar span:first-child{color:var(--fg-2)}
-.ggrid{columns:3;column-gap:clamp(12px,1.6vw,20px)}
-.ggrid-camp{columns:2}
-.gtile{
-  display:block;position:relative;break-inside:avoid;margin:0 0 clamp(12px,1.6vw,20px);
-  border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.06);
-  background:#000;transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .45s var(--ease);
+/* every design sits in the same 4:5 box, so rows are flush and nothing staggers.
+   The artwork fills its box. Hassan is re-exporting the designs at 4:5 himself,
+   so once those files land nothing is cropped; anything that is not 4:5 yet is
+   filled for now. */
+.ggrid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(12px,1.6vw,20px);
 }
-.gtile img{width:100%;height:auto;display:block;transition:transform .7s var(--ease)}
+.gtile{
+  display:block;position:relative;aspect-ratio:4/5;
+  border-radius:16px;overflow:hidden;border:1px solid transparent;
+  background:var(--ink);
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .45s var(--ease);
+}
+.gtile img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;transition:transform .7s var(--ease)}
 .gtile-ov{
   position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;
   padding:14px;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.72));
@@ -855,20 +862,20 @@ html[data-rv="b"] .deck.reveal.in .fcell:nth-child(4){animation-delay:.75s}
 @media(max-width:1000px){
   .shead-grid{grid-template-columns:auto 1fr}
   .shead-meta{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}
-  .ggrid{columns:2}
+  .ggrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:760px){
   .shead-grid{grid-template-columns:auto 1fr;gap:16px}
   .shead-logo{width:64px;border-radius:16px}
   .shead-meta{grid-template-columns:1fr 1fr}
-  .ggrid{columns:2;column-gap:10px}
-  .gtile{margin-bottom:10px;border-radius:12px}
+  .ggrid{gap:10px}
+  .gtile{border-radius:12px}
   .gtile-ov{display:none}
   .design-full img{border-radius:14px}
   .design-full figcaption{font-size:10.5px;gap:10px}
 }
-@media(max-width:420px){
-  .ggrid,.ggrid-camp{columns:1}
+@media(max-width:560px){
+  .ggrid{grid-template-columns:minmax(0,1fr)}
 }
 
 /* ============================================================
