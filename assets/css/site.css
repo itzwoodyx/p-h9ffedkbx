@@ -204,12 +204,21 @@ ul{list-style:none}
 /* logo slots: one optical height across the set, width free up to a cap,
    and square or stacked marks allowed a little more height so they do not
    read small next to a wide wordmark. No dot between them: the marks are
-   the separators now. */
-.marquee-track .mq-logo{padding:0 clamp(20px,2.7vw,42px);opacity:.5;font-size:0;line-height:0}
+   the separators now. The marks are white PNGs used as masks, so the colour
+   is exact: steady white at rest, the site red at full strength on hover. */
+.marquee-track .mq-logo{padding:0 clamp(22px,3vw,46px);font-size:0;line-height:0;opacity:1}
 .marquee-track .mq-logo::after{content:none}
-.marquee-track .mq-logo img{display:block;height:clamp(20px,1.85vw,26px);width:auto;max-width:clamp(92px,10.5vw,150px);object-fit:contain}
-.marquee-track .mq-logo.sq img{height:clamp(26px,2.45vw,34px);max-width:clamp(38px,3.6vw,50px)}
-.marquee-track .mq-logo:hover{opacity:1}
+.mq-mark{
+  display:block;height:clamp(30px,2.95vw,42px);width:auto;aspect-ratio:var(--ar);
+  max-width:clamp(120px,12.6vw,190px);
+  background-color:rgba(255,255,255,.82);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-position:center;mask-position:center;
+  -webkit-mask-size:contain;mask-size:contain;
+  transition:background-color .16s ease;
+}
+.mq-logo.sq .mq-mark{height:clamp(34px,3.4vw,48px);max-width:clamp(60px,6.2vw,88px)}
+.mq-logo:hover .mq-mark{background-color:var(--r2)}
 @keyframes slide{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
 
@@ -324,14 +333,14 @@ ul{list-style:none}
 .fmeta em{font-style:normal;font-family:'Antro','Script',cursive;font-size:21px;line-height:1;letter-spacing:0;text-transform:none;color:#fff;margin-top:-2px}
 .fcount{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.66);text-align:right;white-space:nowrap}
 .ftitle{grid-column:1/-1;margin:clamp(4px,.8vw,12px) 0 0;font-weight:800;font-size:clamp(21px,2.5vw,36px);line-height:1.12;letter-spacing:-.01em;max-width:24ch}
-.flist{grid-column:1/-1;margin-top:clamp(10px,1.4vw,18px);display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.8vw,26px)}
+.flist{grid-column:1/-1;margin-top:clamp(10px,1.4vw,18px);display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:clamp(14px,1.8vw,26px)}
 .fcell{border-top:1px solid rgba(255,255,255,.34);padding-top:11px}
 .fcell b{display:block;font-weight:800;font-size:clamp(12px,1.05vw,14.5px);text-transform:uppercase;letter-spacing:.02em;line-height:1.2}
 .fcell em{display:block;margin-top:6px;font-style:normal;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.66);line-height:1.5}
 
 @media(max-width:860px){
   .deck{--band:42px;--tabh:28px}
-  .flist{grid-template-columns:repeat(2,1fr);gap:14px 18px}
+  .flist{grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:14px 18px}
   .ftab{font-size:10px;padding:0 15px;gap:8px}
 }
 @media(max-width:560px){

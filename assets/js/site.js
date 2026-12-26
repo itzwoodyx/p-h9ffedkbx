@@ -21,7 +21,7 @@ const SECTIONS = [
     id: 'branding', num: '01', title: 'Branding', script: 'identities', layout: 'plates',
     blurb: 'Marks, palettes and packaging, built from the ground up.',
     projects: [
-      { id: 'wood-b', name: 'Wood-B : Together', script: 'local brand', slug: 'wood-b',
+      { id: 'wood-b', name: 'Wood-B : Together', script: 'local brand', slug: 'wood-b', mark: 'wood-b',
         sector: 'Lifestyle · phone cases and accessories',
         scope: 'Identity · Packaging', tools: ['Ai', 'Ps'], pages: [5] },
       { id: 'woodys', name: "Woody's", script: 'tech & gaming', slug: 'woodys',
@@ -202,8 +202,11 @@ function homeView() {
     <a class="folder closed f${4 - i}" href="#/work/${s.id}">
       <span class="ftab ${tabPos[i]}"><b>${s.num}</b>${s.title}</span>
     </a>`).join('');
-  const nClients = openSec.projects.length;
-  const clientCells = openSec.projects.slice(0, 4).map(p => `
+  // the panel lists only the clients this section has a mark for: nothing here
+  // names a client the strip cannot show
+  const markedClients = openSec.projects.filter(p => p.mark);
+  const nClients = markedClients.length;
+  const clientCells = markedClients.slice(0, 4).map(p => `
       <span class="fcell"><b>${esc(p.name)}</b><em>${esc(p.sector.split('·')[0].trim())}</em></span>`).join('');
   const strip = `
     ${closedRows}
@@ -213,12 +216,15 @@ function homeView() {
         <span class="fmeta"><b>${openSec.num}</b><em>${esc(openSec.script)}</em></span>
         <span class="fcount">${String(nClients).padStart(2, '0')} ${nClients === 1 ? 'client' : 'clients'}</span>
         <span class="ftitle">${esc(openSec.blurb)}</span>
-        <span class="flist">${clientCells}</span>
+        <span class="flist" style="--n:${nClients}">${clientCells}</span>
       </span>
     </a>`;
 
+  // the marks are white PNGs used as masks, so their colour is set in CSS:
+  // steady white at rest, the site red on hover. Width follows the mark's
+  // own proportion, capped, so one optical height holds across the set.
   const marquee = arr => arr.map(([slug, name, w, h]) =>
-    `<span class="mq-logo${(w / h) < 1.1 ? ' sq' : ''}"><img src="assets/img/clients/${slug}.png" alt="${esc(name)}" width="${w}" height="${h}" decoding="async"></span>`).join('');
+    `<span class="mq-logo${(w / h) < 1.1 ? ' sq' : ''}" role="img" aria-label="${esc(name)}" style="--ar:${w}/${h}"><i class="mq-mark" style="-webkit-mask-image:url(assets/img/clients/${slug}.png);mask-image:url(assets/img/clients/${slug}.png)"></i></span>`).join('');
 
   return `
   <!-- ENTRANCE: image alone → the figure falls → PORTFOLIO arrives -->
