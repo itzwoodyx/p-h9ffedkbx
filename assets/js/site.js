@@ -215,41 +215,20 @@ function homeView() {
 
   <!-- SUMMARY -->
   <section class="summary" id="summary">
-    <div class="sum-copy">
-      <h2 class="sum-lock reveal" aria-label="Hassan Aboelnour, graphic designer, also known as Woody">
-        <span class="sum-l">HASSAN</span><span class="sum-l">ABOELNOUR</span><span class="sum-sc sum-sc-1" aria-hidden="true">Graphic</span><span class="sum-sc sum-sc-2" aria-hidden="true">Designer</span><span class="sum-sc sum-sc-3" aria-hidden="true">The</span><span class="sum-aka">AKA : WOODY</span>
-      </h2>
-      <div class="sum-body reveal" style="--d:120ms">
-        <div class="sum-label">SUMMARY</div>
-        <p class="sum-p"><span class="sl">Hi, I'm Hassan Mostafa Aboelnour</span><span class="sl">a <mark class="hl">graphic designer</mark> with nearly <mark class="hl">6 years of experience</mark> in social media design and branding.</span><span class="sl">I specialize in crafting bold, eye-catching visuals with a blend of  vintage charm and modern elegance.</span></p>
-        <p class="sum-p"><span class="sl">I’ve worked with <mark class="hl">local and international clients</mark>, including Wood-B, a brand</span><span class="sl">I proudly <mark class="hl">co-founded</mark>, G-Empire Business Solutions, and two companies based in Germany.</span><span class="sl">I’m passionate about the food industry, <mark class="hl">especially working with restaurants</mark>, </span><span class="sl">and I bring creativity, speed, elegance, and strong organization to every project.</span></p>
-        <p class="sum-p"><span class="sl">Fluent in <mark class="hl">Photoshop and Illustrator</mark>, and recently expanding into UI/UX design, </span><span class="sl">I believe in creating designs that don’t just get noticed — <mark class="hl">they make an impact</mark>.</span></p>
-        <p class="sum-p"><span class="sl">My next chapter? <mark class="hl">Growing my brand and exploring new creative fields</mark>.</span></p>
+    <div class="wrap sum-grid">
+      <div class="sum-copy">
+        <div class="sum-label reveal">Summary</div>
+        <h2 class="sum-name rv-mask" style="--d:90ms">Hassan Aboelnour</h2>
+        <div class="sum-title reveal" style="--d:260ms">Graphic Designer</div>
+        <p class="sum-lead reveal" style="--d:360ms">I'm a graphic designer with nearly four years in social media design and branding. I build bold, eye-catching visuals with a blend of vintage charm and modern elegance.</p>
+        <p class="sum-lead reveal" style="--d:450ms">I've worked with local and international clients, including Wood‑B, a brand I co-founded, C‑Empire Business Solutions and two companies in Germany. I'm happiest working with restaurants and cafés, and I bring speed, elegance and strong organization to every project.</p>
+        <p class="sum-lead reveal" style="--d:540ms">I believe in designs that don't just get noticed. They make an impact.</p>
+        <ul class="sum-disc reveal" style="--d:640ms">
+          <li>Branding</li><li>Social media</li><li>Menus</li><li>Outdoors</li>
+        </ul>
       </div>
+      <figure class="sum-photo rv-img reveal" style="--d:200ms"><img src="assets/img/portrait.jpg" alt="Hassan Aboelnour, graphic designer"></figure>
     </div>
-    <figure class="sum-fig" aria-hidden="true">
-      <svg class="sum-arcs" viewBox="0 0 269 435" fill="none" preserveAspectRatio="xMinYMax meet" aria-hidden="true">
-        <path d="M8 435V240a192 192 0 0 1 384 0v195" stroke="#9C0000" stroke-width="15"/>
-        <path d="M42 435V240a158 158 0 0 1 316 0v195" stroke="#8A0000" stroke-width="15"/>
-        <path d="M76 435V240a124 124 0 0 1 248 0v195" stroke="#780000" stroke-width="15"/>
-        <path d="M110 435V240a90 90 0 0 1 180 0v195" stroke="#660000" stroke-width="15"/>
-        <path d="M144 435V240a56 56 0 0 1 112 0v195" stroke="#540000" stroke-width="15"/>
-      </svg>
-      <img class="sum-char" src="assets/img/char.webp" alt="" width="1237" height="1298" decoding="async">
-      <div class="sum-bday">
-        <svg class="sum-cake" viewBox="0 0 72 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <ellipse cx="36" cy="50" rx="22" ry="5"/>
-          <path d="M18 33v15M54 33v15"/>
-          <ellipse cx="36" cy="33" rx="18" ry="5"/>
-          <path d="M18 40a18 5 0 0 0 36 0"/>
-          <path d="M36 33l9-6 5 4-9 6"/>
-          <path d="M26 32v-7M33 32v-8M40 31v-6M47 30v-5"/>
-          <path d="M25 22l1 2M32 21l1 2M39 22l1 2M46 22l1 2"/>
-          <path d="M12 26h2M58 24h2M60 34h2M10 36h2"/>
-        </svg>
-        <span class="sum-date">26/10</span>
-      </div>
-    </figure>
   </section>
 
   <!-- CLIENTS -->
@@ -571,7 +550,6 @@ function route() {
     initBento();
   }
   initReveals();
-  initSummaryMarks();
   spyNav();
 
   const only = params.get('only');
@@ -672,52 +650,6 @@ function initReveals() {
   window.addEventListener('scroll', rvOnScroll, { passive: true });
   window.addEventListener('resize', rvOnScroll, { passive: true });
   requestAnimationFrame(rvScan);
-}
-
-/* ---------------- summary marker ---------------- */
-/* The key phrases are not red text. Each one gets a red marker stroke drawn
-   behind it, left to right, one after another as the copy comes into view,
-   and it stays put: the run happens once per page load, never on scroll back. */
-let marksDone = false;
-function initSummaryMarks() {
-  const body = $('#summary .sum-body');
-  if (!body) return;
-  const marks = $$('.hl', body);
-  if (!marks.length) return;
-
-  marks.forEach((m, i) => {
-    m.style.setProperty('--mk', 'var(--mk' + ((i % 3) + 1) + ')');
-    const w = m.getBoundingClientRect().width || 140;
-    m.style.setProperty('--dur', Math.round(Math.min(560, Math.max(300, 250 + w * 0.6))) + 'ms');
-    m.style.setProperty('--delay', Math.round(i * 150) + 'ms');
-  });
-
-  const settle = () => marks.forEach(m => m.classList.add('is-marked'));
-  if (STILL || REDUCED || marksDone) {
-    marks.forEach(m => { m.style.setProperty('--dur', '0ms'); m.style.setProperty('--delay', '0ms'); });
-    settle(); return;
-  }
-
-  const go = () => { if (marksDone) return; marksDone = true; settle(); };
-  const off = () => {
-    window.removeEventListener('scroll', onScroll2);
-    window.removeEventListener('resize', onScroll2);
-  };
-  let ticking2 = false;
-  function onScroll2() {
-    if (ticking2) return;
-    ticking2 = true;
-    requestAnimationFrame(() => {
-      ticking2 = false;
-      if (!body.isConnected) { off(); return; }
-      const r = body.getBoundingClientRect();
-      const vh = window.innerHeight || 800;
-      if (r.top < vh * 0.82 && r.bottom > 0) { off(); setTimeout(go, 340); }
-    });
-  }
-  window.addEventListener('scroll', onScroll2, { passive: true });
-  window.addEventListener('resize', onScroll2);
-  onScroll2();
 }
 
 /* ---------------- nav state ---------------- */
