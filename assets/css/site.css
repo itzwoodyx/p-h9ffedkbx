@@ -201,6 +201,15 @@ ul{list-style:none}
   background:var(--r3);transform:translateY(-50%);opacity:.9;
 }
 .marquee-track span:hover{opacity:1;color:var(--r1)}
+/* logo slots: one optical height across the set, width free up to a cap,
+   and square or stacked marks allowed a little more height so they do not
+   read small next to a wide wordmark. No dot between them: the marks are
+   the separators now. */
+.marquee-track .mq-logo{padding:0 clamp(20px,2.7vw,42px);opacity:.5;font-size:0;line-height:0}
+.marquee-track .mq-logo::after{content:none}
+.marquee-track .mq-logo img{display:block;height:clamp(20px,1.85vw,26px);width:auto;max-width:clamp(92px,10.5vw,150px);object-fit:contain}
+.marquee-track .mq-logo.sq img{height:clamp(26px,2.45vw,34px);max-width:clamp(38px,3.6vw,50px)}
+.marquee-track .mq-logo:hover{opacity:1}
 @keyframes slide{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
 

@@ -111,9 +111,44 @@ const findProj = (secId, pid) => {
   return s ? { sec: s, proj: s.projects.find(p => p.id === pid) } : {};
 };
 
-const CLIENTS = ['Wood-B', "Woody's", 'Elghrabawy', 'Salint Games', '2 World', 'The Crepe Company',
-  'The Bun', 'Banino', 'Crave', 'Koffee Rise', 'Half Million', 'Shiba Dental', 'G-Empire',
-  'Harrods Pizza', 'La Rosto', 'Pizza Pino', 'Chicken & Cheese'];
+const CLIENT_LOGOS = [
+  ['wood-b', 'Wood-B', 230, 82],
+  ['the-crepe-company', 'The Crepe Company', 197, 158],
+  ['the-bun', 'The Bun', 200, 158],
+  ['banino', 'Banino', 158, 158],
+  ['crave', 'Crave', 158, 51],
+  ['koffee-rise', 'Koffee Rise', 97, 130],
+  ['half-million', 'Half Million', 216, 74],
+  ['g-empire', 'G-Empire Business Solutions', 239, 59],
+  ['harrods-pizza', 'Harrods Pizza', 183, 77],
+  ['la-rosto', 'La Rosto', 222, 64],
+  ['pizza-pino', 'Pizza Pino', 157, 113],
+  ['al-halawany', 'Al Halawany', 94, 164],
+  ['al-pasha', 'Al Pasha', 194, 153],
+  ['aladawi', 'Aladawi', 213, 68],
+  ['click-solutions', 'Click Solutions', 120, 164],
+  ['classic-bakery', 'Classic Bakery', 228, 76],
+  ['crispo', 'Crispo', 181, 124],
+  ['cursor', 'Cursor', 239, 56],
+  ['fish-club', 'Fish Club', 222, 57],
+  ['fo-taste', 'FO Taste', 152, 154],
+  ['food-corner', 'Food Corner', 199, 47],
+  ['mediglow', 'MediGlow', 184, 96],
+  ['micro-vision', 'Micro Vision', 118, 135],
+  ['oros', 'ORO\'S', 158, 80],
+  ['papa-kufta', 'Papa Kufta', 158, 81],
+  ['pura', 'Pura', 199, 43],
+  ['qada', 'Qada', 138, 87],
+  ['sirina-dental', 'Sirina Dental', 192, 56],
+  ['smart', 'Smart', 158, 75],
+  ['streak', 'Streak', 158, 113],
+  ['taco', 'Taco', 193, 86],
+  ['tastro', 'Tastro', 141, 75],
+  ['tokyo-grill', 'Tokyo Grill', 205, 130],
+  ['toskanini', 'Toskanini', 114, 119],
+  ['trago', 'Trago', 207, 43],
+  ['ura-sushi', 'Ura Sushi', 158, 130]
+];
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -182,7 +217,8 @@ function homeView() {
       </span>
     </a>`;
 
-  const marquee = arr => arr.map(c => `<span>${esc(c)}</span>`).join('');
+  const marquee = arr => arr.map(([slug, name, w, h]) =>
+    `<span class="mq-logo${(w / h) < 1.1 ? ' sq' : ''}"><img src="assets/img/clients/${slug}.png" alt="${esc(name)}" width="${w}" height="${h}" loading="lazy" decoding="async"></span>`).join('');
 
   return `
   <!-- ENTRANCE: image alone → the figure falls → PORTFOLIO arrives -->
@@ -345,10 +381,10 @@ function homeView() {
   <section class="clients" id="clients" aria-label="Clients">
     <div class="clab reveal">Clients &amp; brands</div>
     <div class="marquee reveal" style="--d:80ms">
-      <div class="marquee-track">${marquee(CLIENTS)}${marquee(CLIENTS)}</div>
+      <div class="marquee-track">${marquee(CLIENT_LOGOS)}${marquee(CLIENT_LOGOS)}</div>
     </div>
     <div class="marquee marquee-rev reveal" style="--d:160ms">
-      <div class="marquee-track">${marquee(CLIENTS.slice().reverse())}${marquee(CLIENTS.slice().reverse())}</div>
+      <div class="marquee-track">${marquee(CLIENT_LOGOS.slice().reverse())}${marquee(CLIENT_LOGOS.slice().reverse())}</div>
     </div>
   </section>
 
