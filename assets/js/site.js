@@ -117,7 +117,7 @@ const SECTIONS = [
 /* the discipline row under the summary: the site's own sections, in the nav's
    order, so it can never drift from them again. Event Visuals is held back
    while that section is empty - drop the filter to add it. */
-const DISCIPLINES = SECTIONS.filter(s => s.id !== 'events');
+const DISCIPLINES = SECTIONS;
 
 const ALL = SECTIONS.flatMap(s => s.projects.map(p => ({ ...p, sec: s })));
 const findSec = id => SECTIONS.find(s => s.id === id);
