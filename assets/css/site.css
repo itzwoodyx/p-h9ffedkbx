@@ -178,19 +178,21 @@ ul{list-style:none}
 .cue span{display:block;width:1px;height:46px;background:linear-gradient(180deg,transparent,var(--r2))}
 
 /* ---------------- clients marquee ---------------- */
-.clients{padding:clamp(30px,3.9vw,42px) 0 clamp(34px,4.3vw,48px);border-bottom:1px solid var(--line-2);overflow:hidden;position:relative}
-.clab{font-size:11px;font-weight:600;letter-spacing:0;color:var(--fg-3);padding:0 var(--pad);margin-bottom:clamp(12px,1.6vw,20px)}
+.clients{padding:clamp(30px,3.9vw,42px) 0 calc(clamp(34px,4.3vw,48px) - 14px);border-bottom:1px solid var(--line-2);overflow:hidden;position:relative}
+.clab{font-size:11px;font-weight:600;letter-spacing:0;color:var(--fg-3);padding:0 var(--pad);margin-bottom:calc(clamp(12px,1.6vw,20px) - 14px)}
 /* the edge fade is a mask on the marquee itself, so the page grid keeps running
    through the logo band instead of being covered by two blocks of ink */
 .clients::before,.clients::after{content:none}
-.marquee{position:relative;z-index:1;
+.marquee{position:relative;z-index:1;padding-block:14px;
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 11vw,#000 calc(100% - 11vw),transparent 100%);
   mask-image:linear-gradient(90deg,transparent 0,#000 11vw,#000 calc(100% - 11vw),transparent 100%);
 }
-/* the hovered row lifts so a popped mark in the top row is never covered by the
-   row below it; the rows are only 10px apart and a popped mark grows past that */
+/* a mask only paints inside its own box, so a row's mask was cutting the top and
+   bottom off any popped mark. The rows now carry 14px of padding, and the label
+   margin, the row gap and the band's bottom padding are each pulled back by the
+   same amount, so no mark moves and the band's height does not change. */
 .marquee:hover{z-index:3}
-.marquee + .marquee{margin-top:10px}
+.marquee + .marquee{margin-top:-18px}
 .marquee-track{display:flex;align-items:center;width:max-content;animation:slide 40.5s linear infinite}
 .marquee-rev .marquee-track{animation-duration:51.1s;animation-direction:reverse}
 .marquee:hover .marquee-track{animation-play-state:paused}
