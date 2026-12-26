@@ -201,7 +201,7 @@ function homeView() {
       <div class="hgrid" aria-hidden="true"></div>
 
       <div class="lockup">
-        <img class="mark" src="assets/img/monogram.png" alt="">
+        <a class="mark" href="#/" aria-label="Hassan Aboelnour, back to the top"><img class="white" src="assets/img/monogram.png" alt=""><img class="red" src="assets/img/monogram-red.png" alt=""></a>
         <div class="lockup-name">Hassan Aboelnour</div>
         <div class="lockup-word">
           <h1 class="word">Portfolio</h1>
@@ -330,7 +330,7 @@ function projectView(sec, p) {
       <header class="phead">
         <div class="phead-row">
           <span class="phead-sec">${sec.num} · ${sec.title}</span>
-          <img class="phead-mark" src="assets/img/monogram.png" alt="">
+          <a class="phead-mark" href="#/" aria-label="Hassan Aboelnour, back to the top"><img class="white" src="assets/img/monogram.png" alt=""><img class="red" src="assets/img/monogram-red.png" alt=""></a>
           <span class="phead-right">
             <span class="phead-idx">${String(idx + 1).padStart(2, '0')} <em>/</em> ${String(sec.projects.length).padStart(2, '0')}</span>
             <span class="badges">${p.tools.map(t => `<b title="${toolName(t)}" aria-label="${toolName(t)}">${t}</b>`).join('')}</span>
@@ -468,7 +468,7 @@ function designView(sec, p, n) {
       <header class="dhead">
         <div class="phead-row">
           <span class="phead-sec">${sec.num} · ${sec.title}</span>
-          <img class="phead-mark" src="assets/img/monogram.png" alt="">
+          <a class="phead-mark" href="#/" aria-label="Hassan Aboelnour, back to the top"><img class="white" src="assets/img/monogram.png" alt=""><img class="red" src="assets/img/monogram-red.png" alt=""></a>
           <span class="phead-right">
             <span class="phead-idx">${String(idx + 1).padStart(2, '0')} <em>/</em> ${String(pages.length).padStart(2, '0')}</span>
             <span class="badges">${p.tools.map(t => `<b>${t}</b>`).join('')}</span>
@@ -651,6 +651,16 @@ function initReveals() {
   window.addEventListener('resize', rvOnScroll, { passive: true });
   requestAnimationFrame(rvScan);
 }
+
+/* every monogram on the site behaves like the nav one: it reacts on hover and
+   clicking it returns to the top of the page. Delegated, because the views are
+   re-rendered on every route change. */
+document.addEventListener('click', e => {
+  const mark = e.target.closest && e.target.closest('.phead-mark,.lockup .mark');
+  if (!mark) return;
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
 
 /* ---------------- nav state ---------------- */
 const nav = $('#nav');

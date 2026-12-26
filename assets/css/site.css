@@ -156,7 +156,13 @@ ul{list-style:none}
   transition:opacity 1.4s var(--ease),transform 1.4s var(--ease);
 }
 .entrance.is-in .lockup{opacity:1;transform:translateY(-50%)}
-.lockup .mark{width:26px;margin:0 auto 14px;opacity:.9}
+.lockup .mark{position:relative;display:block;width:26px;aspect-ratio:63/102;margin:0 auto 14px;opacity:.9;cursor:pointer;
+  transition:transform .35s var(--ease),opacity .3s}
+.lockup .mark img{position:absolute;inset:0;width:100%;height:auto;transition:opacity .3s}
+.lockup .mark .red{opacity:0}
+.lockup .mark:hover{opacity:1;transform:translateY(-1px) scale(1.08)}
+.lockup .mark:hover .red{opacity:1}
+.lockup .mark:hover .white{opacity:0}
 .lockup-name{font-size:12px;font-weight:600;letter-spacing:0;color:var(--fg-2);margin-bottom:12px}
 .lockup-word{position:relative;display:block}
 .lockup-word .word{
@@ -435,7 +441,13 @@ ul{list-style:none}
   padding-bottom:15px;
 }
 .phead-sec{font-size:12px;font-weight:600;letter-spacing:0;color:var(--r1)}
-.phead-mark{width:17px;opacity:.8;justify-self:center}
+.phead-mark{position:relative;display:block;width:17px;aspect-ratio:63/102;opacity:.8;justify-self:center;cursor:pointer;
+  transition:transform .35s var(--ease),opacity .3s}
+.phead-mark img{position:absolute;inset:0;width:100%;height:auto;transition:opacity .3s}
+.phead-mark .red{opacity:0}
+.phead-mark:hover{opacity:1;transform:translateY(-1px) scale(1.08)}
+.phead-mark:hover .red{opacity:1}
+.phead-mark:hover .white{opacity:0}
 .phead-right{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);justify-self:end}
 .phead-idx{font-family:'Mont',system-ui,sans-serif;font-size:12px;letter-spacing:0;color:var(--fg-3)}
 .phead-idx em{font-style:normal;color:var(--r4);margin:0 2px}
