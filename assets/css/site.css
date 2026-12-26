@@ -6,6 +6,7 @@
    ============================================================ */
 
 @font-face{font-family:'Script';src:url('../../fonts/script.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Antro';src:url('../fonts/antro-vectra.woff2') format('woff2'),url('../fonts/antro-vectra.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'Mont';src:url('../../fonts/mont.ttf') format('truetype');font-weight:100 900;font-display:swap}
 
 :root{
@@ -311,7 +312,7 @@ ul{list-style:none}
 }
 .fmeta{display:flex;align-items:flex-start;gap:12px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.66)}
 .fmeta b{font-weight:800;font-size:11px;letter-spacing:.1em;color:#fff;line-height:1.6}
-.fmeta em{font-style:normal;font-family:'Script',cursive;font-size:21px;line-height:1;letter-spacing:0;text-transform:none;color:#fff;margin-top:-2px}
+.fmeta em{font-style:normal;font-family:'Antro','Script',cursive;font-size:21px;line-height:1;letter-spacing:0;text-transform:none;color:#fff;margin-top:-2px}
 .fcount{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.66);text-align:right;white-space:nowrap}
 .ftitle{grid-column:1/-1;margin:clamp(4px,.8vw,12px) 0 0;font-weight:800;font-size:clamp(21px,2.5vw,36px);line-height:1.12;letter-spacing:-.01em;max-width:24ch}
 .flist{grid-column:1/-1;margin-top:clamp(10px,1.4vw,18px);display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.8vw,26px)}
