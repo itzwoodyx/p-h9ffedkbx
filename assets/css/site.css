@@ -858,7 +858,8 @@ html[data-rv="b"] .deck.reveal.in .fcell:nth-child(4){animation-delay:.75s}
   background:var(--ink);
   transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .45s var(--ease);
 }
-.gtile img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;transition:transform .7s var(--ease)}
+.gtile img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;
+  transition:transform .7s var(--ease),filter .5s var(--ease)}
 .gtile-ov{
   position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;
   padding:14px;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.72));
@@ -871,8 +872,10 @@ html[data-rv="b"] .deck.reveal.in .fcell:nth-child(4){animation-delay:.75s}
   padding:7px 12px;border-radius:999px;backdrop-filter:blur(6px);
 }
 .gtile-ov i{width:14px;height:1px;background:var(--r1);display:block}
-.gtile:hover{transform:translateY(-4px) scale(1.02);border-color:rgba(249,39,44,.28);box-shadow:0 26px 50px -30px rgba(0,0,0,.95)}
-.gtile:hover img{transform:scale(1.02)}
+.gtile:hover{transform:translateY(-4px) scale(1.015);border-color:rgba(249,39,44,.28);box-shadow:0 26px 50px -30px rgba(0,0,0,.95)}
+/* the design drains to grey and softens as the tile lifts: a small move, and the
+   colour going is what carries the hover, not the movement */
+.gtile:hover img{transform:scale(1.015);filter:grayscale(1) blur(.5px)}
 .gtile:hover .gtile-ov{opacity:1}
 .gcamp{
   display:flex;align-items:center;gap:clamp(10px,1.6vw,18px);flex-wrap:wrap;
