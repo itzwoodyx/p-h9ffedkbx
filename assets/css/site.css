@@ -838,16 +838,14 @@ a.bblock-frame:hover .bblock-ov{opacity:1}
   .feat:hover .feat-ov{opacity:1}
   .feat:hover .feat-foot b{color:var(--r1)}
   /* the whole row is the target, not the name: the rectangle takes his red and
-     the row's own ink flips so it stays readable the moment the red arrives */
-  /* on the red fill the row inverts: the name, the number, the category and the
-     arrow all turn the site's own black, so the fill reads as a solid block
-     with the row carved out of it rather than white text sitting on red */
+     the text turns white, the colour the site already puts on a red fill, so the
+     row stays readable the moment the red arrives */
   .crow:hover{border-bottom-color:transparent;transition:border-color .12s var(--ease) .3s}
   .crow:hover::before{transform:scaleX(1);transition:transform .44s cubic-bezier(.33,.1,.25,1)}
-  /* the colour flip arrives with the red rather than on top of it: the text sits
-     at the row's left end, so it turns a beat after the wipe starts and lands as
-     the panel passes under it; on the way out it clears at once, because the
-     panel leaves from the left first */
+  /* the white arrives with the red rather than on top of it: the text sits at
+     the row's left end, so its colour turns a beat after the wipe starts and
+     lands as the panel passes under it; on the way out it clears at once,
+     because the panel leaves from the left first */
   .crow:hover .crow-name em{color:var(--ink);transition:color .18s var(--ease) .24s}
   .crow:hover .crow-name b{color:rgba(12,12,12,.72);transition:color .18s var(--ease) .26s}
   .crow:hover .crow-cat{color:rgba(12,12,12,.72);transition:color .18s var(--ease) .26s}
