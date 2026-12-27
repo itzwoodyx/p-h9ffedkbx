@@ -127,22 +127,23 @@ const designNote = (proj, n) => DESIGN_NOTES[proj.id + '/' + n] || DESIGN_NOTE_P
 /* Branding pages are set on a twelve-column board rather than a stack of
    plates. The nine slots below are the layout itself: the same spans, in the
    same order, on every branding client page, so the section reads as one
-   system. A client supplies artwork per slot (a crop of its own identity
-   board, kept as its own file, because a block is one asset); a slot with no
-   artwork still holds its span and states what belongs there, so the board
-   never falls apart into gaps. --c1/--c2 are the column lines on the twelve-
+   system. Each slot carries one plain name and nothing else. A client supplies
+   artwork per slot when it exists (one file per block, because a block is one
+   asset); until then the slot is a field of that client's own colour, holding
+   its exact span and height. --c1/--c2 are the column lines on the twelve-
    column board, --m1/--m2 the same slots halved onto six columns for tablet,
-   and --ar the height each block asks for. */
+   --ar the height each block asks for, --t which of the client's colours it
+   takes. */
 const BRAND_SLOTS = [
-  { k: 'logo',   label: 'Logo application',       cap: 'The lockup on its own grounds',        c1: 1,  c2: 5,  m1: 1, m2: 4, r: 1, ar: 1.93, t: 0 },
-  { k: 'main',   label: 'Main brand composition', cap: 'The whole system on one board',        c1: 5,  c2: 13, m1: 4, m2: 7, r: 1, ar: 1.84, t: 2, rows: 2 },
-  { k: 'type',   label: 'Typography and colours', cap: 'Type bands and the working palette',   c1: 1,  c2: 5,  m1: 1, m2: 4, r: 2, ar: 2.33, t: 3 },
-  { k: 'mockup', label: 'Mockup',                 cap: 'The mark on a real surface',           c1: 1,  c2: 7,  m1: 1, m2: 4, r: 3, ar: 2.21, t: 1 },
-  { k: 'stat',   label: 'Stationery',             cap: 'Cards, paper, the printed set',        c1: 7,  c2: 13, m1: 4, m2: 7, r: 3, ar: 2.21, t: 4 },
-  { k: 'detail', label: 'Details',                cap: 'Marks, stamps, the small pieces',      c1: 1,  c2: 5,  m1: 1, m2: 3, r: 4, ar: 2.0, t: 5 },
-  { k: 'graph',  label: 'Graphics',               cap: 'Pattern and graphic language',         c1: 5,  c2: 9,  m1: 3, m2: 5, r: 4, ar: 2.0, t: 2 },
-  { k: 'pack',   label: 'Packaging',              cap: 'Boxes, sleeves, the unboxing',         c1: 9,  c2: 13, m1: 5, m2: 7, r: 4, ar: 2.0, t: 3 },
-  { k: 'final',  label: 'Final brand application', cap: 'The finished system in use',          c1: 1,  c2: 13, m1: 1, m2: 7, r: 5, ar: 7.37, t: 1 }
+  { k: 'logo',   label: 'Logo',           c1: 1,  c2: 5,  m1: 1, m2: 4, r: 1, ar: 1.93, t: 0 },
+  { k: 'main',   label: 'Mockup',         c1: 5,  c2: 13, m1: 4, m2: 7, r: 1, ar: 1.84, t: 2, rows: 2 },
+  { k: 'type',   label: 'Main font',      c1: 1,  c2: 5,  m1: 1, m2: 4, r: 2, ar: 2.33, t: 3 },
+  { k: 'mockup', label: 'Secondary font', c1: 1,  c2: 7,  m1: 1, m2: 4, r: 3, ar: 2.21, t: 1 },
+  { k: 'stat',   label: 'Colours',        c1: 7,  c2: 13, m1: 4, m2: 7, r: 3, ar: 2.21, t: 4 },
+  { k: 'detail', label: 'Pattern',        c1: 1,  c2: 5,  m1: 1, m2: 3, r: 4, ar: 2.0, t: 5 },
+  { k: 'graph',  label: 'Stationery',     c1: 5,  c2: 9,  m1: 3, m2: 5, r: 4, ar: 2.0, t: 2 },
+  { k: 'pack',   label: 'Packaging',      c1: 9,  c2: 13, m1: 5, m2: 7, r: 4, ar: 2.0, t: 3 },
+  { k: 'final',  label: 'Final',          c1: 1,  c2: 13, m1: 1, m2: 7, r: 5, ar: 7.37, t: 1 }
 ];
 
 const SECTIONS = [
@@ -758,10 +759,7 @@ function brandBlock(p, s, i) {
   return `
     <figure class="bblock reveal${s.rows === 2 ? ' bblock--tall' : ''}" style="${style}">
       ${frame}
-      <figcaption>
-        <span class="bblock-l">${esc(s.label)}</span>
-        <span class="bblock-c">${esc(s.cap)}</span>
-      </figcaption>
+      <figcaption><span class="bblock-l">${esc(s.label)}</span></figcaption>
     </figure>`;
 }
 
@@ -1058,7 +1056,7 @@ function brandItems(p) {
     k: s.k,
     label: s.label,
     src: p.brand[s.k].src,
-    note: { what: s.cap, tags: [s.label, p.scope] }
+    note: { what: s.cap || s.label, tags: [s.label, p.scope] }
   }));
 }
 
