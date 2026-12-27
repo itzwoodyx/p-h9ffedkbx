@@ -181,7 +181,9 @@ ul{list-style:none}
 .cue span{display:block;width:1px;height:46px;background:linear-gradient(180deg,transparent,var(--r2))}
 
 /* ---------------- clients marquee ---------------- */
-.clients{padding:clamp(30px,3.9vw,42px) 0 calc(clamp(34px,4.3vw,48px) - 14px);border-bottom:1px solid var(--line-2);overflow:hidden;position:relative}
+/* no rule under the band: the marks close the strip and the next section opens
+   on its own spacing. This line used to be border-bottom:1px solid var(--line-2). */
+.clients{padding:clamp(30px,3.9vw,42px) 0 clamp(34px,4.3vw,48px);overflow:hidden;position:relative}
 .clab{font-size:11px;font-weight:600;letter-spacing:0;color:var(--fg-3);padding:0 var(--pad);margin-bottom:calc(clamp(12px,1.6vw,20px) - 14px)}
 /* the edge fade is a mask on the marquee itself, so the page grid keeps running
    through the logo band instead of being covered by two blocks of ink */
@@ -209,19 +211,23 @@ ul{list-style:none}
   background:var(--r3);transform:translateY(-50%);opacity:.9;
 }
 .marquee-track span:hover{opacity:1;color:var(--r1)}
-/* logo slots: each mark is trimmed to its ink and sized by optical weight, not
-   by one shared height. Wordmarks are set by cap height and pulled back as they
-   get wider; round, stacked and two-line marks are lifted so they carry the
-   same weight as a wordmark. --k is that per-logo factor, with hard caps and a
-   floor so nothing dominates or disappears. No dot between them: the marks are
-   the separators now. The marks are white PNGs used as masks, so the colour is
+/* logo slots: each mark carries its own scale, set from its ink, not from one
+   shared height. Equal height made wide wordmarks dominate and compact badges
+   disappear, because a wordmark at 37px holds several times the ink of a badge
+   at the same height. --k is now that per-mark scale, derived from each PNG's
+   ink area so the marks land near a common weight: the long wordmarks (Crave,
+   TRAGO, G.Empire, Pura) sit at the 30px floor, the dense badges and stacked
+   lockups climb toward the 45px ceiling, and the width cap stops a wide mark
+   from sprawling. On a phone the scale is pulled 60% toward 1 and the base
+   lifted to 30px, so nothing lands tiny. No dot between them: the marks are the
+   separators now. The marks are white PNGs used as masks, so the colour is
    exact: steady white at rest, the site red at full strength on hover. */
 .marquee-track .mq-logo{padding:0 clamp(22px,3vw,46px);font-size:0;line-height:0;opacity:1}
 .marquee-track .mq-logo::after{content:none}
 .mq-mark{
-  display:block;height:calc(var(--k,1) * clamp(23px,2.28vw,30px));
+  display:block;height:calc(var(--k,1) * clamp(28px,2.6vw,37.5px));
   width:auto;aspect-ratio:var(--ar);
-  max-width:clamp(110px,12.7vw,173px);max-height:clamp(35px,3.57vw,48px);min-height:18px;
+  max-width:clamp(110px,11.5vw,165px);max-height:clamp(36px,3.3vw,50px);min-height:22px;
   background-color:rgba(255,255,255,.82);
   -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
   -webkit-mask-position:center;mask-position:center;
@@ -238,6 +244,17 @@ ul{list-style:none}
 .mq-logo:hover{z-index:5}
 .mq-logo:hover .mq-mark{background-color:var(--r2);transform:scale(1.5)}
 @keyframes slide{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+/* on a phone the per-mark scale is pulled toward 1 and the base lifted, so the
+   wordmarks that sit at the floor on desktop still clear 26px */
+@media(max-width:600px){
+  .mq-mark{height:calc((1 + (var(--k,1) - 1) * .6) * clamp(30px,2.6vw,37.5px))}
+  .clients{padding-bottom:calc(clamp(34px,4.3vw,48px) - 12px)}
+}
+/* the taller marks would add 13px to the band on desktop; the bottom padding
+   gives them back so the strip keeps its height. Phones keep the full padding. */
+@media(min-width:601px){
+  .clients{padding-bottom:calc(clamp(34px,4.3vw,48px) - 17px)}
+}
 @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
 
 /* ---------------- work ---------------- */
