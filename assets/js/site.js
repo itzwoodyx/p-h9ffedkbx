@@ -208,16 +208,25 @@ const SECTIONS = [
         hero: 901,
         pages: [901, 902, 903, 904, 905, 906, 907, 908, 909],
         art: {
+          /* 01 is the key visual and stays a placeholder band; 02 to 09 carry
+             real designs from The Crepe Company's feed, which is the only
+             finished 4:5 artwork in the repo, so the row reads as one set
+             rather than a mix of brands and crops. */
           901: 'assets/art/events/world-cup-hero.svg',
-          902: 'assets/art/events/world-cup-02.svg',
-          903: 'assets/art/events/world-cup-03.svg',
-          904: 'assets/art/events/world-cup-04.svg',
-          905: 'assets/art/events/world-cup-05.svg',
-          906: 'assets/art/events/world-cup-06.svg',
-          907: 'assets/art/events/world-cup-07.svg',
-          908: 'assets/art/events/world-cup-08.svg',
-          909: 'assets/art/events/world-cup-09.svg'
+          902: 'assets/art/crepe/d07.jpg',
+          903: 'assets/art/crepe/d02.jpg',
+          904: 'assets/art/crepe/d08.jpg',
+          905: 'assets/art/crepe/d13.jpg',
+          906: 'assets/art/crepe/d20.jpg',
+          907: 'assets/art/crepe/d01.jpg',
+          908: 'assets/art/crepe/d15.jpg',
+          909: 'assets/art/crepe/d10.jpg'
         },
+        /* the key visual is a band, not a 4:5 plate, so it carries a second cut
+           at 2:1 for phones. The frame there follows the artwork's own ratio;
+           one 7:2 file inside a 2:1 frame is what left dark bars above and
+           below the band. */
+        artM: { 901: 'assets/art/events/world-cup-hero-m.svg' },
         note: EVENT_SLOT_NOTE }
     ]
   },
@@ -1063,7 +1072,7 @@ function eventView(sec, p) {
       <figure class="ehero reveal">
         <a class="gtile ehero-tile" href="#/work/${sec.id}/${p.id}/${heroN}"
            aria-label="${esc(p.name)} — key visual">
-          <img src="${srcOf(p, heroN)}" alt="${esc(p.name)} — key visual"${STILL ? '' : ' loading="lazy" decoding="async"'}>
+          <picture class="ehero-pic">${p.artM && p.artM[String(heroN)] ? `<source media="(max-width:600px)" srcset="${p.artM[String(heroN)]}">` : ''}<img src="${srcOf(p, heroN)}" alt="${esc(p.name)} — key visual"${STILL ? '' : ' loading="lazy" decoding="async"'}></picture>
           <span class="gtile-ov"><span>Open design<i></i></span></span>
         </a>
       </figure>
@@ -1107,7 +1116,7 @@ function mountViewer() {
   el.innerHTML = `
     <div class="vwr-scrim" data-vwr-close></div>
     <div class="vwr-card">
-      <figure class="vwr-fig"><img class="vwr-img" alt=""></figure>
+      <figure class="vwr-fig"><picture class="vwr-pic"><source class="vwr-src" media="(max-width:600px)"><img class="vwr-img" alt=""></picture></figure>
       <aside class="vwr-panel">
         <header class="vwr-phead">
           <span class="vwr-k"></span>
@@ -1161,10 +1170,17 @@ function showDesign(idx) {
   const src = item ? item.src : srcOf(VIEW.proj, n);
   el.classList.toggle('is-block', !!VIEW.items);
   const setBar = () => {
-    if (!item || !img.naturalWidth) return;
+    if (!img.naturalWidth) return;
     const r = img.naturalWidth / img.naturalHeight;
-    el.style.setProperty('--bar', Math.min(3.4, Math.max(0.62, r)).toFixed(3));
+    el.style.setProperty('--bar', Math.min(3.6, Math.max(0.62, r)).toFixed(3));
+    /* artwork wider than a plate is a band: the frame takes its proportions so
+       the artwork fills it edge to edge instead of sitting in a portrait box
+       with dark bars above and below */
+    el.classList.toggle('is-band', !item && r > 1.2);
   };
+  const srcM = (!item && VIEW.proj.artM && VIEW.proj.artM[String(n)]) || '';
+  const sM = $('.vwr-src', el);
+  if (sM) { if (srcM) sM.setAttribute('srcset', srcM); else sM.removeAttribute('srcset'); }
   if (img.getAttribute('src') !== src) {
     img.classList.add('is-swapping');
     img.onload = () => { img.classList.remove('is-swapping'); setBar(); };

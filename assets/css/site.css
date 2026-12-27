@@ -1199,6 +1199,9 @@ html[data-rv="b"] .deck.reveal.in .fcell:nth-child(4){animation-delay:.75s}
 .ehero{margin:0 0 clamp(10px,1.2vw,14px)}
 .ehero-tile{aspect-ratio:7/2;border-color:var(--line-2);background:var(--ink-2)}
 .ehero-tile img{object-fit:contain;object-position:50% 50%}
+/* the band carries a 2:1 cut for phones, so the picture wrapper stays out of
+   the layout and the artwork fills whichever frame is showing */
+.ehero-pic{display:contents}
 @media(max-width:600px){
   .ehero-tile{aspect-ratio:2/1}
 }
@@ -1241,6 +1244,13 @@ html.is-viewer body{padding-right:var(--sbw,0px)}
 }
 .viewer.is-block .vwr-img{width:100%;height:auto;max-height:var(--vh)}
 .viewer.is-block .vwr-panel{height:auto}
+/* the event key visual is a 7:2 band. Held in the viewer's portrait frame it
+   left dark bars above and below the artwork, so a band takes the frame's
+   proportions and the notes move under it rather than beside it. */
+.viewer.is-band .vwr-card{flex-direction:column;height:auto;max-height:var(--vh)}
+.viewer.is-band .vwr-fig{width:100%;height:auto;aspect-ratio:var(--bar,1.6)}
+.viewer.is-band .vwr-img{width:100%;height:auto}
+.viewer.is-band .vwr-panel{width:auto;height:auto;border-left:0;border-top:1px solid rgba(255,255,255,.09)}
 .vwr-panel{
   flex:0 0 auto;width:calc(var(--vh) * .576);display:flex;flex-direction:column;
   padding:clamp(20px,1.9vw,30px);overflow-y:auto;
@@ -1292,7 +1302,7 @@ html.still .viewer,html.still .vwr-card,html.still .vwr-img{transition:none}
   .viewer{--vh:auto}
   .vwr-card{flex-direction:column;height:auto;max-height:82vh;max-width:94vw;overflow-y:auto}
   .vwr-fig{width:100%;height:auto;aspect-ratio:4/5}
-  .viewer.is-block .vwr-fig{width:100%;height:auto;aspect-ratio:var(--bar,1.6);max-width:none}
+  .viewer.is-block .vwr-fig,.viewer.is-band .vwr-fig{width:100%;height:auto;aspect-ratio:var(--bar,1.6);max-width:none}
   .vwr-img{height:100%}
   .vwr-panel{width:auto;border-left:0;border-top:1px solid rgba(255,255,255,.09);padding:16px 18px 18px}
   .vwr-phead{padding-bottom:12px}
