@@ -21,31 +21,71 @@ const cover = slug => `assets/img/covers2/${slug}.jpg`;
    in the feed or in a campaign section below it. */
 const srcOf = (p, n) => (p.art && p.art[String(n)]) ? p.art[String(n)] : plate(n);
 
-/* the client marks are white-on-transparent at very different shapes (a 4.8:1
-   wordmark next to a round badge), so they are sized by optical area, not by a
-   box, and then capped so the widest still fits its slot. */
-const LOGO_AR = {
-  'wood-b': 230 / 82, 'the-crepe-company': 186 / 158, 'the-bun': 200 / 158,
-  'banino': 1, 'crave': 158 / 29, 'koffee-rise': 97 / 130,
-  'half-million': 216 / 74, 'g-empire': 239 / 59, 'harrods-pizza': 183 / 75,
-  'la-rosto': 222 / 64, 'pizza-pino': 157 / 103, 'woody-personal': 1691 / 2805
+/* The client marks are white-on-transparent at very different shapes and
+   densities: a hollow round badge carries a fifth of its box as ink, a fat
+   wordmark carries half. Setting them all to one pixel width is what made one
+   read heavy and the next read small, so each mark is set to the same amount of
+   ink and then held inside one height and one width: every badge lands at the
+   same optical height and the long wordmarks stop sprawling. Both numbers are
+   measured from the files themselves, the aspect of the ink box and the ink as
+   a share of it, so a new logo only needs its row here. */
+const LOGO_MARK = {
+  'al-halawany': [0.573, 0.339],
+  'al-pasha': [1.268, 0.411],
+  'aladawi': [3.132, 0.218],
+  'banino': [1.000, 0.205],
+  'classic-bakery': [3.000, 0.256],
+  'click-solutions': [0.732, 0.222],
+  'crave': [5.448, 0.447],
+  'crispo': [1.460, 0.366],
+  'cursor': [4.268, 0.318],
+  'fish-club': [3.877, 0.327],
+  'fo-taste': [0.981, 0.293],
+  'food-corner': [4.213, 0.394],
+  'g-empire': [4.051, 0.415],
+  'half-million': [2.919, 0.158],
+  'harrods-pizza': [2.440, 0.282],
+  'koffee-rise': [0.746, 0.409],
+  'la-rosto': [3.469, 0.499],
+  'mediglow': [1.917, 0.215],
+  'micro-vision': [0.874, 0.210],
+  'oros': [1.975, 0.313],
+  'papa-kufta': [1.951, 0.335],
+  'pizza-pino': [1.524, 0.337],
+  'pura': [4.628, 0.590],
+  'qada': [1.586, 0.387],
+  'sirina-dental': [3.429, 0.237],
+  'smart': [2.107, 0.420],
+  'streak': [1.398, 0.296],
+  'taco': [2.244, 0.409],
+  'tastro': [1.880, 0.201],
+  'the-bun': [1.266, 0.229],
+  'the-crepe-company': [1.177, 0.225],
+  'tokyo-grill': [1.577, 0.420],
+  'toskanini': [0.958, 0.509],
+  'trago': [4.814, 0.343],
+  'ura-sushi': [1.215, 0.300],
+  'wood-b': [2.805, 0.548],
 };
-const logoAr = p => LOGO_AR[(p.logo || '').split('/').pop().replace('.png', '')] || 1;
-const fitMark = (ar, area, maxW, maxH) => {
-  let h = Math.sqrt(area / ar), w = h * ar;
-  if (w > maxW) { w = maxW; h = w / ar; }
-  if (h > maxH) { h = maxH; w = h * ar; }
-  return [w, h];
+const markOf = p => LOGO_MARK[(p.logo || '').split('/').pop().replace('.png', '')] || [1, 0.3];
+const logoAr = p => markOf(p)[0];
+/* the size whose ink box carries `ink` pixels of ink, then scaled down as a
+   whole if either cap would be broken, so the shape is never distorted */
+const fitMark = (ar, cov, ink, maxW, maxH) => {
+  const h = Math.sqrt(ink / (cov * ar)), w = h * ar;
+  const s = Math.min(1, maxW / w, maxH / h);
+  return [w * s, h * s];
 };
-const logoSize = (p, area, maxW, maxH) => {
-  const [w, h] = fitMark(logoAr(p), area, maxW, maxH);
+const logoSize = (p, ink, maxW, maxH) => {
+  const [ar, cov] = markOf(p);
+  const [w, h] = fitMark(ar, cov, ink, maxW, maxH);
   return `--w:${w.toFixed(1)}px;--h:${h.toFixed(1)}px`;
 };
 /* same mark, sized separately for the wide layout and the phone one */
-const logoSize2 = (p, area, maxW, maxH, mArea, mMaxW, mMaxH) => {
-  const ar = logoAr(p);
-  const [w, h] = fitMark(ar, area, maxW, maxH);
-  const [mw, mh] = fitMark(ar, mArea, mMaxW, mMaxH);
+const logoSize2 = (p, ink, maxW, maxH, mInk, mMaxW, mMaxH) => {
+  const [ar, cov] = markOf(p);
+  const [w, h] = fitMark(ar, cov, ink, maxW, maxH);
+  const [mw, mh] = fitMark(ar, cov, mInk, mMaxW, mMaxH);
   return `--w:${w.toFixed(1)}px;--h:${h.toFixed(1)}px;--mw:${mw.toFixed(1)}px;--mh:${mh.toFixed(1)}px`;
 };
 
@@ -116,7 +156,7 @@ const SECTIONS = [
          soft opening, the seven new branches and the Faisal opening are one
          campaign; the three "free wrap" giveaway posts are another; everything
          else runs in the feed. */
-      { id: 'crepe', name: 'The Crepe Company', script: 'restaurant', slug: 'crepe',
+      { id: 'crepe', name: 'The Crepe Company', script: 'Restaurant', slug: 'crepe',
         sector: 'Restaurant', scope: 'Social system · Feed',
         intro: INTRO_PLACEHOLDER,
         tools: ['Ai', 'Ps'],
@@ -127,17 +167,17 @@ const SECTIONS = [
         ],
         art: CREPE_ART,
         logo: 'assets/img/clients/the-crepe-company.png' },
-      { id: 'the-bun', name: 'The Bun', script: 'burgers', slug: 'the-bun',
+      { id: 'the-bun', name: 'The Bun', script: 'Restaurant', slug: 'the-bun',
         sector: 'Restaurant', scope: 'Social system · Feed',
         intro: INTRO_PLACEHOLDER,
         tools: ['Ai', 'Ps'], pages: [15, 16, 17, 18],
         logo: 'assets/img/clients/the-bun.png' },
-      { id: 'banino', name: 'Banino', script: 'food', slug: 'banino',
+      { id: 'banino', name: 'Banino', script: 'Restaurant', slug: 'banino',
         sector: 'Food brand', scope: 'Social system · Feed',
         intro: INTRO_PLACEHOLDER,
         tools: ['Ai', 'Ps'], pages: [19, 20, 21],
         logo: 'assets/img/clients/banino.png' },
-      { id: 'crave', name: 'Crave', script: 'café', slug: 'crave',
+      { id: 'crave', name: 'Crave', script: 'Café', slug: 'crave',
         sector: 'Café', scope: 'Social system · Feed',
         intro: INTRO_PLACEHOLDER,
         tools: ['Ai', 'Ps'], pages: [22, 23],
@@ -147,30 +187,28 @@ const SECTIONS = [
         intro: INTRO_PLACEHOLDER,
         tools: ['Ai', 'Ps'], pages: [24],
         logo: 'assets/img/clients/koffee-rise.png' },
-      { id: 'half-million', name: 'Half Million', script: 'perfume', slug: 'half-million',
+      { id: 'half-million', name: 'Half Million', script: 'Perfume, local brand', slug: 'half-million',
         sector: 'Perfume', scope: 'Social system · Feed',
         intro: INTRO_PLACEHOLDER,
         tools: ['Ai', 'Ps'], pages: [25, 26, 27],
         logo: 'assets/img/clients/half-million.png' },
-      { id: 'shiba-dental', name: 'Shiba Dental', script: 'clinic', slug: 'shiba-dental',
+      { id: 'shiba-dental', name: 'Sirina Dental', script: 'clinic', slug: 'shiba-dental',
         sector: 'Dental clinic', scope: 'Social system · Feed',
         intro: INTRO_PLACEHOLDER,
-        tools: ['Ai', 'Ps'], pages: [28] },
-      { id: 'g-empire', name: 'G-Empire', script: 'retail', slug: 'g-empire',
+        tools: ['Ai', 'Ps'], pages: [28],
+        logo: 'assets/img/clients/sirina-dental.png' },
+      { id: 'g-empire', name: 'G-Empire', script: 'Marketing agency', slug: 'g-empire',
         sector: 'Retail brand', scope: 'Social system · Feed',
         intro: INTRO_PLACEHOLDER,
         tools: ['Ai', 'Ps'], pages: [31],
         logo: 'assets/img/clients/g-empire.png' },
-      { id: 'wood-b-social', name: 'Wood-B : Together', script: 'local brand', slug: 'wood-b',
+      { id: 'wood-b-social', name: 'Wood-B : Together', script: 'Local brand', slug: 'wood-b',
         sector: 'Lifestyle', scope: 'Social system · Feed',
         intro: INTRO_PLACEHOLDER,
         tools: ['Ai', 'Ps'], pages: [29, 30],
-        logo: 'assets/img/clients/wood-b.png' },
-      { id: 'two-world', name: '2 World', script: 'world cup 2026', slug: 'two-world',
-        sector: 'Restaurant', scope: 'Campaign · Social',
-        intro: INTRO_PLACEHOLDER,
-        tools: ['Ai', 'Ps'], pages: [],
-        campaigns: [{ name: 'World Cup 2026', pages: [9, 10] }] }
+        logo: 'assets/img/clients/wood-b.png' }
+      /* 2 World sat here; the World Cup set belongs under Event Visuals, so it
+         is not part of this section's client list */
     ]
   },
   {
@@ -541,7 +579,7 @@ function sectionView(sec) {
     <a class="prow reveal" style="--d:${(i % 3) * 60}ms" href="#/work/${sec.id}/${p.id}">
       <span class="prow-n">${String(i + 1).padStart(2, '0')}</span>
       <span class="prow-thumb${p.logo ? ' prow-mark' : ''}">${p.logo
-        ? `<i class="pmark" role="img" aria-label="${esc(p.name)} logo" style="${logoSize2(p, 11000, 176, 116, 11000, 280, 100)};-webkit-mask-image:url(${p.logo});mask-image:url(${p.logo})"></i>`
+        ? `<i class="pmark" role="img" aria-label="${esc(p.name)} logo" style="${logoSize2(p, 4200, 168, 92, 2400, 230, 70)};-webkit-mask-image:url(${p.logo});mask-image:url(${p.logo})"></i>`
         : `<img src="${cover(p.slug)}" alt=""${STILL ? '' : ' loading="lazy"'}>`}</span>
       <span class="prow-t">
         <b>${esc(p.name)}</b>
