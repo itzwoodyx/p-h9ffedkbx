@@ -247,7 +247,7 @@ const SECTIONS = [
         intro: INTRO_PLACEHOLDER,
         tools: ['Ai', 'Ps'], pages: [28],
         logo: 'assets/img/clients/sirina-dental.png' },
-      { id: 'g-empire', name: 'G-Empire', script: 'Marketing agency', slug: 'g-empire',
+      { id: 'g-empire', name: 'G-Empire Business Solutions', script: 'Marketing agency', slug: 'g-empire',
         sector: 'Retail brand', scope: 'Social system · Feed',
         intro: INTRO_PLACEHOLDER,
         tools: ['Ai', 'Ps'], pages: [31],
