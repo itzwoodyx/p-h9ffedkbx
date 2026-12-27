@@ -470,6 +470,12 @@ ul{list-style:none}
 
 /* client rows */
 .plist{display:flex;flex-direction:column;gap:10px}
+/* the client list on a section page reads as labelled runs: the label row is
+   the campaign label itself, reused rather than copied, so the two pages keep
+   one rhythm. Its own top margin is the whole gap above it, and the rule under
+   it is the only line in the run. */
+.pgroups{display:flex;flex-direction:column}
+.gbar-client{text-transform:uppercase}
 .prow{
   display:grid;grid-template-columns:46px 184px 1fr auto auto;align-items:center;
   gap:clamp(14px,2.2vw,32px);padding:clamp(12px,1.4vw,16px) clamp(14px,1.8vw,22px);

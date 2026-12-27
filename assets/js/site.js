@@ -151,6 +151,16 @@ const SECTIONS = [
     id: 'social', num: '03', title: 'Social Media', script: 'social media', layout: 'grid',
     blurb: 'Feeds, post systems and templates, client by client.',
     desc: `Social media visuals where every design reflects the brand’s personality and communicates its message clearly, creating engaging content that attracts attention and helps brands stand out online.`,
+    /* the client list reads as one page but groups by what each client is, the
+       same way a project page groups its campaigns: a label row, then the rows.
+       The order here is the order on the page; the numbering runs straight
+       through every group rather than restarting. */
+    groups: [
+      { label: 'Restaurants & cafés', ids: ['crepe', 'the-bun', 'banino', 'crave', 'koffee-rise'] },
+      { label: 'Local brands', ids: ['half-million', 'wood-b-social'] },
+      { label: 'Clinics', ids: ['shiba-dental'] },
+      { label: 'Agency', ids: ['g-empire'] }
+    ],
     projects: [
       /* The 21 carved designs, split by what the artwork actually is: the
          soft opening, the seven new branches and the Faisal opening are one
@@ -574,8 +584,8 @@ function homeView() {
 }
 
 /* ---------------- section page ---------------- */
-function sectionView(sec) {
-  const rows = sec.projects.map((p, i) => `
+function clientRow(sec, p, i) {
+  return `
     <a class="prow reveal" style="--d:${(i % 3) * 60}ms" href="#/work/${sec.id}/${p.id}">
       <span class="prow-n">${String(i + 1).padStart(2, '0')}</span>
       <span class="prow-thumb${p.logo ? ' prow-mark' : ''}">${p.logo
@@ -587,7 +597,41 @@ function sectionView(sec) {
       </span>
       <span class="prow-meta">${esc(p.scope)}<br><span>${countOf(p)} ${sec.layout === 'grid' ? (countOf(p) === 1 ? 'design' : 'designs') : (countOf(p) === 1 ? 'plate' : 'plates')} · ${p.tools.join(' ')}</span></span>
       <span class="prow-go">Open<i></i></span>
-    </a>`).join('');
+    </a>`;
+}
+
+/* a label row over a run of client rows: the label on the left, the count on
+   the right, one rule under it and nothing above it. It reuses the campaign
+   label's own class, so the spacing is the campaign spacing, not a copy of it */
+function clientGroup(label, clients, sec, from) {
+  return `
+      <section class="pgroup">
+        <div class="gbar gbar-client reveal"><span>${esc(label)}</span><span>${clients.length} ${clients.length === 1 ? 'client' : 'clients'}</span></div>
+        <div class="plist">${clients.map((p, n) => clientRow(sec, p, from + n)).join('')}</div>
+      </section>`;
+}
+
+function sectionView(sec) {
+  /* sections with a group list read as labelled runs; the numbering runs on
+     across them, and any client the groups forget still renders at the end
+     rather than dropping off the page */
+  let rows = '';
+  if (sec.groups) {
+    const seen = new Set();
+    let from = 0;
+    sec.groups.forEach(g => {
+      const clients = g.ids.map(id => sec.projects.find(p => p.id === id)).filter(Boolean);
+      clients.forEach(p => seen.add(p.id));
+      if (!clients.length) return;
+      rows += clientGroup(g.label, clients, sec, from);
+      from += clients.length;
+    });
+    const rest = sec.projects.filter(p => !seen.has(p.id));
+    if (rest.length) rows += clientGroup('Other', rest, sec, from);
+    rows = `<div class="pgroups">${rows}</div>`;
+  } else {
+    rows = `<div class="plist">${sec.projects.map((p, i) => clientRow(sec, p, i)).join('')}</div>`;
+  }
 
   const idx = SECTIONS.findIndex(s => s.id === sec.id);
   const next = SECTIONS[(idx + 1) % SECTIONS.length];
@@ -608,7 +652,7 @@ function sectionView(sec) {
         </div>
       </header>
 
-      <div class="plist">${rows}</div>
+      ${rows}
 
       <div class="pagefoot reveal">
         <a class="backlink" href="#/">All sections<i></i></a>
