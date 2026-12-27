@@ -124,11 +124,14 @@ const DESIGN_NOTES = {
 };
 /* A set that is still empty says so, rather than borrowing the social wording:
    the panel keeps its three rows, and what it says is that the slot is a slot. */
-const EVENT_SLOT_NOTE = {
-  what: 'A slot in the World Cup set, held at the 4:5 feed crop so the row stays even.',
+/* the note a slot carries until real work and real copy arrive. It is written
+   once and takes the event's name, so a second event does not inherit the
+   first one's wording. */
+const eventSlotNote = name => ({
+  what: `A slot in the ${name} set, held at the 4:5 feed crop so the row stays even.`,
   feeling: 'Not written yet; the artwork comes first.',
   goal: 'Not written yet.'
-};
+});
 const designNote = (proj, n) => DESIGN_NOTES[proj.id + '/' + n] || proj.note || DESIGN_NOTE_PLACEHOLDER;
 
 /* Branding pages are set on a twelve-column board rather than a stack of
@@ -226,7 +229,28 @@ const SECTIONS = [
            one 7:2 file inside a 2:1 frame is what left dark bars above and
            below the band. */
         artM: { 901: 'assets/art/events/world-cup-hero-m.svg' },
-        note: EVENT_SLOT_NOTE }
+        note: eventSlotNote('World Cup') },
+      { id: 'gta-iv', name: 'GTA IV', script: 'video game', slug: 'gta-iv',
+        sector: 'Video game', scope: 'Event system · Visuals',
+        tools: ['Ai', 'Ps'],
+        /* the second event, built on the same shape as the first: a 7:2 key
+           visual as design 01, eight designs under it in rows of four, and the
+           same purple placeholder in every slot until the real work lands. */
+        hero: 911,
+        pages: [911, 912, 913, 914, 915, 916, 917, 918, 919],
+        art: {
+          911: 'assets/art/events/gta-iv-hero.svg',
+          912: 'assets/art/events/gta-iv-02.svg',
+          913: 'assets/art/events/gta-iv-03.svg',
+          914: 'assets/art/events/gta-iv-04.svg',
+          915: 'assets/art/events/gta-iv-05.svg',
+          916: 'assets/art/events/gta-iv-06.svg',
+          917: 'assets/art/events/gta-iv-07.svg',
+          918: 'assets/art/events/gta-iv-08.svg',
+          919: 'assets/art/events/gta-iv-09.svg'
+        },
+        artM: { 911: 'assets/art/events/gta-iv-hero-m.svg' },
+        note: eventSlotNote('GTA IV') }
     ]
   },
   {
@@ -1044,6 +1068,13 @@ function eventView(sec, p) {
   const prev = sec.projects[(i - 1 + sec.projects.length) % sec.projects.length];
   const next = sec.projects[(i + 1) % sec.projects.length];
   const many = sec.projects.length > 1;
+  /* with exactly two events the previous and the next are the same page, so the
+     footer carries one link rather than the same one twice */
+  const sibs = !many ? ''
+    : prev.id === next.id
+      ? `<a href="#/work/${sec.id}/${next.id}"><span>Next</span><b>${esc(next.name)}</b></a>`
+      : `<a href="#/work/${sec.id}/${prev.id}"><span>Previous</span><b>${esc(prev.name)}</b></a>
+          <a href="#/work/${sec.id}/${next.id}"><span>Next</span><b>${esc(next.name)}</b></a>`;
 
   return `
   <section class="page socialpage eventpage">
@@ -1080,10 +1111,7 @@ function eventView(sec, p) {
 
       <div class="pagefoot reveal">
         <a class="backlink" href="#/work/${sec.id}">Back to ${esc(sec.title)}<i></i></a>
-        ${many ? `<div class="siblings">
-          <a href="#/work/${sec.id}/${prev.id}"><span>Previous</span><b>${esc(prev.name)}</b></a>
-          <a href="#/work/${sec.id}/${next.id}"><span>Next</span><b>${esc(next.name)}</b></a>
-        </div>` : ''}
+        ${sibs ? `<div class="siblings">${sibs}</div>` : ''}
       </div>
     </div>
   </section>`;
@@ -1407,7 +1435,7 @@ const CLIENT_TONES = {
   'koffee-rise': '#E0D0C0', 'half-million': '#D0B090', 'shiba-dental': '#D0C0B0',
   'g-empire': '#C0A070', 'chicken-cheese': '#B07010', 'crepe-outdoor': '#1E2A40',
   'crepe-menus': '#1E2A40', 'harrods': '#507040', 'la-rosetto': '#A02020', 'pizza-pino': '#B03020',
-  'world-cup': '#1B2B45'
+  'world-cup': '#1B2B45', 'gta-iv': '#F5B8CB'
 };
 
 const clientNum = n => String(n).padStart(2, '0');
