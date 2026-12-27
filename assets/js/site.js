@@ -208,19 +208,18 @@ const SECTIONS = [
         hero: 901,
         pages: [901, 902, 903, 904, 905, 906, 907, 908, 909],
         art: {
-          /* 01 is the key visual and stays a placeholder band; 02 to 09 carry
-             real designs from The Crepe Company's feed, which is the only
-             finished 4:5 artwork in the repo, so the row reads as one set
-             rather than a mix of brands and crops. */
+          /* the whole set is still to come, so every slot is the same purple
+             placeholder as the band above it: the page reads as one empty set
+             rather than a mix of real work and holes. */
           901: 'assets/art/events/world-cup-hero.svg',
-          902: 'assets/art/crepe/d07.jpg',
-          903: 'assets/art/crepe/d02.jpg',
-          904: 'assets/art/crepe/d08.jpg',
-          905: 'assets/art/crepe/d13.jpg',
-          906: 'assets/art/crepe/d20.jpg',
-          907: 'assets/art/crepe/d01.jpg',
-          908: 'assets/art/crepe/d15.jpg',
-          909: 'assets/art/crepe/d10.jpg'
+          902: 'assets/art/events/world-cup-02.svg',
+          903: 'assets/art/events/world-cup-03.svg',
+          904: 'assets/art/events/world-cup-04.svg',
+          905: 'assets/art/events/world-cup-05.svg',
+          906: 'assets/art/events/world-cup-06.svg',
+          907: 'assets/art/events/world-cup-07.svg',
+          908: 'assets/art/events/world-cup-08.svg',
+          909: 'assets/art/events/world-cup-09.svg'
         },
         /* the key visual is a band, not a 4:5 plate, so it carries a second cut
            at 2:1 for phones. The frame there follows the artwork's own ratio;
