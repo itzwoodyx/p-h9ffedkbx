@@ -717,6 +717,137 @@ a.bblock-frame:hover .bblock-ov{opacity:1}
 }
 
 
+/* ---------------- clients page ---------------- */
+/* The clients page: a header with the count on its left, three featured covers
+   across the top, then every other client as one row. A featured block is a
+   colour field until a real cover lands — the same box takes an image, fills it,
+   and keeps the name and category readable over it. */
+.clientspage{padding-bottom:clamp(60px,8vw,110px)}
+.chead{margin-top:clamp(26px,4vw,44px)}
+.chead-top{
+  display:flex;align-items:baseline;justify-content:space-between;gap:20px;
+  padding-bottom:12px;border-bottom:1px solid var(--line-2);
+  font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3);
+}
+.chead-count{color:var(--fg-2)}
+.chead-count b{font-weight:400;color:#fff}
+.chead h1{margin-top:clamp(18px,3vw,34px)}
+.chead-sub{margin-top:clamp(12px,1.4vw,18px);max-width:52ch;font-size:14px;line-height:1.6;color:var(--fg-2)}
+.featbar,.morebar{
+  display:flex;align-items:baseline;justify-content:space-between;gap:20px;
+  margin:clamp(34px,4.6vw,64px) 0 clamp(12px,1.4vw,18px);padding-bottom:10px;
+  border-bottom:1px solid var(--line-2);
+  font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3);
+}
+.featgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+.feat{display:flex;flex-direction:column;min-width:0}
+.feat-cover{
+  position:relative;display:flex;flex-direction:column;justify-content:flex-end;
+  aspect-ratio:4/5;border-radius:16px;overflow:hidden;
+  padding:clamp(14px,1.4vw,20px);
+  background:var(--bg);color:var(--ink);
+  border:1px solid rgba(255,255,255,.05);
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .45s var(--ease),filter .5s var(--ease);
+}
+/* the same overlay pill the Instagram tiles carry, so a featured block speaks the
+   same hover language as the designs inside a client */
+.feat-ov{
+  position:absolute;top:clamp(14px,1.4vw,20px);left:clamp(14px,1.4vw,20px);
+  opacity:0;transition:opacity .35s var(--ease);pointer-events:none;
+}
+.feat-ov span{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:11px;letter-spacing:0;color:#fff;
+  background:rgba(12,12,12,.72);border:1px solid rgba(255,255,255,.16);
+  padding:7px 12px;border-radius:999px;backdrop-filter:blur(6px);
+}
+.feat-ov i{width:14px;height:1px;background:var(--r1);display:block}
+/* a real cover fills the same box; the name keeps its own ground so it stays
+   readable over whatever he sends */
+.feat-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feat-cover::after{
+  content:'';position:absolute;inset:auto 0 0 0;height:52%;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.55) 100%);
+  opacity:0;transition:opacity .4s var(--ease);
+}
+.feat-cover:has(img)::after{opacity:1}
+.feat-cover:has(img){color:#fff}
+.feat-mark{
+  position:absolute;top:clamp(14px,1.4vw,20px);right:clamp(14px,1.4vw,20px);
+  font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:inherit;opacity:.7;
+}
+.feat-name{position:relative;font-size:clamp(20px,2.1vw,28px);line-height:1.12;letter-spacing:-.01em}
+.feat-foot{display:flex;align-items:baseline;gap:9px;margin-top:12px;min-width:0}
+.feat-foot b{font-size:12px;font-weight:400;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feat-foot i{font-style:normal;color:var(--r4)}
+.feat-foot em{font-style:normal;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-3);white-space:nowrap}
+.clist{display:flex;flex-direction:column}
+.crow{
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,2vw,30px);align-items:center;
+  padding:clamp(12px,1.3vw,17px) clamp(10px,1.2vw,16px);
+  margin:0 calc(-1 * clamp(10px,1.2vw,16px));
+  border-bottom:1px solid var(--line-2);border-radius:10px;
+  position:relative;
+  transition:border-color .28s var(--ease);
+}
+/* the fill travels instead of switching: a square red panel anchored to the
+   row's left edge sweeps right across the row in one motion, and it lets go the
+   same way it came, back toward the left, so leaving a row and moving to the
+   next reads as one sweep. Square on all four sides on purpose — it does not
+   take the row's radius. It sits under the row's own text. */
+.crow::before{
+  content:'';position:absolute;inset:0 0 -1px;background:var(--r1);
+  transform:scaleX(0);transform-origin:0 50%;pointer-events:none;
+  transition:transform .26s cubic-bezier(.33,.1,.25,1);
+}
+.crow>*{position:relative}
+.crow-go,.crow-t{z-index:1}
+.crow-go{
+  width:26px;height:26px;display:grid;place-items:center;border-radius:50%;
+  border:1px solid var(--line-2);transition:border-color .35s var(--ease),transform .35s var(--ease);
+}
+.crow-go svg{width:11px;height:11px;display:block;color:var(--fg-2);transition:color .35s var(--ease)}
+.crow-t{display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:0}
+.crow-name{display:flex;align-items:baseline;gap:clamp(10px,1.4vw,18px);max-width:100%}
+.crow-name b{font-size:10px;font-weight:400;letter-spacing:.1em;color:var(--fg-3);transition:color .2s var(--ease)}
+.crow-name em{font-style:normal;font-size:clamp(17px,1.7vw,23px);line-height:1.15;color:#fff;transition:color .2s var(--ease)}
+.crow-cat{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3);transition:color .2s var(--ease)}
+@media(hover:hover){
+  /* the featured block borrows the Instagram tile's hover whole: the tile lifts
+     the same 4px and scales the same 1.015, its border warms to the same red, and
+     the colour drains out of it — a colour field greys where a design greys, so a
+     cover he sends will drain exactly the way the tiles inside the client do */
+  .feat:hover .feat-cover{transform:translateY(-4px) scale(1.015);border-color:rgba(249,39,44,.28);box-shadow:0 26px 50px -30px rgba(0,0,0,.95)}
+  .feat:hover .feat-cover:not(:has(img)){filter:grayscale(1)}
+  .feat:hover .feat-cover img{transform:scale(1.015);filter:grayscale(1) blur(1px)}
+  .feat:hover .feat-ov{opacity:1}
+  .feat:hover .feat-foot b{color:var(--r1)}
+  /* the whole row is the target, not the name: the rectangle takes his red and
+     the text turns white, the colour the site already puts on a red fill, so the
+     row stays readable the moment the red arrives */
+  .crow:hover{border-bottom-color:transparent;transition:border-color .12s var(--ease) .3s}
+  .crow:hover::before{transform:scaleX(1);transition:transform .44s cubic-bezier(.33,.1,.25,1)}
+  /* the white arrives with the red rather than on top of it: the text sits at
+     the row's right end, so its colour turns a beat after the wipe starts and
+     lands as the panel passes under it; on the way out it clears at once,
+     because the panel leaves from the right first */
+  .crow:hover .crow-name em{color:#fff;transition:color .18s var(--ease) .24s}
+  .crow:hover .crow-name b{color:rgba(255,255,255,.72);transition:color .18s var(--ease) .26s}
+  .crow:hover .crow-cat{color:rgba(255,255,255,.72);transition:color .18s var(--ease) .26s}
+  .crow:hover .crow-go{border-color:rgba(255,255,255,.55);transform:translateX(2px);transition:border-color .2s var(--ease) .08s,transform .3s var(--ease) .08s}
+  .crow:hover .crow-go svg{color:#fff;transition:color .2s var(--ease) .08s}
+}
+/* with motion turned down the fill simply arrives: no travel, no delayed text */
+@media(prefers-reduced-motion:reduce){
+  .crow::before,.crow-name b,.crow-name em,.crow-cat,.crow-go,.crow-go svg,
+  .crow:hover::before,.crow:hover .crow-name b,.crow:hover .crow-name em,
+  .crow:hover .crow-cat,.crow:hover .crow-go,.crow:hover .crow-go svg{transition:none!important}
+}
+@media(max-width:900px){
+  .featgrid{grid-template-columns:1fr}
+  .feat-cover{aspect-ratio:16/11}
+}
+
 /* ---------------- reveals ---------------- */
 /* Hidden states only exist while the script runs, so nothing can be left
    invisible if JS fails. Reveals are CSS *animations*, not transitions: an

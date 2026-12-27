@@ -676,7 +676,7 @@ function clientGroup(label, clients, sec, from) {
       </section>`;
 }
 
-function sectionView(sec) {
+function plainSectionView(sec) {
   /* sections with a group list read as labelled runs; the numbering runs on
      across them, and any client the groups forget still renders at the end
      rather than dropping off the page */
@@ -728,6 +728,79 @@ function sectionView(sec) {
       </div>
     </div>
   </section>`;
+}
+
+/* ---------------- section page ---------------- */
+/* Every section page opens the same way: a header carrying the section's own
+   count, the first three of its clients as featured blocks, then the rest as one
+   row each. The order is the order the section already uses. A section with no
+   clients keeps its plain page rather than showing an empty showcase. */
+function socialShowcase(sec) {
+  const idx = SECTIONS.findIndex(s => s.id === sec.id);
+  const next = SECTIONS[(idx + 1) % SECTIONS.length];
+  const clients = sec.projects;
+  const feat = clients.slice(0, 3);
+  const rest = clients.slice(3);
+
+  const foot = `
+      <div class="pagefoot reveal">
+        <a class="backlink" href="#/">All sections<i></i></a>
+        <a class="nextsec" href="#/work/${next.id}">
+          <span>Next section</span>
+          <b>${next.num} — ${next.title}</b>
+        </a>
+      </div>`;
+
+  const crumb = `
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="#/">Home</a><i>/</i><span>${esc(sec.title)}</span>
+      </nav>`;
+
+  if (!clients.length) {
+    return `
+  <section class="page secpage">
+    <div class="wrap">
+      ${crumb}
+      <header class="sechead">
+        <div class="divider reveal"><span class="div-num">${sec.num}</span></div>
+        <h1 class="display h1-lg rv-mask" style="--d:60ms">${esc(sec.title)}</h1>
+        <div class="secbar reveal">
+          <p>${esc(sec.desc)}</p>
+        </div>
+      </header>
+      ${foot}
+    </div>
+  </section>`;
+  }
+
+  return `
+  <section class="page secpage">
+    <div class="wrap">
+      ${crumb}
+
+      <header class="chead">
+        <div class="chead-top reveal">
+          <span class="chead-count"><b>Clients</b> ${clientNum(clients.length)}</span>
+          <span class="chead-year">Our clients / 2026</span>
+        </div>
+        <h1 class="display h1-lg rv-mask" style="--d:60ms">${esc(sec.title)}</h1>
+        <p class="chead-sub reveal">${esc(sec.desc)}</p>
+      </header>
+
+      <div class="featbar reveal"><span>Featured projects</span><span>${clientNum(feat.length)}</span></div>
+      <div class="featgrid">${feat.map((p, i) => featuredBlock(sec, p, i)).join('')}</div>
+      ${rest.length ? `<div class="morebar reveal"><span>More brands</span><span>All clients</span></div>
+      <div class="clist">${rest.map((p, i) => clientRowFlat(sec, p, feat.length + i)).join('')}</div>` : ''}
+      ${foot}
+    </div>
+  </section>`;
+}
+
+/* ---------------- section page ---------------- */
+/* The client showcase is being tried on Social Media first; every other section
+   keeps the page it has until he has seen it and said go. */
+function sectionView(sec) {
+  return sec.id === 'social' ? socialShowcase(sec) : plainSectionView(sec);
 }
 
 /* ---------------- project (client) page ---------------- */
@@ -1205,6 +1278,68 @@ let renderedKey = null;      /* which client page is currently in the DOM */
 let renderedSec = null;      /* and which section/project it belongs to */
 let renderedProj = null;
 let pendingDesign = null;    /* a design to open once its page has rendered */
+
+/* ---------------- the client showcase, inside every section ---------------- */
+/* Each section page opens with the same shape: a header carrying the section's
+   own count, the first three of its clients as featured blocks, then every
+   remaining client as one row. The order is the order the section already uses,
+   and the count is that section's own count, so a client that also appears in
+   another section is simply on that other page too. */
+
+/* a featured block stands in for a cover he has not sent yet: a field of that
+   client's own colour, sampled off its current cover and lifted where the cover
+   is too dark to hold type on the page. A real cover drops into the same box,
+   fills it, and the name keeps a gradient under it so it stays readable. */
+const CLIENT_TONES = {
+  'wood-b': '#E0D0C0', 'woodys': '#A00000', 'elghrabawy': '#B0B0B0', 'salint': '#F07010',
+  'crepe': '#1E2A40', 'the-bun': '#607040', 'banino': '#F0C070', 'crave': '#E0A0C0',
+  'koffee-rise': '#E0D0C0', 'half-million': '#D0B090', 'shiba-dental': '#D0C0B0',
+  'g-empire': '#C0A070', 'chicken-cheese': '#B07010', 'crepe-outdoor': '#1E2A40',
+  'crepe-menus': '#1E2A40', 'harrods': '#507040', 'la-rosetto': '#A02020', 'pizza-pino': '#B03020'
+};
+
+const clientNum = n => String(n).padStart(2, '0');
+
+/* ink that stays legible on a client's colour: dark on the light tones, light on
+   the deep ones, so the name in a featured block reads whichever colour it took */
+function clientInk(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  const l = (0.2126 * (n >> 16 & 255) + 0.7152 * (n >> 8 & 255) + 0.0722 * (n & 255)) / 255;
+  return l > 0.58 ? '#171412' : '#F4F1EC';
+}
+
+/* what the site already knows about a client, in the order it knows it: the
+   group it sits in on the social page, then its sector, then its script word.
+   Nothing here is invented; a client with none of the three simply shows its
+   section. */
+const clientCategory = (sec, p) => {
+  const g = (sec.groups || []).find(x => x.ids.includes(p.id));
+  return (g && g.label) || p.sector || p.script || sec.title;
+};
+
+function featuredBlock(sec, p, i) {
+  const tone = CLIENT_TONES[p.id] || '#1A1A1A';
+  return `
+        <a class="feat reveal" href="#/work/${sec.id}/${p.id}" style="--d:${i * 70}ms">
+          <span class="feat-cover" style="--bg:${tone};--ink:${clientInk(tone)}">
+            <span class="feat-mark">Featured / ${clientNum(i + 1)}</span>
+            <span class="feat-name">${esc(p.name)}</span>
+            <span class="feat-ov"><span>Open client<i></i></span></span>
+          </span>
+          <span class="feat-foot"><b>${esc(p.name)}</b><i>/</i><em>${esc(clientCategory(sec, p))}</em></span>
+        </a>`;
+}
+
+function clientRowFlat(sec, p, i) {
+  return `
+        <a class="crow reveal" style="--d:${(i % 4) * 50}ms" href="#/work/${sec.id}/${p.id}">
+          <span class="crow-go" aria-hidden="true">${CHEV}</span>
+          <span class="crow-t">
+            <span class="crow-name"><b>${clientNum(i + 1)}</b><em>${esc(p.name)}</em></span>
+            <span class="crow-cat">${esc(clientCategory(sec, p))}</span>
+          </span>
+        </a>`;
+}
 
 function route() {
   /* the page still on screen is the one we are leaving: if it is home, this is
