@@ -95,10 +95,19 @@ const CREPE_SHOTS = Array.from({ length: 21 }, (_, i) => `assets/art/crepe/d${St
 const CREPE_PAGES = CREPE_SHOTS.map((_, i) => 101 + i);
 const CREPE_ART = Object.fromEntries(CREPE_PAGES.map((n, i) => [n, CREPE_SHOTS[i]]));
 
-/* The client intro under the name. Hassan sends each client's own copy later; until
-   then every project carries the Crepe text as a placeholder, so the space is real.
-   Replacing one is a single string on that project. */
+/* The client intro under the name. Hassan sends each client's own copy later, so the
+   space is real: a project's `intro` string is the one place that text drops in, and
+   nothing else has to change when it does. The Crepe paragraph belongs to Crepe, so
+   only Crepe's own pages carry it; every other project carries a neutral line that
+   says what the project is and what was designed, and claims nothing beyond that. */
 const INTRO_PLACEHOLDER = "The Crepe Company is a proudly Egyptian brand specializing in fresh, fully-loaded crepes packed with endless sauces and rich fillings. From sweet to savory, and even their unique Pizza Crepe, every bite is crafted to impress. With years of experience in the industry, the brand has consistently maintained top quality and unforgettable flavors, setting a high standard in the market.";
+
+const BRAND_INTRO = {
+  'wood-b': "Identity and packaging for Wood-B, a local lifestyle brand: the mark, the type and colours it is set in, and the printed and packaged pieces it appears on.",
+  'woodys': "Identity and product artwork for Woody's, a tech and gaming retailer: the mark, the type and colours, and the artwork that carries it onto product.",
+  'elghrabawy': "Logo and identity for Elghrabawy, a commercial photography studio: the mark, the type and colours, and the pieces it is applied to.",
+  'salint': "Logo and identity for Salint Games, a games studio: the mark, the type and colours, and the pieces it is applied to."
+};
 
 /* Per-design copy for the viewer panel. Every design is keyed "<client id>/<plate
    number>"; anything without an entry falls back to the placeholder, so filling
@@ -115,6 +124,27 @@ const DESIGN_NOTES = {
 };
 const designNote = (proj, n) => DESIGN_NOTES[proj.id + '/' + n] || DESIGN_NOTE_PLACEHOLDER;
 
+/* Branding pages are set on a twelve-column board rather than a stack of
+   plates. The nine slots below are the layout itself: the same spans, in the
+   same order, on every branding client page, so the section reads as one
+   system. A client supplies artwork per slot (a crop of its own identity
+   board, kept as its own file, because a block is one asset); a slot with no
+   artwork still holds its span and states what belongs there, so the board
+   never falls apart into gaps. --c1/--c2 are the column lines on the twelve-
+   column board, --m1/--m2 the same slots halved onto six columns for tablet,
+   and --ar the height each block asks for. */
+const BRAND_SLOTS = [
+  { k: 'logo',   label: 'Logo application',       cap: 'The lockup on its own grounds',        c1: 1,  c2: 5,  m1: 1, m2: 4, r: 1, ar: 1.93, t: 0 },
+  { k: 'main',   label: 'Main brand composition', cap: 'The whole system on one board',        c1: 5,  c2: 13, m1: 4, m2: 7, r: 1, ar: 1.84, t: 2, rows: 2 },
+  { k: 'type',   label: 'Typography and colours', cap: 'Type bands and the working palette',   c1: 1,  c2: 5,  m1: 1, m2: 4, r: 2, ar: 2.33, t: 3 },
+  { k: 'mockup', label: 'Mockup',                 cap: 'The mark on a real surface',           c1: 1,  c2: 7,  m1: 1, m2: 4, r: 3, ar: 2.21, t: 1 },
+  { k: 'stat',   label: 'Stationery',             cap: 'Cards, paper, the printed set',        c1: 7,  c2: 13, m1: 4, m2: 7, r: 3, ar: 2.21, t: 4 },
+  { k: 'detail', label: 'Details',                cap: 'Marks, stamps, the small pieces',      c1: 1,  c2: 5,  m1: 1, m2: 3, r: 4, ar: 2.0, t: 5 },
+  { k: 'graph',  label: 'Graphics',               cap: 'Pattern and graphic language',         c1: 5,  c2: 9,  m1: 3, m2: 5, r: 4, ar: 2.0, t: 2 },
+  { k: 'pack',   label: 'Packaging',              cap: 'Boxes, sleeves, the unboxing',         c1: 9,  c2: 13, m1: 5, m2: 7, r: 4, ar: 2.0, t: 3 },
+  { k: 'final',  label: 'Final brand application', cap: 'The finished system in use',          c1: 1,  c2: 13, m1: 1, m2: 7, r: 5, ar: 7.37, t: 1 }
+];
+
 const SECTIONS = [
   {
     id: 'branding', num: '01', title: 'Branding', script: 'identities', layout: 'plates',
@@ -123,22 +153,31 @@ const SECTIONS = [
     projects: [
       { id: 'wood-b', name: 'Wood-B : Together', script: 'local brand', slug: 'wood-b', mark: 'wood-b',
         sector: 'Lifestyle',
-        intro: INTRO_PLACEHOLDER,
+        intro: BRAND_INTRO['wood-b'],
         scope: 'Identity · Packaging', tools: ['Ai', 'Ps'], pages: [5],
-        logo: 'assets/img/clients/wood-b.png' },
+        logo: 'assets/img/clients/wood-b.png',
+        /* the project's own colours, read off its identity sheet: cream, beige,
+           tan, warm brown. A block without artwork yet takes one of these, so
+           the board already looks like this client before a single image lands.
+           When a real piece arrives it is added as `brand: { slotKey: {src} }`
+           and that block becomes the image instead of the colour field. */
+        palette: ['#EFE6D9', '#E3C9B4', '#D2B295', '#B98F6A', '#8C6A4C', '#5C4636'] },
       { id: 'woodys', name: "Woody's", script: 'tech & gaming', slug: 'woodys',
         sector: 'Tech and gaming retail',
-        intro: INTRO_PLACEHOLDER,
+        intro: BRAND_INTRO['woodys'],
         scope: 'Identity · Product art', tools: ['Ai', 'Ps'], pages: [6],
-        logo: 'assets/img/woody-personal.png' },
+        logo: 'assets/img/woody-personal.png',
+        palette: ['#17171A', '#2E2E36', '#5A1216', '#8E181D', '#C42027', '#101013'] },
       { id: 'elghrabawy', name: 'Elghrabawy', script: 'photography', slug: 'elghrabawy',
         sector: 'Commercial photography studio',
-        intro: INTRO_PLACEHOLDER,
-        scope: 'Logo · Identity', tools: ['Ai', 'Ps'], pages: [7] },
+        intro: BRAND_INTRO['elghrabawy'],
+        scope: 'Logo · Identity', tools: ['Ai', 'Ps'], pages: [7],
+        palette: ['#F1F1F1', '#D2D2D2', '#A6A6A6', '#6E6E6E', '#3A3A3A', '#232323'] },
       { id: 'salint', name: 'Salint Games', script: 'games', slug: 'salint',
         sector: 'Games studio',
-        intro: INTRO_PLACEHOLDER,
-        scope: 'Logo · Identity', tools: ['Ai', 'Ps'], pages: [8] }
+        intro: BRAND_INTRO['salint'],
+        scope: 'Logo · Identity', tools: ['Ai', 'Ps'], pages: [8],
+        palette: ['#F08020', '#F09A2A', '#B4400F', '#7A1010', '#E3DED6', '#262626'] }
     ]
   },
   {
@@ -691,6 +730,46 @@ function sectionView(sec) {
 }
 
 /* ---------------- project (client) page ---------------- */
+
+/* The branding board. Every slot is placed by its own column lines rather than
+   by document order, so the spans are exact and the same on every client; the
+   two-row composition on the right is the only block that stretches. A block
+   with artwork is a link to that artwork and opens it full size; a block still
+   waiting on artwork keeps its span and its label and draws the twelve column
+   guides inside itself, so an empty slot reads as part of the grid rather than
+   as a hole. */
+const brandArt = p => (p.brand ? BRAND_SLOTS.filter(s => p.brand[s.k]) : []);
+const brandCount = () => BRAND_SLOTS.length;
+
+function brandBlock(p, s, i) {
+  const a = p.brand && p.brand[s.k];
+  const tone = (p.palette && p.palette[s.t]) || '#1A1A1A';
+  const style = `--c1:${s.c1};--c2:${s.c2};--m1:${s.m1};--m2:${s.m2};--r:${s.r};--ar:${(a && a.ar) || s.ar};--d:${Math.min(i, 8) * 60}ms`;
+  /* a block with artwork is a link to that artwork, opened full size; a block
+     without it is a field of the client's own colour carrying the block's name
+     and its one line, so the board reads as the set of assets it will hold */
+  const frame = a
+    ? `<a class="bblock-frame${a.fit === 'contain' ? ' is-contain' : ''}" href="${a.src}" data-block="${s.k}"
+          aria-label="Open ${esc(s.label)} full size">
+         <img src="${a.src}" alt="${esc(p.name)} — ${esc(s.label)}"${STILL ? '' : ' loading="lazy" decoding="async"'}>
+         <span class="bblock-ov"><span>Open full size<i></i></span></span>
+       </a>`
+    : `<div class="bblock-frame is-tone" style="--bg:${tone}"></div>`;
+  return `
+    <figure class="bblock reveal${s.rows === 2 ? ' bblock--tall' : ''}" style="${style}">
+      ${frame}
+      <figcaption>
+        <span class="bblock-l">${esc(s.label)}</span>
+        <span class="bblock-c">${esc(s.cap)}</span>
+      </figcaption>
+    </figure>`;
+}
+
+function brandBoard(p) {
+  return `<div class="bbgrid">${BRAND_SLOTS.map((s, i) => brandBlock(p, s, i)).join('')}</div>
+    <p class="bbfoot"><span>Column grid</span><span>Variable spans</span><span>Independent asset blocks</span><span>12</span></p>`;
+}
+
 function projectView(sec, p) {
   const idx = sec.projects.findIndex(x => x.id === p.id);
   const plates = p.pages.map((n, i) => `
@@ -728,7 +807,7 @@ function projectView(sec, p) {
         <div class="pkick reveal">
           <span>${esc(p.scope)}</span>
           <i></i>
-          <span>${p.pages.length} ${p.pages.length === 1 ? 'plate' : 'plates'}</span>
+          <span>${p.palette ? `${brandCount()} blocks` : `${p.pages.length} ${p.pages.length === 1 ? 'plate' : 'plates'}`}</span>
         </div>
 
         <div class="ptitle">
@@ -745,11 +824,11 @@ function projectView(sec, p) {
       </header>
 
       <div class="platebar reveal">
-        <span>Selected plates</span>
-        <span>01 &mdash; ${String(p.pages.length).padStart(2, '0')}</span>
+        <span>${p.palette ? 'The brand board' : 'Selected plates'}</span>
+        <span>${p.palette ? '12 columns &middot; variable spans' : `01 &mdash; ${String(p.pages.length).padStart(2, '0')}`}</span>
       </div>
 
-      <div class="plates">${plates}</div>
+      ${p.palette ? brandBoard(p) : `<div class="plates">${plates}</div>`}
 
       <div class="pagefoot reveal">
         <a class="backlink" href="#/work/${sec.id}">Back to ${sec.title}<i></i></a>
@@ -842,7 +921,7 @@ function socialView(sec, p) {
    the whole thing, over the dimmed page, so he can flip without closing.
    Each design keeps its own address, so a single one can still be linked, and
    the back button closes the viewer instead of leaving the page. */
-const VIEW = { sec: null, proj: null, pages: [], idx: 0, open: false, pushed: false, lastFocus: null, el: null };
+const VIEW = { sec: null, proj: null, pages: [], items: null, idx: 0, open: false, pushed: false, lastFocus: null, el: null };
 
 const designPages = p => (p.pages || []).concat(...(p.campaigns || []).map(c => c.pages));
 
@@ -902,24 +981,39 @@ function mountViewer() {
   return el;
 }
 
-const designHash = () => `#/work/${VIEW.sec.id}/${VIEW.proj.id}/${VIEW.pages[VIEW.idx]}`;
+const designHash = () => VIEW.items
+  ? `#/work/${VIEW.sec.id}/${VIEW.proj.id}/${VIEW.items[VIEW.idx].k}`
+  : `#/work/${VIEW.sec.id}/${VIEW.proj.id}/${VIEW.pages[VIEW.idx]}`;
 const two = n => String(n).padStart(2, '0');
 
 function showDesign(idx) {
   const el = VIEW.el, img = $('.vwr-img', el);
   VIEW.idx = (idx + VIEW.pages.length) % VIEW.pages.length;
   const n = VIEW.pages[VIEW.idx];
-  const src = srcOf(VIEW.proj, n);
+  const item = VIEW.items ? VIEW.items[VIEW.idx] : null;
+  const src = item ? item.src : srcOf(VIEW.proj, n);
+  el.classList.toggle('is-block', !!VIEW.items);
+  const setBar = () => {
+    if (!item || !img.naturalWidth) return;
+    const r = img.naturalWidth / img.naturalHeight;
+    el.style.setProperty('--bar', Math.min(3.4, Math.max(0.62, r)).toFixed(3));
+  };
   if (img.getAttribute('src') !== src) {
     img.classList.add('is-swapping');
-    img.onload = () => img.classList.remove('is-swapping');
+    img.onload = () => { img.classList.remove('is-swapping'); setBar(); };
     img.src = src;
-  }
-  img.alt = `${VIEW.proj.name} — design ${VIEW.idx + 1}`;
+  } else setBar();
+  img.alt = item ? `${VIEW.proj.name} — ${item.label}` : `${VIEW.proj.name} — design ${VIEW.idx + 1}`;
 
-  const note = designNote(VIEW.proj, n);
+  const note = item ? item.note : designNote(VIEW.proj, n);
   $('.vwr-k', el).textContent = `${VIEW.proj.name} · ${VIEW.sec.title}`;
-  ['what', 'feeling', 'goal'].forEach(k => { const dd = $(`[data-note="${k}"]`, el); if (dd) dd.textContent = note[k] || ''; });
+  ['what', 'feeling', 'goal'].forEach(k => {
+    const dd = $(`[data-note="${k}"]`, el);
+    if (!dd) return;
+    dd.textContent = note[k] || '';
+    const row = dd.closest('div');
+    if (row) row.hidden = !dd.textContent;
+  });
   const tags = $('.vwr-tags', el);
   tags.innerHTML = (note.tags || []).map(t => `<li>${esc(t)}</li>`).join('');
   tags.hidden = !(note.tags && note.tags.length);
@@ -929,6 +1023,7 @@ function showDesign(idx) {
   el.classList.toggle('is-single', VIEW.pages.length < 2);
 
   if (VIEW.open && location.hash !== designHash()) history.replaceState(null, '', designHash());
+  if (VIEW.items) return;
   [1, -1].forEach(d => {
     const im = new Image();
     im.src = srcOf(VIEW.proj, VIEW.pages[(VIEW.idx + d + VIEW.pages.length) % VIEW.pages.length]);
@@ -940,7 +1035,7 @@ function openDesign(sec, proj, n, pushed) {
   const idx = pages.indexOf(Number(n));
   if (idx < 0) return;
   const el = mountViewer();
-  VIEW.sec = sec; VIEW.proj = proj; VIEW.pages = pages;
+  VIEW.sec = sec; VIEW.proj = proj; VIEW.pages = pages; VIEW.items = null;
   if (!VIEW.open) {
     VIEW.lastFocus = pushed ? document.activeElement : null;
     VIEW.pushed = !!pushed;
@@ -953,6 +1048,45 @@ function openDesign(sec, proj, n, pushed) {
   }
   showDesign(idx);
   $('.vwr-x', el).focus({ preventScroll: true });
+}
+
+/* A branding block opens the same viewer the social designs use, but the list
+   is the client's own asset blocks rather than numbered plates, so he can flip
+   through the board from one block to the next without going back. */
+function brandItems(p) {
+  return BRAND_SLOTS.filter(s => p.brand && p.brand[s.k]).map(s => ({
+    k: s.k,
+    label: s.label,
+    src: p.brand[s.k].src,
+    note: { what: s.cap, tags: [s.label, p.scope] }
+  }));
+}
+
+function openBlock(sec, proj, k, pushed) {
+  const items = brandItems(proj);
+  const idx = items.findIndex(x => x.k === k);
+  if (idx < 0) return;
+  const el = mountViewer();
+  VIEW.sec = sec; VIEW.proj = proj; VIEW.items = items; VIEW.pages = items.map((x, i) => i);
+  if (!VIEW.open) {
+    VIEW.lastFocus = pushed ? document.activeElement : null;
+    VIEW.pushed = !!pushed;
+    document.documentElement.style.setProperty('--sbw', (window.innerWidth - document.documentElement.clientWidth) + 'px');
+    document.documentElement.classList.add('is-viewer');
+    el.hidden = false;
+    void el.offsetWidth;
+    el.classList.add('is-open');
+    VIEW.open = true;
+  }
+  showDesign(idx);
+  $('.vwr-x', el).focus({ preventScroll: true });
+}
+
+/* one entry point for a deep link: a branding block key is letters, a design is
+   a number, so the token alone says which of the two the address means */
+function openToken(sec, proj, token, pushed) {
+  if (proj && proj.brand && /^[a-z]+$/.test(String(token))) openBlock(sec, proj, String(token), pushed);
+  else openDesign(sec, proj, token, pushed);
 }
 
 function stepDesign(dir) {
@@ -1070,6 +1204,8 @@ function restoreHomeScroll() {
 let entranceBound = false;
 let firstRoute = true;
 let renderedKey = null;      /* which client page is currently in the DOM */
+let renderedSec = null;      /* and which section/project it belongs to */
+let renderedProj = null;
 let pendingDesign = null;    /* a design to open once its page has rendered */
 
 function route() {
@@ -1096,7 +1232,7 @@ function route() {
            overlay, so the page underneath is never re-rendered and his scroll
            position is never disturbed */
         if (key === renderedKey) {
-          if (path[3]) openDesign(sec, proj, path[3], true);
+          if (path[3]) openToken(sec, proj, path[3], true);
           else if (VIEW.open) closeDesign({ syncUrl: false });
           return;
         }
@@ -1146,7 +1282,9 @@ function route() {
   }
 
   renderedKey = key;
-  if (pendingDesign) { const n = pendingDesign; pendingDesign = null; openDesign(sec, proj, n, false); }
+  renderedSec = sec;
+  renderedProj = proj;
+  if (pendingDesign) { const n = pendingDesign; pendingDesign = null; openToken(sec, proj, n, false); }
 }
 
 /* ---------------- entrance ---------------- */
@@ -1255,6 +1393,18 @@ document.addEventListener('click', e => {
   /* not home: let the link run, and the router puts him at the top when it
      lands rather than at the spot he last left */
   topOnHome = true;
+});
+
+/* A branding block is a real link to its artwork, so it still opens in a new
+   tab with scripts off; here it opens the viewer instead, the way a social
+   design does, and the address becomes that block's own. */
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('.bblock-frame[data-block]');
+  if (!a || !renderedSec || !renderedProj) return;
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+  e.preventDefault();
+  history.pushState(null, '', `#/work/${renderedSec.id}/${renderedProj.id}/${a.dataset.block}`);
+  openBlock(renderedSec, renderedProj, a.dataset.block, true);
 });
 
 /* ---------------- summary marker ---------------- */

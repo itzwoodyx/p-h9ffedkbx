@@ -622,6 +622,89 @@ a.plate .plate-frame{display:block}
 .plate figcaption b{color:var(--fg-2);font-weight:400;white-space:nowrap}
 .plate-cap{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
 
+/* ---------------- branding board ---------------- */
+/* A branding page is one twelve-column board instead of a stack of full-width
+   plates: each block takes its own span and its own height, so the page reads as
+   a set of independent assets rather than a scroll of sheets. The column lines
+   live in the data (--c1/--c2), not in the markup, so a new client only supplies
+   its artwork and every branding page keeps the same structure. */
+.bbgrid{
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+  gap:clamp(10px,1.05vw,16px);align-items:start;
+}
+.bblock{
+  grid-column:var(--c1)/var(--c2);grid-row:var(--r);
+  display:flex;flex-direction:column;min-width:0;margin:0;
+}
+.bblock--tall{align-self:stretch;grid-row:var(--r)/span 2}
+.bblock-frame{
+  display:block;position:relative;overflow:hidden;
+  aspect-ratio:var(--ar,1.8);
+  border-radius:16px;background:#000;
+  border:1px solid rgba(255,255,255,.07);
+  box-shadow:0 30px 60px -50px rgba(0,0,0,.95);
+  transition:border-color .4s var(--ease),transform .4s var(--ease);
+}
+/* the composition on the right is the one block that runs two rows deep, so it
+   fills whatever height those two rows end up with rather than asking for its
+   own aspect */
+.bblock--tall .bblock-frame{aspect-ratio:auto;flex:1}
+.bblock-frame img{
+  width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;
+  transition:filter .5s var(--ease);
+}
+.bblock-frame.is-contain{background:#0B0B0B}
+.bblock-frame.is-contain img{object-fit:contain}
+a.bblock-frame:hover{border-color:rgba(249,39,44,.45);transform:translateY(-3px)}
+.bblock-ov{
+  position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;
+  padding:12px;background:linear-gradient(180deg,rgba(0,0,0,0) 62%,rgba(0,0,0,.66));
+  opacity:0;transition:opacity .35s var(--ease);pointer-events:none;
+}
+.bblock-ov span{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:11px;letter-spacing:0;color:#fff;
+  background:rgba(12,12,12,.72);border:1px solid rgba(255,255,255,.16);
+  padding:7px 12px;border-radius:999px;
+}
+.bblock-ov i{width:14px;height:1px;background:var(--r1);display:block}
+a.bblock-frame:hover .bblock-ov{opacity:1}
+/* a block without a real piece yet is a plain field of the client's own colour:
+   nothing written on it, its name and its one line sit underneath, outside the
+   field. It keeps the exact span and height the finished piece will take. */
+.bblock-frame.is-tone{
+  cursor:default;background:var(--bg);
+  border:1px solid rgba(255,255,255,.05);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 30px 60px -50px rgba(0,0,0,.95);
+}
+.bblock figcaption{
+  display:flex;flex-direction:column;gap:3px;
+  margin-top:10px;padding-top:9px;border-top:1px solid var(--line-2);
+}
+.bblock-l{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-2)}
+.bblock-c{font-size:11px;line-height:1.4;color:var(--fg-3)}
+.bbfoot{
+  display:flex;flex-wrap:wrap;align-items:baseline;
+  margin:clamp(14px,1.8vw,20px) 0 0;
+  font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-3);
+}
+.bbfoot span+span::before{content:'·';margin:0 10px;color:var(--r4)}
+.bbfoot span:last-child{color:var(--fg-2)}
+
+/* six columns through the tablet range: the same slots, halved, so the pairs
+   that sit side by side on the desktop stay side by side */
+@media (max-width:1100px){
+  .bbgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .bblock{grid-column:var(--m1)/var(--m2)}
+}
+/* phone: one column in the board's own reading order, every block at its own
+   proportions */
+@media (max-width:760px){
+  .bbgrid{grid-template-columns:1fr;gap:16px}
+  .bblock,.bblock--tall{grid-column:1/-1;grid-row:auto}
+  .bblock--tall .bblock-frame{aspect-ratio:var(--ar,1.8);flex:none}
+}
+
 
 /* ---------------- reveals ---------------- */
 /* Hidden states only exist while the script runs, so nothing can be left
@@ -955,6 +1038,16 @@ html.is-viewer body{padding-right:var(--sbw,0px)}
 .vwr-fig{margin:0;flex:0 0 auto;height:100%;aspect-ratio:4/5;background:#0C0C0C}
 .vwr-img{display:block;width:100%;height:100%;object-fit:contain;transition:opacity .22s var(--ease)}
 .vwr-img.is-swapping{opacity:0}
+/* a branding block is landscape artwork, not a 4:5 design, so the viewer takes
+   its width from the block's own proportions instead of holding a portrait box
+   with the piece marooned in the middle of it */
+.viewer.is-block .vwr-card{height:auto;max-height:var(--vh);align-items:stretch}
+.viewer.is-block .vwr-fig{
+  height:auto;aspect-ratio:auto;width:calc(var(--vh) * var(--bar,1.6));
+  max-width:calc(94vw - var(--vh) * .576 - 4px);
+}
+.viewer.is-block .vwr-img{width:100%;height:auto;max-height:var(--vh)}
+.viewer.is-block .vwr-panel{height:auto}
 .vwr-panel{
   flex:0 0 auto;width:calc(var(--vh) * .576);display:flex;flex-direction:column;
   padding:clamp(20px,1.9vw,30px);overflow-y:auto;
@@ -1006,6 +1099,7 @@ html.still .viewer,html.still .vwr-card,html.still .vwr-img{transition:none}
   .viewer{--vh:auto}
   .vwr-card{flex-direction:column;height:auto;max-height:82vh;max-width:94vw;overflow-y:auto}
   .vwr-fig{width:100%;height:auto;aspect-ratio:4/5}
+  .viewer.is-block .vwr-fig{width:100%;height:auto;aspect-ratio:var(--bar,1.6);max-width:none}
   .vwr-img{height:100%}
   .vwr-panel{width:auto;border-left:0;border-top:1px solid rgba(255,255,255,.09);padding:16px 18px 18px}
   .vwr-phead{padding-bottom:12px}
