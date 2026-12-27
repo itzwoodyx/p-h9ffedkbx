@@ -895,6 +895,70 @@ function contactView() {
   return closeSection('page-close');
 }
 
+/* ---------------- home scroll memory ---------------- */
+/* Home is a long page and the sections sit at the bottom of it, so leaving for a
+   project and coming back has to put him where he was instead of at the top.
+   Only the home page records a position and only the home page restores one:
+   every other page still opens at its top, and a position measured on another
+   page is never borrowed, because nothing but home ever writes this down. */
+let homeY = 0;
+let homeSeen = false;
+let restoreRun = 0;
+let restoreStop = null;
+/* the mark asks for the very top of home rather than the spot he left, and the
+   router reads this once it has landed there */
+let topOnHome = false;
+
+const onHome = () => document.documentElement.classList.contains('is-home');
+
+/* html sets scroll-behavior:smooth, so a jump has to ask for 'instant' by name
+   or the browser slides him instead of putting him there */
+const jumpTo = t => window.scrollTo({ top: t, behavior: 'instant' });
+
+const cancelRestore = () => { if (restoreStop) restoreStop(); restoreStop = null; };
+
+function noteHomeScroll() {
+  if (!onHome()) return;
+  homeY = Math.max(0, Math.round(window.scrollY));
+  homeSeen = true;
+}
+
+/* Restore once the page is laid out, then keep holding the spot while the
+   browser finishes loading what sits above it: a tile or a logo that lands late
+   moves the whole page down, and without the second pass the restore would end
+   up short of where he was. The moment he scrolls, types or swipes himself, the
+   holding stops so it can never fight him. */
+function restoreHomeScroll() {
+  const y = homeY;
+  cancelRestore();
+  if (!homeSeen || y < 2) { jumpTo(0); return; }
+  const run = ++restoreRun;
+  let lastH = -1, still = 0, frames = 0;
+  const stop = () => {
+    restoreRun++;
+    restoreStop = null;
+    window.removeEventListener('wheel', stop);
+    window.removeEventListener('touchstart', stop);
+    window.removeEventListener('keydown', stop);
+  };
+  restoreStop = stop;
+  const put = () => { if (run === restoreRun) jumpTo(y); };
+  const tick = () => {
+    if (run !== restoreRun) return;
+    frames++;
+    const h = document.documentElement.scrollHeight;
+    if (h === lastH) still++; else { still = 0; lastH = h; }
+    if (Math.abs(window.scrollY - y) > 1) put();
+    if (still < 5 && frames < 90) requestAnimationFrame(tick);
+    else stop();
+  };
+  put();
+  requestAnimationFrame(tick);
+  window.addEventListener('wheel', stop, { passive: true });
+  window.addEventListener('touchstart', stop, { passive: true });
+  window.addEventListener('keydown', stop);
+}
+
 /* ---------------- router ---------------- */
 let entranceBound = false;
 let firstRoute = true;
@@ -902,6 +966,9 @@ let renderedKey = null;      /* which client page is currently in the DOM */
 let pendingDesign = null;    /* a design to open once its page has rendered */
 
 function route() {
+  /* the page still on screen is the one we are leaving: if it is home, this is
+     the last chance to read where he had got to on it */
+  noteHomeScroll();
   let path = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   if (params.get('v')) path = params.get('v').split('/').filter(Boolean);
   if (VIEW.open && !(path[0] === 'work' && VIEW.sec && path[1] === VIEW.sec.id && path[2] === VIEW.proj.id)) {
@@ -962,7 +1029,14 @@ function route() {
   if (only) {
     $$('#view > section').forEach(x => { if (x.id !== only) x.style.display = 'none'; });
   }
-  if (!params.get('v')) window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  if (!params.get('v')) {
+    if (onHome()) {
+      /* the mark goes to the very top of home; everything else that arrives at
+         home goes back to where he was standing on it */
+      if (topOnHome) { topOnHome = false; cancelRestore(); jumpTo(0); }
+      else restoreHomeScroll();
+    } else window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  }
 
   renderedKey = key;
   if (pendingDesign) { const n = pendingDesign; pendingDesign = null; openDesign(sec, proj, n, false); }
@@ -1061,14 +1135,19 @@ function initReveals() {
   requestAnimationFrame(rvScan);
 }
 
-/* every monogram on the site behaves like the nav one: it reacts on hover and
-   clicking it returns to the top of the page. Delegated, because the views are
+/* Every monogram on the site behaves like the nav one: it reacts on hover, and
+   clicking it is the one way to reach the absolute top of home, from any page,
+   a design or the middle of home itself. Delegated, because the views are
    re-rendered on every route change. */
 document.addEventListener('click', e => {
-  const mark = e.target.closest && e.target.closest('.phead-mark,.lockup .mark');
+  const mark = e.target.closest && e.target.closest('.brand,.phead-mark,.lockup .mark');
   if (!mark) return;
-  e.preventDefault();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  const here = !location.hash || location.hash === '#' || location.hash === '#/';
+  cancelRestore();
+  if (here) { e.preventDefault(); topOnHome = false; jumpTo(0); return; }
+  /* not home: let the link run, and the router puts him at the top when it
+     lands rather than at the spot he last left */
+  topOnHome = true;
 });
 
 /* ---------------- summary marker ---------------- */
@@ -1120,17 +1199,6 @@ function initSummaryMarks() {
 /* ---------------- nav state ---------------- */
 const nav = $('#nav');
 
-/* the logo is the way home: it reacts on hover, and clicking it returns to the
-   top of the page. On any other route the router already lands at the top. */
-const brandLink = $('.brand');
-if (brandLink) {
-  brandLink.addEventListener('click', e => {
-    const here = !location.hash || location.hash === '#' || location.hash === '#/';
-    if (!here) return;
-    e.preventDefault();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-}
 function spyNav() {
   if (nav) nav.classList.toggle('is-stuck', window.scrollY > 40 || !document.documentElement.classList.contains('is-home'));
 }
@@ -1142,6 +1210,7 @@ function onScroll() {
   requestAnimationFrame(() => {
     spyNav();
     entranceFade();
+    noteHomeScroll();
     ticking = false;
   });
 }
