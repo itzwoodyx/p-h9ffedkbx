@@ -309,7 +309,7 @@ ul{list-style:none}
 .sec-top{display:grid;grid-template-columns:1fr auto;gap:clamp(24px,4vw,60px);align-items:end;margin-bottom:clamp(24px,4vw,44px)}
 .sec-lead{max-width:360px;font-size:14px;color:var(--fg-2);text-align:right}
 
-.deck{position:relative;isolation:isolate;--tabh:30px;--band:46px;--ov:12px;padding-top:var(--tabh);margin-bottom:clamp(30px,4vw,56px)}
+.deck{position:relative;--tabh:30px;--band:46px;--ov:12px;padding-top:var(--tabh);margin-bottom:clamp(30px,4vw,56px)}
 .folder{
   position:relative;display:block;color:#fff;background:var(--c);
   border-radius:14px 14px 0 0;
@@ -327,15 +327,12 @@ ul{list-style:none}
      folder simply sits behind, continuous. The next folder's top edge is where
      it always was, because the extra height is taken back by the margin.
      The box never changes size: the peek is a transform, so the lift is painted
-     on the compositor and starts on the first frame - no layout, no stall.
-     The layer is asked for only while a folder is under the cursor. Keeping four
-     overlapping folders promoted all the time is what let a stale strip of a
-     tab's paint sit above it while the page scrolled: the tab is the one part of
-     the deck drawn outside its own card. */
+     on the compositor and starts on the first frame - no layout, no stall. */
   --hide:40px;
   height:calc(var(--band) + var(--ov) + var(--hide));
   margin-bottom:calc(-1 * (var(--ov) + var(--hide)));
   transform:translateY(0);
+  will-change:transform;
   /* fast off the mark, soft into the stop: no hesitation, no overshoot */
   transition:transform .28s cubic-bezier(.2,.85,.25,1);
 }
@@ -1163,13 +1160,8 @@ a.citem:hover svg{opacity:1}
    ============================================================ */
 @media (hover:hover) and (pointer:fine){
   /* a small peek: the band lifts a touch and the number + script word show */
-  .folder.closed:hover,.folder.closed:focus-visible{--peek:clamp(24px,3.4vw,44px);transform:translateY(calc(-1 * var(--peek)));will-change:transform}
+  .folder.closed:hover,.folder.closed:focus-visible{--peek:clamp(24px,3.4vw,44px);transform:translateY(calc(-1 * var(--peek)))}
   .folder.closed:hover .fcontents,.folder.closed:focus-visible .fcontents{opacity:1;pointer-events:auto;transform:none}
-  /* while the page is moving the folders stay put: they would otherwise lift and
-     drop on their own as they pass a still cursor, and a lift caught mid-flight
-     is the other half of what left the tab's paint behind */
-  .deck.is-scrolling .folder.closed:hover{--peek:0px;transform:none;will-change:auto}
-  .deck.is-scrolling .folder.closed:hover .fcontents{opacity:0;transform:translateY(7px)}
   /* the number and the script word answer the pointer, the same step the open
      panel's row makes when it is hovered: white until the word itself is under
      the cursor, then it steps to the shade that reads on that band */
