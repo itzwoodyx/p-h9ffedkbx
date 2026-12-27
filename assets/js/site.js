@@ -122,7 +122,14 @@ const DESIGN_NOTE_PLACEHOLDER = {
 const DESIGN_NOTES = {
   /* 'crepe/105': { what: '...', feeling: '...', goal: '...', tags: ['...'] }, */
 };
-const designNote = (proj, n) => DESIGN_NOTES[proj.id + '/' + n] || DESIGN_NOTE_PLACEHOLDER;
+/* A set that is still empty says so, rather than borrowing the social wording:
+   the panel keeps its three rows, and what it says is that the slot is a slot. */
+const EVENT_SLOT_NOTE = {
+  what: 'A slot in the World Cup set, held at the 4:5 feed crop so the row stays even.',
+  feeling: 'Not written yet; the artwork comes first.',
+  goal: 'Not written yet.'
+};
+const designNote = (proj, n) => DESIGN_NOTES[proj.id + '/' + n] || proj.note || DESIGN_NOTE_PLACEHOLDER;
 
 /* Branding pages are set on a twelve-column board rather than a stack of
    plates. The nine slots below are the layout itself: the same spans, in the
@@ -182,10 +189,37 @@ const SECTIONS = [
     ]
   },
   {
-    id: 'events', num: '02', title: 'Event Visuals', script: 'events', layout: 'plates',
+    /* The section is grouped by event, not by client: one event is one project,
+       however many names appear inside it. `unit` is what makes the wording
+       follow, so a section of events never calls them clients. */
+    id: 'events', num: '02', title: 'Event Visuals', script: 'events', layout: 'event',
+    unit: 'event',
     blurb: 'Posters, flyers and visuals made to carry the moment.',
     desc: `Creative visual experiences inspired by major events, special occasions, and cultural moments, combining distinctive concepts, bold visuals, and engaging storytelling to capture the spirit of every event.`,
-    projects: []
+    projects: [
+      { id: 'world-cup', name: 'World Cup', script: 'sports event', slug: 'world-cup',
+        sector: 'Sports event', scope: 'Event system · Visuals',
+        tools: ['Ai', 'Ps'],
+        /* the key visual is design 01 of the set: the wide rectangle on the
+           event page is that design, so it hovers and opens like every tile
+           under it. `art` maps each design number to its own file, which is
+           where the real artwork will land; the slots below are neutral, they
+           claim nothing and they are not a mock-up of anyone's work. */
+        hero: 901,
+        pages: [901, 902, 903, 904, 905, 906, 907, 908, 909],
+        art: {
+          901: 'assets/art/events/world-cup-hero.svg',
+          902: 'assets/art/events/world-cup-02.svg',
+          903: 'assets/art/events/world-cup-03.svg',
+          904: 'assets/art/events/world-cup-04.svg',
+          905: 'assets/art/events/world-cup-05.svg',
+          906: 'assets/art/events/world-cup-06.svg',
+          907: 'assets/art/events/world-cup-07.svg',
+          908: 'assets/art/events/world-cup-08.svg',
+          909: 'assets/art/events/world-cup-09.svg'
+        },
+        note: EVENT_SLOT_NOTE }
+    ]
   },
   {
     id: 'social', num: '03', title: 'Social Media', script: 'social media', layout: 'grid',
@@ -739,6 +773,10 @@ function sectionShowcase(sec) {
   const idx = SECTIONS.findIndex(s => s.id === sec.id);
   const next = SECTIONS[(idx + 1) % SECTIONS.length];
   const clients = sec.projects;
+  /* a section can group by something other than clients: the events section
+     groups by event, so its labels say event rather than client */
+  const plural = sec.unit ? sec.unit + 's' : 'clients';
+  const unitTitle = sec.unit ? sec.unit.charAt(0).toUpperCase() + sec.unit.slice(1) + 's' : 'Clients';
   const feat = clients.slice(0, 3);
   const rest = clients.slice(3);
 
@@ -780,16 +818,16 @@ function sectionShowcase(sec) {
 
       <header class="chead">
         <div class="chead-top reveal">
-          <span class="chead-count"><b>Clients</b> ${clientNum(clients.length)}</span>
-          <span class="chead-year">Our clients / 2026</span>
+          <span class="chead-count"><b>${unitTitle}</b> ${clientNum(clients.length)}</span>
+          <span class="chead-year">Our ${plural} / 2026</span>
         </div>
         <h1 class="display h1-lg rv-mask" style="--d:60ms">${esc(sec.title)}</h1>
         <p class="chead-sub reveal">${esc(sec.desc)}</p>
       </header>
 
       <div class="featbar reveal"><span>Featured projects</span><span>${clientNum(feat.length)}</span></div>
-      <div class="featgrid" style="--fg-n:${feat.length}">${feat.map((p, i) => featuredBlock(sec, p, i)).join('')}</div>
-      ${rest.length ? `<div class="morebar reveal"><span>More brands</span><span>All clients</span></div>
+      <div class="featgrid${feat.length === 1 ? ' is-single' : ''}" style="--fg-n:${feat.length}">${feat.map((p, i) => featuredBlock(sec, p, i)).join('')}</div>
+      ${rest.length ? `<div class="morebar reveal"><span>More ${plural}</span><span>All ${plural}</span></div>
       <div class="clist">${rest.map((p, i) => clientRowFlat(sec, p, feat.length + i)).join('')}</div>` : ''}
       ${foot}
     </div>
@@ -980,6 +1018,64 @@ function socialView(sec, p) {
           <a href="#/work/${sec.id}/${prev.id}"><span>Previous</span><b>${esc(prev.name)}</b></a>
           <a href="#/work/${sec.id}/${next.id}"><span>Next</span><b>${esc(next.name)}</b></a>
         </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ---------------- event page ---------------- */
+/* An event page opens on the key visual: one wide rectangle across the content
+   column, the artwork held whole inside it, then the designs under it in rows
+   of four on the same 4:5 grid the social pages use. The key visual is design
+   01 of the set, so it carries the same hover and the same click as every tile
+   below it: nothing on the page is a dead rectangle. */
+function eventView(sec, p) {
+  const heroN = p.hero || p.pages[0];
+  const rest = p.pages.filter(n => n !== heroN);
+  const i = sec.projects.findIndex(x => x.id === p.id);
+  const prev = sec.projects[(i - 1 + sec.projects.length) % sec.projects.length];
+  const next = sec.projects[(i + 1) % sec.projects.length];
+  const many = sec.projects.length > 1;
+
+  return `
+  <section class="page socialpage eventpage">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="#/">Home</a><i>/</i><a href="#/work/${sec.id}">${esc(sec.title)}</a><i>/</i><span>${esc(p.name)}</span>
+      </nav>
+
+      <header class="shead">
+        <div class="shead-grid no-mark">
+          <div class="shead-id">
+            <span class="shead-k reveal">${sec.num} · ${esc(sec.title)}</span>
+            <h1 class="display rv-mask" style="--d:60ms">${esc(p.name)}</h1>
+            ${p.intro ? `<p class="pintro">${esc(p.intro)}</p>` : ''}
+          </div>
+          <dl class="shead-meta rv-stagger">
+            <div><dt>Sector</dt><dd>${esc(p.sector)}</dd></div>
+            <div><dt>Scope</dt><dd>${esc(p.scope)}</dd></div>
+            <div><dt>Designs</dt><dd>${String(p.pages.length).padStart(2, '0')}</dd></div>
+            <div><dt>Tools</dt><dd>${p.tools.map(toolName).join(' · ')}</dd></div>
+          </dl>
+        </div>
+      </header>
+
+      <figure class="ehero reveal">
+        <a class="gtile ehero-tile" href="#/work/${sec.id}/${p.id}/${heroN}"
+           aria-label="${esc(p.name)} — key visual">
+          <img src="${srcOf(p, heroN)}" alt="${esc(p.name)} — key visual"${STILL ? '' : ' loading="lazy" decoding="async"'}>
+          <span class="gtile-ov"><span>Open design<i></i></span></span>
+        </a>
+      </figure>
+
+      ${rest.length ? `<div class="ggrid">${designTiles(sec, p, rest, 1)}</div>` : ''}
+
+      <div class="pagefoot reveal">
+        <a class="backlink" href="#/work/${sec.id}">Back to ${esc(sec.title)}<i></i></a>
+        ${many ? `<div class="siblings">
+          <a href="#/work/${sec.id}/${prev.id}"><span>Previous</span><b>${esc(prev.name)}</b></a>
+          <a href="#/work/${sec.id}/${next.id}"><span>Next</span><b>${esc(next.name)}</b></a>
+        </div>` : ''}
       </div>
     </div>
   </section>`;
@@ -1295,7 +1391,8 @@ const CLIENT_TONES = {
   'crepe': '#1E2A40', 'the-bun': '#607040', 'banino': '#F0C070', 'crave': '#E0A0C0',
   'koffee-rise': '#E0D0C0', 'half-million': '#D0B090', 'shiba-dental': '#D0C0B0',
   'g-empire': '#C0A070', 'chicken-cheese': '#B07010', 'crepe-outdoor': '#1E2A40',
-  'crepe-menus': '#1E2A40', 'harrods': '#507040', 'la-rosetto': '#A02020', 'pizza-pino': '#B03020'
+  'crepe-menus': '#1E2A40', 'harrods': '#507040', 'la-rosetto': '#A02020', 'pizza-pino': '#B03020',
+  'world-cup': '#1B2B45'
 };
 
 const clientNum = n => String(n).padStart(2, '0');
@@ -1324,7 +1421,7 @@ function featuredBlock(sec, p, i) {
           <span class="feat-cover" style="--bg:${tone};--ink:${clientInk(tone)}">
             <span class="feat-mark">Featured / ${clientNum(i + 1)}</span>
             <span class="feat-name">${esc(p.name)}</span>
-            <span class="feat-ov"><span>Open client<i></i></span></span>
+            <span class="feat-ov"><span>Open ${sec.unit || 'client'}<i></i></span></span>
           </span>
           <span class="feat-foot"><b>${esc(p.name)}</b><i>/</i><em>${esc(clientCategory(sec, p))}</em></span>
         </a>`;
@@ -1369,7 +1466,9 @@ function route() {
           else if (VIEW.open) closeDesign({ syncUrl: false });
           return;
         }
-        html = sec.layout === 'grid' ? socialView(sec, proj) : projectView(sec, proj);
+        html = sec.layout === 'grid' ? socialView(sec, proj)
+          : sec.layout === 'event' ? eventView(sec, proj)
+          : projectView(sec, proj);
         pendingDesign = path[3] || null;
       }
     }

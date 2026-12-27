@@ -760,6 +760,11 @@ a.bblock-frame:hover .bblock-ov{opacity:1}
    splits the row between however many it has rather than leaving a hole where a
    third block would have been */
 .featgrid{display:grid;grid-template-columns:repeat(var(--fg-n,3),minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+/* a section with a single project gives it the whole row, so its featured block
+   takes a wide crop: a 4:5 tower across the full width would be taller than the
+   screen before anything else on the page is read */
+.featgrid.is-single .feat-cover{aspect-ratio:21/9}
+@media(max-width:600px){.featgrid.is-single .feat-cover{aspect-ratio:16/9}}
 .feat{display:flex;flex-direction:column;min-width:0}
 .feat-cover{
   position:relative;display:flex;flex-direction:column;justify-content:flex-end;
@@ -1185,6 +1190,18 @@ html[data-rv="b"] .deck.reveal.in .fcell:nth-child(4){animation-delay:.75s}
    own top margin is the whole gap, so no band of empty space opens above a
    campaign and the word is not boxed in by two rules */
 .gsec + .gsec{margin-top:0}
+
+/* ---------------- event page ---------------- */
+/* the key visual of an event: one wide rectangle across the content column, the
+   artwork held whole inside it rather than cropped, and the same tile hover and
+   click as the designs below. On a phone a 21:9 band would be a letterbox slit,
+   so it opens up to 16:9 and the artwork still fits inside it. */
+.ehero{margin:0 0 clamp(10px,1.2vw,14px)}
+.ehero-tile{aspect-ratio:7/2;border-color:var(--line-2);background:var(--ink-2)}
+.ehero-tile img{object-fit:contain;object-position:50% 50%}
+@media(max-width:600px){
+  .ehero-tile{aspect-ratio:2/1}
+}
 
 /* ---------------- the design viewer ---------------- */
 /* A design opens over the page he is already on: the page dims and softens
