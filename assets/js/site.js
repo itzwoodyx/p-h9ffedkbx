@@ -130,7 +130,12 @@ const DESIGN_NOTES = {
 const eventSlotNote = name => ({
   what: `A slot in the ${name} set, held at the 4:5 feed crop so the row stays even.`,
   feeling: 'Not written yet; the artwork comes first.',
-  goal: 'Not written yet.'
+  goal: 'Not written yet.',
+  /* the same three chips a social design carries, read off the same panel: a
+     design in an event set is a feed piece at 4:5, made for the event system.
+     They sit in the design's own note record, so one slot can carry its own set
+     through DESIGN_NOTES without touching the rest. */
+  tags: ['Feed', '4:5', 'Event system']
 });
 const designNote = (proj, n) => DESIGN_NOTES[proj.id + '/' + n] || proj.note || DESIGN_NOTE_PLACEHOLDER;
 
