@@ -1333,11 +1333,11 @@ function featuredBlock(sec, p, i) {
 function clientRowFlat(sec, p, i) {
   return `
         <a class="crow reveal" style="--d:${(i % 4) * 50}ms" href="#/work/${sec.id}/${p.id}">
-          <span class="crow-go" aria-hidden="true">${CHEV}</span>
           <span class="crow-t">
             <span class="crow-name"><b>${clientNum(i + 1)}</b><em>${esc(p.name)}</em></span>
             <span class="crow-cat">${esc(clientCategory(sec, p))}</span>
           </span>
+          <span class="crow-go" aria-hidden="true">${CHEV}</span>
         </a>`;
 }
 

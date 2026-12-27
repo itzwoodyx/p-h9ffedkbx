@@ -783,7 +783,7 @@ a.bblock-frame:hover .bblock-ov{opacity:1}
 .feat-foot em{font-style:normal;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-3);white-space:nowrap}
 .clist{display:flex;flex-direction:column}
 .crow{
-  display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,2vw,30px);align-items:center;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(14px,2vw,30px);align-items:center;
   padding:clamp(12px,1.3vw,17px) clamp(10px,1.2vw,16px);
   margin:0 calc(-1 * clamp(10px,1.2vw,16px));
   border-bottom:1px solid var(--line-2);border-radius:10px;
@@ -791,13 +791,14 @@ a.bblock-frame:hover .bblock-ov{opacity:1}
   transition:border-color .28s var(--ease);
 }
 /* the fill travels instead of switching: a square red panel anchored to the
-   row's left edge sweeps right across the row in one motion, and it lets go the
-   same way it came, back toward the left, so leaving a row and moving to the
-   next reads as one sweep. Square on all four sides on purpose — it does not
-   take the row's radius. It sits under the row's own text. */
+   row's right edge sweeps left across the row in one motion, following the way
+   the row reads, and it lets go the same way it came, back toward the right, so
+   leaving a row and moving to the next reads as one sweep. Square on all four
+   sides on purpose — it does not take the row's radius. It sits under the row's
+   own text. */
 .crow::before{
   content:'';position:absolute;inset:0 0 -1px;background:var(--r1);
-  transform:scaleX(0);transform-origin:0 50%;pointer-events:none;
+  transform:scaleX(0);transform-origin:100% 50%;pointer-events:none;
   transition:transform .26s cubic-bezier(.33,.1,.25,1);
 }
 .crow>*{position:relative}
@@ -807,7 +808,7 @@ a.bblock-frame:hover .bblock-ov{opacity:1}
   border:1px solid var(--line-2);transition:border-color .35s var(--ease),transform .35s var(--ease);
 }
 .crow-go svg{width:11px;height:11px;display:block;color:var(--fg-2);transition:color .35s var(--ease)}
-.crow-t{display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:0}
+.crow-t{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
 .crow-name{display:flex;align-items:baseline;gap:clamp(10px,1.4vw,18px);max-width:100%}
 .crow-name b{font-size:10px;font-weight:400;letter-spacing:.1em;color:var(--fg-3);transition:color .2s var(--ease)}
 .crow-name em{font-style:normal;font-size:clamp(17px,1.7vw,23px);line-height:1.15;color:#fff;transition:color .2s var(--ease)}
@@ -828,13 +829,13 @@ a.bblock-frame:hover .bblock-ov{opacity:1}
   .crow:hover{border-bottom-color:transparent;transition:border-color .12s var(--ease) .3s}
   .crow:hover::before{transform:scaleX(1);transition:transform .44s cubic-bezier(.33,.1,.25,1)}
   /* the white arrives with the red rather than on top of it: the text sits at
-     the row's right end, so its colour turns a beat after the wipe starts and
+     the row's left end, so its colour turns a beat after the wipe starts and
      lands as the panel passes under it; on the way out it clears at once,
-     because the panel leaves from the right first */
+     because the panel leaves from the left first */
   .crow:hover .crow-name em{color:#fff;transition:color .18s var(--ease) .24s}
   .crow:hover .crow-name b{color:rgba(255,255,255,.72);transition:color .18s var(--ease) .26s}
   .crow:hover .crow-cat{color:rgba(255,255,255,.72);transition:color .18s var(--ease) .26s}
-  .crow:hover .crow-go{border-color:rgba(255,255,255,.55);transform:translateX(2px);transition:border-color .2s var(--ease) .08s,transform .3s var(--ease) .08s}
+  .crow:hover .crow-go{border-color:rgba(255,255,255,.55);transform:translateX(-2px);transition:border-color .2s var(--ease) .08s,transform .3s var(--ease) .08s}
   .crow:hover .crow-go svg{color:#fff;transition:color .2s var(--ease) .08s}
 }
 /* with motion turned down the fill simply arrives: no travel, no delayed text */
