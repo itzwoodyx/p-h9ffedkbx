@@ -703,6 +703,9 @@ a.bblock-frame:hover .bblock-ov{opacity:1}
   .bbgrid{grid-template-columns:1fr;gap:16px}
   .bblock,.bblock--tall{grid-column:1/-1;grid-row:auto}
   .bblock--tall .bblock-frame{aspect-ratio:var(--ar,1.8);flex:none}
+  /* the social tiles drop to 12px on a phone; a branding block matches them, so
+     the two kinds of card corner agree on the one screen where they meet */
+  .bblock-frame{border-radius:12px}
 }
 
 
