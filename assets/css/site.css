@@ -785,11 +785,19 @@ a.bblock-frame:hover .bblock-ov{opacity:1}
 .feat-foot i{font-style:normal;color:var(--r4)}
 .feat-foot em{font-style:normal;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-3);white-space:nowrap}
 .clist{display:flex;flex-direction:column}
+/* the row sits inside the content column, not in the gutter: its box, its
+   hairline and the red panel all start and end on the same edges as the bars
+   above it, so nothing bleeds past the column and the line under the row is
+   straight rather than a rounded corner poking out. The padding is the gutter
+   inside the fill: the panel is an absolutely positioned ::before inset to the
+   row's padding box, so it still spans the full column while the number, the
+   title, the category and the arrow all sit the same distance in from the
+   fill's edges on both sides. */
 .crow{
   display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(14px,2vw,30px);align-items:center;
-  padding:clamp(12px,1.3vw,17px) clamp(10px,1.2vw,16px);
-  margin:0 calc(-1 * clamp(10px,1.2vw,16px));
-  border-bottom:1px solid var(--line-2);border-radius:10px;
+  padding:clamp(12px,1.3vw,17px) clamp(18px,1.7vw,24px);
+  margin:0;
+  border-bottom:1px solid var(--line-2);
   position:relative;
   transition:border-color .28s var(--ease);
 }
@@ -838,7 +846,9 @@ a.bblock-frame:hover .bblock-ov{opacity:1}
   .crow:hover .crow-name em{color:#fff;transition:color .18s var(--ease) .24s}
   .crow:hover .crow-name b{color:rgba(255,255,255,.72);transition:color .18s var(--ease) .26s}
   .crow:hover .crow-cat{color:rgba(255,255,255,.72);transition:color .18s var(--ease) .26s}
-  .crow:hover .crow-go{border-color:rgba(255,255,255,.55);transform:translateX(-2px);transition:border-color .2s var(--ease) .08s,transform .3s var(--ease) .08s}
+  /* the arrow keeps its exact place on the column axis while the row fills; only
+     its outline warms, so it never drifts off the line the header rules sit on */
+  .crow:hover .crow-go{border-color:rgba(255,255,255,.55);transition:border-color .2s var(--ease) .08s}
   .crow:hover .crow-go svg{color:#fff;transition:color .2s var(--ease) .08s}
 }
 /* with motion turned down the fill simply arrives: no travel, no delayed text */
