@@ -739,7 +739,10 @@ a.bblock-frame:hover .bblock-ov{opacity:1}
   border-bottom:1px solid var(--line-2);
   font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-3);
 }
-.featgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+/* the featured row holds the section's first three clients; a section with fewer
+   splits the row between however many it has rather than leaving a hole where a
+   third block would have been */
+.featgrid{display:grid;grid-template-columns:repeat(var(--fg-n,3),minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
 .feat{display:flex;flex-direction:column;min-width:0}
 .feat-cover{
   position:relative;display:flex;flex-direction:column;justify-content:flex-end;

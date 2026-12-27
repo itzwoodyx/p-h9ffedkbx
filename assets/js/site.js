@@ -735,7 +735,7 @@ function plainSectionView(sec) {
    count, the first three of its clients as featured blocks, then the rest as one
    row each. The order is the order the section already uses. A section with no
    clients keeps its plain page rather than showing an empty showcase. */
-function socialShowcase(sec) {
+function sectionShowcase(sec) {
   const idx = SECTIONS.findIndex(s => s.id === sec.id);
   const next = SECTIONS[(idx + 1) % SECTIONS.length];
   const clients = sec.projects;
@@ -788,7 +788,7 @@ function socialShowcase(sec) {
       </header>
 
       <div class="featbar reveal"><span>Featured projects</span><span>${clientNum(feat.length)}</span></div>
-      <div class="featgrid">${feat.map((p, i) => featuredBlock(sec, p, i)).join('')}</div>
+      <div class="featgrid" style="--fg-n:${feat.length}">${feat.map((p, i) => featuredBlock(sec, p, i)).join('')}</div>
       ${rest.length ? `<div class="morebar reveal"><span>More brands</span><span>All clients</span></div>
       <div class="clist">${rest.map((p, i) => clientRowFlat(sec, p, feat.length + i)).join('')}</div>` : ''}
       ${foot}
@@ -797,10 +797,10 @@ function socialShowcase(sec) {
 }
 
 /* ---------------- section page ---------------- */
-/* The client showcase is being tried on Social Media first; every other section
-   keeps the page it has until he has seen it and said go. */
+/* Every section with clients opens on the showcase; Event Visuals has none yet
+   and keeps its plain page rather than showing an empty featured row. */
 function sectionView(sec) {
-  return sec.id === 'social' ? socialShowcase(sec) : plainSectionView(sec);
+  return sec.projects.length ? sectionShowcase(sec) : plainSectionView(sec);
 }
 
 /* ---------------- project (client) page ---------------- */
