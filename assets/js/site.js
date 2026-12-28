@@ -218,7 +218,16 @@ function heroPicture() {
   return out.join('\n');
 }
 
-const CHAR = Object.assign({}, CHAR_FALLBACK, (HOME.summary && HOME.summary.character) || {});
+/* the character is an ordered list: the original first, then the poses it steps
+   through. Any number of them; the first one is what paints. */
+function characterList() {
+  const c = (HOME.summary && HOME.summary.character) || {};
+  const list = Array.isArray(c.images) ? c.images : (c.src ? [c] : []);
+  const clean = list.filter(x => x && x.src)
+    .map(x => ({ src: x.src, w: x.w || CHAR_FALLBACK.w, h: x.h || CHAR_FALLBACK.h }));
+  return clean.length ? clean : [CHAR_FALLBACK];
+}
+const CHAR = characterList()[0];
 
 function homeView() {
   // the drawer: Branding is the open folder, the other three are closed above it
@@ -1219,6 +1228,7 @@ function route() {
   }
   initReveals();
   initSummaryMarks();
+  initCharacterCycle();
   spyNav();
 
   const only = params.get('only');
@@ -1238,6 +1248,32 @@ function route() {
   renderedSec = sec;
   renderedProj = proj;
   if (pendingDesign) { const n = pendingDesign; pendingDesign = null; openToken(sec, proj, n, false); }
+}
+
+/* ---------------- the character beside the summary ---------------- */
+/* The original shows first. Each hover steps forward one image and leaving puts
+   the original back without losing the step, so successive hovers walk the list.
+   On a touch screen a tap is the step. Every alternate is preloaded the moment
+   the home page paints, so a step is a repaint rather than a download. */
+function initCharacterCycle() {
+  const img = $('.sum-char');
+  if (!img) return;
+  const list = characterList().map(c => c.src);
+  if (list.length < 2) return;
+  list.slice(1).forEach(src => { const p = new Image(); p.src = src; });
+  const fig = img.parentElement;
+  /* the figure is decorative and the page lets clicks through it; with a list to
+     step through it has to take the pointer itself */
+  fig.style.pointerEvents = 'auto';
+  fig.style.cursor = 'pointer';
+  let step = 0;
+  const show = n => { img.src = list[n]; };
+  const next = () => { step = step + 1 >= list.length ? 1 : step + 1; show(step); };
+  if (window.matchMedia && window.matchMedia('(hover:hover)').matches) {
+    fig.addEventListener('pointerenter', next);
+    fig.addEventListener('pointerleave', () => show(0));
+  }
+  fig.addEventListener('click', next);
 }
 
 /* ---------------- entrance ---------------- */

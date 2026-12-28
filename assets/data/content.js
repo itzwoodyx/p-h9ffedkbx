@@ -102,9 +102,23 @@ window.SITE = {
         }
       ],
       "character": {
-        "src": "assets/img/char.webp",
-        "w": 1237,
-        "h": 1298
+        "images": [
+          {
+            "src": "assets/img/char.webp",
+            "w": 1237,
+            "h": 1298
+          },
+          {
+            "src": "assets/img/char-2.webp",
+            "w": 1237,
+            "h": 1298
+          },
+          {
+            "src": "assets/img/char-3.webp",
+            "w": 1237,
+            "h": 1298
+          }
+        ]
       }
     }
   },
