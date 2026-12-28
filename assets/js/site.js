@@ -291,7 +291,11 @@ function applyTheme() {
       el.dataset.fx = cfg.hoverEffect || '';
       el.style.setProperty('--fx-dur', (Number(cfg.duration) || 300) + 'ms');
       el.style.setProperty('--fx-ease', cfg.easing || 'ease');
-      el.style.setProperty('--fx-col', cfg.hoverColor || cfg.hoverText || '');
+      const col = cfg.hoverColor || cfg.hoverText || '';
+      el.style.setProperty('--fx-col', col);
+      /* the colour rule only switches on when he has actually chosen a colour,
+         so nothing that was never set is repainted */
+      if (col) el.dataset.fxcol = '1'; else delete el.dataset.fxcol;
       el.style.setProperty('--fx-line', cfg.hoverLine || '');
     });
   });

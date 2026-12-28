@@ -1560,10 +1560,11 @@ html[data-logo-hover="none"] .brand:hover img.red{opacity:0}
 .sum-accent[data-fx="lift"],.sum-accent[data-fx="scale"],
 .sum-title[data-fx="lift"],.sum-title[data-fx="scale"]{display:inline-block;transition-property:color,border-color,transform,filter}
 
-/* the CV rows answer a hover of his choosing, like everything else */
+/* the CV rows answer a hover of his choosing, like everything else. The colour
+   only applies when he has set one, so an untouched row keeps its own red. */
 .cv-job,.sk{transition:color var(--fx-dur,300ms) var(--fx-ease,ease),transform var(--fx-dur,300ms) var(--fx-ease,ease)}
-.cv-job:hover b,.sk:hover b{color:var(--fx-col,inherit)}
+.cv-job[data-fxcol]:hover b,.sk[data-fxcol]:hover b{color:var(--fx-col)}
 
 /* the summary label's hover colour: his own when he sets one, otherwise the
-   red it has always turned on hover */
-.sum-label:hover{color:var(--sum-label-hover,var(--r1))}
+   dark red it has always turned */
+.sum-label:hover{color:var(--sum-label-hover,var(--r2))}
