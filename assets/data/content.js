@@ -1088,6 +1088,7 @@ window.SITE = {
             "121": "assets/art/crepe/d21.jpg"
           },
           "logo": "assets/img/clients/the-crepe-company.png",
+          "card": "assets/img/covers2/crepe-card.webp",
           "dividers": []
         },
         {
