@@ -1542,3 +1542,20 @@ html[data-logo-hover="glow"] .brand:hover .bmark,html[data-logo-hover="glow"] .p
 html[data-logo-hover="glow"] .brand:hover img.red,html[data-logo-hover="glow"] .brand:hover img.white{opacity:0}
 html[data-logo-hover="lift"] .brand:hover .bmark{transform:translateY(-2px) scale(1.04)}
 html[data-logo-hover="none"] .brand:hover img.red{opacity:0}
+
+/* ---------------- hover, chosen per element ---------------- */
+/* each element carries its own effect, duration and curve; "colour" keeps the
+   old behaviour, "none" turns the hover off, and the rest add a motion */
+[data-fx]{transition-duration:var(--fx-dur,300ms);transition-timing-function:var(--fx-ease,ease)}
+[data-fx="none"]:hover{color:inherit}
+[data-fx="none"]:hover{border-color:transparent}
+[data-fx="lift"]:hover{transform:translateY(-3px)}
+[data-fx="scale"]:hover{transform:scale(1.045)}
+[data-fx="glow"]:hover{filter:drop-shadow(0 0 12px var(--fx-col,currentColor))}
+[data-fx="underline"]:hover{border-bottom-color:var(--fx-line,rgba(255,255,255,.4))}
+.nav-links a[data-fx="lift"],.nav-links a[data-fx="scale"],
+.sum-disc a[data-fx="lift"],.sum-disc a[data-fx="scale"],
+.sum-name[data-fx="lift"],.sum-name[data-fx="scale"],
+.lockup-name[data-fx="lift"],.lockup-name[data-fx="scale"],
+.sum-accent[data-fx="lift"],.sum-accent[data-fx="scale"],
+.sum-title[data-fx="lift"],.sum-title[data-fx="scale"]{display:inline-block;transition-property:color,border-color,transform,filter}

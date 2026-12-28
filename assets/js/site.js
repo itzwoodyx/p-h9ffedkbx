@@ -267,7 +267,32 @@ function applyTheme() {
   root.classList.toggle('is-grad', !!(t.gradient && t.gradient.on));
   root.dataset.dot = (t.summary && t.summary.dotShape) || 'dot';
   root.dataset.logoHover = (t.logo && t.logo.hoverEffect) || 'swap';
+
+  /* the hover animation and its timing belong to the element, so each one gets
+     its own effect, duration and curve; an element that has no hover today can
+     be given one from the same panel */
+  Object.keys(FX).forEach(k => {
+    const cfg = t[k] || {};
+    const els = document.querySelectorAll(FX[k]);
+    els.forEach(el => {
+      el.dataset.fx = cfg.hoverEffect || '';
+      el.style.setProperty('--fx-dur', (Number(cfg.duration) || 300) + 'ms');
+      el.style.setProperty('--fx-ease', cfg.easing || 'ease');
+      el.style.setProperty('--fx-col', cfg.hoverColor || cfg.hoverText || '');
+      el.style.setProperty('--fx-line', cfg.hoverLine || '');
+    });
+  });
 }
+
+/* which elements take a hover animation, by the name of their block in content */
+const FX = {
+  nav: '.nav-links a',
+  disciplines: '.sum-disc a',
+  name: '.sum-name,.lockup-name',
+  role: '.sum-accent,.sum-title,.lockup-role',
+  summary: '.sum-label',
+  word: '.lockup-word .word'
+};
 applyTheme();
 
 /* the header's own monogram is static markup, so it is pointed at the content

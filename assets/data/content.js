@@ -686,11 +686,17 @@ window.SITE = {
   "theme": {
     "nav": {
       "hoverText": "#FFFFFF",
-      "hoverLine": "rgba(255,255,255,.4)"
+      "hoverLine": "rgba(255,255,255,.4)",
+      "hoverEffect": "underline",
+      "duration": 300,
+      "easing": "ease"
     },
     "disciplines": {
       "hoverText": "#FFFFFF",
-      "hoverLine": "rgba(255,255,255,.4)"
+      "hoverLine": "rgba(255,255,255,.4)",
+      "hoverEffect": "underline",
+      "duration": 160,
+      "easing": "ease"
     },
     "highlight": {
       "color": ""
@@ -699,15 +705,24 @@ window.SITE = {
       "labelColor": "",
       "labelHover": "",
       "dotColor": "",
-      "dotShape": "dot"
+      "dotShape": "dot",
+      "hoverEffect": "none",
+      "duration": 300,
+      "easing": "ease"
     },
     "name": {
       "color": "",
-      "hoverColor": ""
+      "hoverColor": "",
+      "hoverEffect": "colour",
+      "duration": 300,
+      "easing": "ease"
     },
     "role": {
       "color": "",
-      "hoverColor": ""
+      "hoverColor": "",
+      "hoverEffect": "colour",
+      "duration": 300,
+      "easing": "ease"
     },
     "gradient": {
       "on": false,
