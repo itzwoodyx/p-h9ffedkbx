@@ -733,6 +733,12 @@ window.SITE = {
     "logo": {
       "hoverColor": "#F9272C",
       "hoverEffect": "swap"
+    },
+    "cv": {
+      "hoverText": "",
+      "hoverEffect": "colour",
+      "duration": 300,
+      "easing": "ease"
     }
   },
   "designNotePlaceholder": {

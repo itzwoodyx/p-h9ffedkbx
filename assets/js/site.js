@@ -304,7 +304,8 @@ const FX = {
   name: '.sum-name,.lockup-name',
   role: '.sum-accent,.sum-title,.lockup-role',
   summary: '.sum-label',
-  word: '.lockup-word .word'
+  word: '.lockup-word .word',
+  cv: '.cv-job,.sk'
 };
 applyTheme();
 

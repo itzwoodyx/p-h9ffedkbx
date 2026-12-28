@@ -1559,3 +1559,7 @@ html[data-logo-hover="none"] .brand:hover img.red{opacity:0}
 .lockup-name[data-fx="lift"],.lockup-name[data-fx="scale"],
 .sum-accent[data-fx="lift"],.sum-accent[data-fx="scale"],
 .sum-title[data-fx="lift"],.sum-title[data-fx="scale"]{display:inline-block;transition-property:color,border-color,transform,filter}
+
+/* the CV rows answer a hover of his choosing, like everything else */
+.cv-job,.sk{transition:color var(--fx-dur,300ms) var(--fx-ease,ease),transform var(--fx-dur,300ms) var(--fx-ease,ease)}
+.cv-job:hover b,.sk:hover b{color:var(--fx-col,inherit)}
