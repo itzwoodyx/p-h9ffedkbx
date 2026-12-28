@@ -956,7 +956,9 @@ function brandItems(p) {
     k: s.k,
     label: s.label,
     src: p.brand[s.k].src,
-    note: { what: s.cap || s.label, tags: [s.label, p.scope] }
+    /* his own words for this block if he has written any, otherwise the
+       block's caption and the project's scope */
+    note: DESIGN_NOTES[p.id + '/' + s.k] || { what: s.cap || s.label, tags: [s.label, p.scope] }
   }));
 }
 
