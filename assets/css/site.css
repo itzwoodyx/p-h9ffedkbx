@@ -112,7 +112,7 @@ ul{list-style:none}
   font-size:13px;font-weight:500;letter-spacing:0;color:var(--fg-2);
   white-space:nowrap;padding:6px 2px;border-bottom:1px solid transparent;transition:color .3s,border-color .3s;
 }
-.nav-links a:hover{color:#fff;border-color:rgba(255,255,255,.4)}
+.nav-links a:hover{color:var(--nav-hover,#fff);border-color:var(--nav-hover-line,rgba(255,255,255,.4))}
 .nav-links a.is-on{color:#fff;border-color:var(--r2)}
 
 /* ---------------- page handover ---------------- */
@@ -1366,11 +1366,14 @@ html.still .viewer,html.still .vwr-card,html.still .vwr-img{transition:none}
 @media(max-width:760px){.still .summary{margin-top:0}}
 .sum-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(400px,34vw,700px);gap:clamp(28px,3.4vw,52px);align-items:start;min-height:clamp(380px,54vh,640px)}
 .sum-copy{max-width:none}
-.sum-label{position:relative;display:flex;align-items:center;font-size:12px;font-weight:600;color:var(--fg-3);margin-bottom:clamp(16px,2vw,26px)}
-.sum-label::before{content:'';position:absolute;left:-15px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--r1)}
-.sum-name{font-family:'Mont',system-ui,sans-serif;font-weight:800;font-size:clamp(34px,5vw,72px);line-height:.95;letter-spacing:-.03em;color:#fff;margin:0}
-.sum-accent{font-size:clamp(13px,1.15vw,15px);font-weight:600;letter-spacing:0;color:var(--r1);margin:0 0 -2px}
-.sum-title{font-size:clamp(14px,1.5vw,19px);font-weight:600;color:var(--r1);margin:9px 0 clamp(20px,2.2vw,30px)}
+.sum-label{position:relative;display:flex;align-items:center;font-size:12px;font-weight:600;color:var(--sum-label,var(--fg-3));margin-bottom:clamp(16px,2vw,26px)}
+.sum-label::before{content:'';position:absolute;left:-15px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--sum-dot,var(--r1))}
+.sum-name{font-family:'Mont',system-ui,sans-serif;font-weight:800;font-size:clamp(34px,5vw,72px);line-height:.95;letter-spacing:-.03em;color:var(--name-color,#fff);margin:0;transition:color .3s}
+.sum-name:hover{color:var(--name-hover,var(--name-color,#fff))}
+.sum-accent{font-size:clamp(13px,1.15vw,15px);font-weight:600;letter-spacing:0;color:var(--role-color,var(--r1));margin:0 0 -2px;transition:color .3s}
+.sum-accent:hover{color:var(--role-hover,var(--role-color,var(--r1)))}
+.sum-title{font-size:clamp(14px,1.5vw,19px);font-weight:600;color:var(--role-color,var(--r1));margin:9px 0 clamp(20px,2.2vw,30px);transition:color .3s}
+.sum-title:hover{color:var(--role-hover,var(--role-color,var(--r1)))}
 .sum-lead{font-size:clamp(13.6px,1vw,16px);line-height:1.72;color:#E8E5E0;letter-spacing:-.005em;margin:0 0 1.05em}
 .sum-lead:last-of-type{color:#fff}
 /* his character, free on the page: no card, no frame, nothing behind it */
@@ -1389,11 +1392,11 @@ html.still .viewer,html.still .vwr-card,html.still .vwr-img{transition:none}
    the text goes white and the hairline under it comes up */
 .sum-disc a{color:inherit;text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px;
   transition:color .16s ease,border-color .16s ease}
-.sum-disc a:hover{color:#fff;border-color:rgba(255,255,255,.4)}
+.sum-disc a:hover{color:var(--disc-hover,#fff);border-color:var(--disc-hover-line,rgba(255,255,255,.4))}
 
 /* the marker: a stroke drawn behind the words, revealed left to right once */
 .hl{color:inherit;padding:0;background-color:transparent;
-  background-image:var(--mk,var(--mk1));background-repeat:no-repeat;background-position:0 62%;
+  background-image:var(--hl-bg,var(--mk,var(--mk1)));background-repeat:no-repeat;background-position:0 62%;
   background-size:0% 82%;-webkit-box-decoration-break:clone;box-decoration-break:clone;
   transition:background-size var(--dur,420ms) cubic-bezier(.4,.05,.2,1) var(--delay,0ms)}
 .hl.is-marked{background-size:100% 82%}
@@ -1522,3 +1525,20 @@ a.citem:hover svg{opacity:1}
    the tile goes back to 4:5 and nothing is offset or cropped. */
 .gtile:has(img[src*="art/crepe/"]){aspect-ratio:1/1}
 .gtile:has(img[src*="art/crepe/"]) img{height:auto;object-fit:contain;translate:0 -10%}
+
+/* ---------------- what he can set from the dashboard ---------------- */
+/* the dot beside the label: dot, square, or nothing at all */
+html[data-dot="square"] .sum-label::before{border-radius:1px}
+html[data-dot="none"] .sum-label::before{display:none}
+/* the display type can carry a three-stop gradient instead of flat white */
+html.is-grad .display,html.is-grad .sum-name,html.is-grad .lockup-word .word{
+  background-image:linear-gradient(180deg,var(--grad-1,#fff) 0%,var(--grad-2,#9a9a9a) 58%,var(--grad-3,#5a5a5a) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+/* the logo's hover: swap to its other picture (today), a glow, or a lift */
+html[data-logo-hover="glow"] .brand:hover .bmark,html[data-logo-hover="glow"] .phead-mark:hover img.white{
+  filter:drop-shadow(0 0 10px var(--logo-hover,#F9272C));
+}
+html[data-logo-hover="glow"] .brand:hover img.red,html[data-logo-hover="glow"] .brand:hover img.white{opacity:0}
+html[data-logo-hover="lift"] .brand:hover .bmark{transform:translateY(-2px) scale(1.04)}
+html[data-logo-hover="none"] .brand:hover img.red{opacity:0}

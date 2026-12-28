@@ -227,7 +227,65 @@ function characterList() {
     .map(x => ({ src: x.src, w: x.w || CHAR_FALLBACK.w, h: x.h || CHAR_FALLBACK.h }));
   return clean.length ? clean : [CHAR_FALLBACK];
 }
-const CHAR = characterList()[0];
+const CHAR = characterList()[Math.min(
+  Math.max(Number((HOME.summary && HOME.summary.character && HOME.summary.character.active) || 0), 0),
+  characterList().length - 1)];
+
+/* The logo is content now: which picture, which picture on hover, whether it
+   shows at all, and where it sits. The old file is the fallback, so a content
+   file without a logo block still draws today's page. */
+const LOGO = Object.assign({
+  src: 'assets/img/monogram.png',
+  hoverSrc: 'assets/img/monogram-red.png',
+  show: true, align: 'left', offset: 0, hover: 'swap'
+}, (HOME && HOME.logo) || {});
+
+/* Every colour he can set lives in the content file; this puts them on the page
+   as custom properties. Each stylesheet rule keeps today's value as its
+   fallback, so nothing moves until he actually changes one. */
+const THEME = (SITE.theme || {});
+function applyTheme() {
+  const root = document.documentElement, st = root.style;
+  const put = (k, v) => { if (v) st.setProperty(k, v); else st.removeProperty(k); };
+  const t = THEME;
+  put('--nav-hover', t.nav && t.nav.hoverText);
+  put('--nav-hover-line', t.nav && t.nav.hoverLine);
+  put('--disc-hover', t.disciplines && t.disciplines.hoverText);
+  put('--disc-hover-line', t.disciplines && t.disciplines.hoverLine);
+  put('--hl-bg', t.highlight && t.highlight.color);
+  put('--sum-label', t.summary && t.summary.labelColor);
+  put('--sum-label-hover', t.summary && t.summary.labelHover);
+  put('--sum-dot', t.summary && t.summary.dotColor);
+  put('--name-color', t.name && t.name.color);
+  put('--name-hover', t.name && t.name.hoverColor);
+  put('--role-color', t.role && t.role.color);
+  put('--role-hover', t.role && t.role.hoverColor);
+  put('--grad-1', t.gradient && t.gradient.from);
+  put('--grad-2', t.gradient && t.gradient.mid);
+  put('--grad-3', t.gradient && t.gradient.to);
+  put('--logo-hover', t.logo && t.logo.hoverColor);
+  root.classList.toggle('is-grad', !!(t.gradient && t.gradient.on));
+  root.dataset.dot = (t.summary && t.summary.dotShape) || 'dot';
+  root.dataset.logoHover = (t.logo && t.logo.hoverEffect) || 'swap';
+}
+applyTheme();
+
+/* the header's own monogram is static markup, so it is pointed at the content
+   logo as soon as the page runs */
+function paintLogo() {
+  const brand = document.querySelector('.nav .brand');
+  if (!brand) return;
+  const w = brand.querySelector('img.white'), r = brand.querySelector('img.red');
+  if (w && LOGO.src) w.src = LOGO.src;
+  if (r && LOGO.hoverSrc) r.src = LOGO.hoverSrc;
+  brand.hidden = LOGO.show === false;
+  const bm = brand.querySelector('.bmark') || brand;
+  if (bm && bm.style) {
+    bm.style.marginLeft = LOGO.align === 'right' ? 'auto' : (Number(LOGO.offset) ? Number(LOGO.offset) + 'px' : '');
+    bm.style.marginRight = LOGO.align === 'center' ? 'auto' : '';
+  }
+}
+paintLogo();
 
 function homeView() {
   // the drawer: Branding is the open folder, the other three are closed above it
@@ -279,7 +337,7 @@ ${heroPicture()}
       <div class="hgrid" aria-hidden="true"></div>
 
       <div class="lockup">
-        <a class="mark" href="#/" aria-label="Hassan Aboelnour, back to the top"><img class="white" src="assets/img/monogram.png" alt=""><img class="red" src="assets/img/monogram-red.png" alt=""></a>
+        <a class="mark" href="#/" aria-label="Hassan Aboelnour, back to the top"><img class="white" src="${LOGO.src}" alt=""><img class="red" src="${LOGO.hoverSrc}" alt=""></a>
         <div class="lockup-name">${esc(HOME.entrance.name)}</div>
         <div class="lockup-word">
           <h1 class="word">${esc(HOME.entrance.word)}</h1>
@@ -297,7 +355,7 @@ ${heroPicture()}
       <div class="sum-copy">
         <div class="sum-label reveal">${esc(HOME.summary.label)}</div>
         <div class="sum-accent reveal" style="--d:60ms">${esc(HOME.summary.accent)}</div>
-        <h2 class="sum-name rv-mask" style="--d:90ms">${esc(HOME.summary.name)}</h2>
+        <h2 class="sum-name rv-mask" style="--d:90ms">${esc(HOME.summary.name)}${HOME.summary.nameDrop ? '<br>' : ''}</h2>
         <div class="sum-title reveal" style="--d:260ms">${esc(HOME.summary.title)}</div>
         <div class="sum-body">
 ${HOME.summary.paragraphs.map(p => `          <p class="sum-lead reveal" style="--d:${p.delay}ms">${p.html}</p>`).join('\n')}
@@ -616,7 +674,7 @@ function projectView(sec, p) {
       <header class="phead">
         <div class="phead-row">
           <span class="phead-sec">${sec.num} · ${sec.title}</span>
-          <a class="phead-mark" href="#/" aria-label="Hassan Aboelnour, back to the top"><img class="white" src="assets/img/monogram.png" alt=""><img class="red" src="assets/img/monogram-red.png" alt=""></a>
+          <a class="phead-mark" href="#/" aria-label="Hassan Aboelnour, back to the top"><img class="white" src="${LOGO.src}" alt=""><img class="red" src="${LOGO.hoverSrc}" alt=""></a>
           <span class="phead-right">
             <span class="phead-idx">${String(idx + 1).padStart(2, '0')} <em>/</em> ${String(sec.projects.length).padStart(2, '0')}</span>
             <span class="badges">${p.tools.map(t => `<b title="${toolName(t)}" aria-label="${toolName(t)}">${t}</b>`).join('')}</span>

@@ -58,6 +58,14 @@ window.SITE = {
     "brandBoardNote": "12 columns &middot; variable spans"
   },
   "home": {
+    "logo": {
+      "src": "assets/img/monogram.png",
+      "hoverSrc": "assets/img/monogram-red.png",
+      "show": true,
+      "align": "left",
+      "offset": 0,
+      "hover": "swap"
+    },
     "entrance": {
       "name": "Hassan Aboelnour",
       "word": "Portfolio",
@@ -79,6 +87,7 @@ window.SITE = {
       }
     },
     "summary": {
+      "nameDrop": false,
       "label": "Summary",
       "accent": "Graphic Designer",
       "name": "HASSAN ABOELNOUR",
@@ -102,6 +111,7 @@ window.SITE = {
         }
       ],
       "character": {
+        "active": 0,
         "images": [
           {
             "src": "assets/img/char.webp",
@@ -672,6 +682,43 @@ window.SITE = {
       0.603,
       0.381
     ]
+  },
+  "theme": {
+    "nav": {
+      "hoverText": "#FFFFFF",
+      "hoverLine": "rgba(255,255,255,.4)"
+    },
+    "disciplines": {
+      "hoverText": "#FFFFFF",
+      "hoverLine": "rgba(255,255,255,.4)"
+    },
+    "highlight": {
+      "color": ""
+    },
+    "summary": {
+      "labelColor": "",
+      "labelHover": "",
+      "dotColor": "",
+      "dotShape": "dot"
+    },
+    "name": {
+      "color": "",
+      "hoverColor": ""
+    },
+    "role": {
+      "color": "",
+      "hoverColor": ""
+    },
+    "gradient": {
+      "on": false,
+      "from": "#FFFFFF",
+      "mid": "#9A9A9A",
+      "to": "#5A5A5A"
+    },
+    "logo": {
+      "hoverColor": "#F9272C",
+      "hoverEffect": "swap"
+    }
   },
   "designNotePlaceholder": {
     "what": "One piece from the social system, shown at its own 4:5 crop.",
