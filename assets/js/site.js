@@ -306,7 +306,7 @@ ${HOME.summary.paragraphs.map(p => `          <p class="sum-lead reveal" style="
           ${DISCIPLINES.map(s => `<li><a href="#/work/${s.id}">${esc(s.title)}</a></li>`).join('')}
         </ul>
       </div>
-      <figure class="sum-fig rv-img reveal" style="--d:200ms" aria-hidden="true"><img class="sum-char" src="${CHAR.src}" alt="" width="${CHAR.w}" height="${CHAR.h}" decoding="async"></figure>
+      <figure class="sum-fig rv-img reveal" style="--d:200ms" aria-hidden="true"><img class="sum-char" src="${CHAR.src}" alt="" width="${CHAR.w}" height="${CHAR.h}" decoding="async"><img class="sum-char sum-char-top" alt="" width="${CHAR.w}" height="${CHAR.h}" decoding="async"></figure>
     </div>
   </section>
 
@@ -1251,27 +1251,168 @@ function route() {
 }
 
 /* ---------------- the character beside the summary ---------------- */
-/* The original shows first. Each hover steps forward one image and leaving puts
-   the original back without losing the step, so successive hovers walk the list.
-   On a touch screen a tap is the step. Every alternate is preloaded the moment
-   the home page paints, so a step is a repaint rather than a download. */
+/* The original shows first and stays as the resting layer. A step dissolves the
+   next pose in over it (CHAR_FADE, eased), then that pose becomes the resting
+   layer so the next step starts from a clean pair. Leaving dissolves back to the
+   original. Every alternate is preloaded before it is ever used, and with
+   prefers-reduced-motion the step is a cut instead of a fade. */
+const CHAR_FADE = 300;
+
 function initCharacterCycle() {
-  const img = $('.sum-char');
-  if (!img) return;
+  const fig = $('.sum-fig');
+  if (!fig) return;
+  const base = fig.querySelector('.sum-char');
+  const top = fig.querySelector('.sum-char-top');
+  if (!base || !top) return;
   const list = characterList().map(c => c.src);
   if (list.length < 2) return;
+
   list.slice(1).forEach(src => { const p = new Image(); p.src = src; });
-  const fig = img.parentElement;
-  /* the figure is decorative and the page lets clicks through it; with a list to
-     step through it has to take the pointer itself */
+
+  /* the figure is decorative and the page lets the pointer through it; with a
+     list to step through it has to take the pointer itself */
   fig.style.pointerEvents = 'auto';
   fig.style.cursor = 'pointer';
-  let step = 0;
-  const show = n => { img.src = list[n]; };
-  const next = () => { step = step + 1 >= list.length ? 1 : step + 1; show(step); };
+
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* reduced motion: no layers, no fades, no state to get wrong — the resting
+     image is simply replaced, which is a cut */
+  if (reduce) {
+    /* at is where the sequence stands. Showing the original does not move it;
+       only a step does. */
+    let at = 0;
+    const show = n => {
+      base.src = list[n];
+      top.removeAttribute('src');
+      top.style.transition = 'none';
+      top.style.opacity = '0';
+      top.style.display = 'none';
+    };
+    const advance = () => { at = at + 1 >= list.length ? 1 : at + 1; show(at); };
+    const back = () => show(0);
+    if (window.matchMedia && window.matchMedia('(hover:hover)').matches) {
+      fig.addEventListener('pointerenter', advance);
+      fig.addEventListener('pointerleave', back);
+    }
+    fig.addEventListener('click', advance);
+    return;
+  }
+
+  const dur = CHAR_FADE;
+  const ease = 'cubic-bezier(.45,0,.55,1)';
+
+  /* shown: what the base layer holds, always a fully opaque frame.
+     target: where the figure is heading. The top layer is the only thing that
+     ever fades, and the base only takes a pose once the top is fully opaque. */
+  let shown = list[0];
+  let target = list[0];
+  let topSrc = null;
+  let animating = false;
+  let timer = null;
+
+  const topOpacity = () => {
+    const v = parseFloat(getComputedStyle(top).opacity);
+    return isNaN(v) ? 0 : v;
+  };
+  const clearTop = () => { top.style.transition = 'none'; top.style.opacity = '0'; };
+
+  function finish(value) {
+    clearTimeout(timer); timer = null;
+    if (!animating) return;
+    animating = false;
+    const op = topOpacity();
+    if (value === 1 && op > 0.999) {
+      /* only a frame that is fully on screen moves down to the base */
+      const src = top.getAttribute('src');
+      if (src) { base.src = src; shown = src; }
+      clearTop();
+    } else if (value === 0) {
+      clearTop();
+    }
+    step();
+  }
+
+  function animateTo(value) {
+    /* reduced motion: no fade at all. The step is a cut, and it commits here
+       rather than through finish(), which reads the rendered opacity back */
+    if (dur === 0) {
+      animating = false;
+      if (value === 1) {
+        const src = top.getAttribute('src');
+        if (src) { base.src = src; shown = src; }
+      }
+      clearTop();
+      step();
+      return;
+    }
+    const from = topOpacity();
+    animating = true;
+    /* start from the opacity actually on screen, so a fade that is reversed
+       halfway continues from where the eye is rather than snapping */
+    top.style.transition = 'none';
+    top.style.opacity = String(from);
+    void top.offsetWidth;
+    if (Math.abs(from - value) < 0.002) {
+      top.style.opacity = String(value);
+      finish(value);
+      return;
+    }
+    top.style.transition = 'opacity ' + dur + 'ms ' + ease;
+    top.style.opacity = String(value);
+    clearTimeout(timer);
+    /* transitionend is the clean signal; the timer covers a page that turns
+       transitions off, and is cancelled the moment anything else happens */
+    timer = setTimeout(() => finish(value), dur + 90);
+  }
+
+  function step() {
+    if (animating) return;
+    if (target === shown) {
+      if (topOpacity() > 0.002) animateTo(0);
+      else clearTop();
+      return;
+    }
+    if (topSrc !== target) {
+      /* a different pose is still on the top layer: take it out first, so the
+         new one always fades in from nothing */
+      if (topOpacity() > 0.002) { animateTo(0); return; }
+      top.src = target;
+      topSrc = target;
+    }
+    animateTo(1);
+  }
+
+  top.addEventListener('transitionend', e => {
+    if (e.propertyName === 'opacity') finish(parseFloat(top.style.opacity) >= 1 ? 1 : 0);
+  });
+
+  /* a new intent cancels the fade in flight and reverses from where it is */
+  function retarget(nextTarget) {
+    target = nextTarget;
+    if (animating) {
+      clearTimeout(timer); timer = null;
+      animating = false;
+      animateTo(0);
+      return;
+    }
+    step();
+  }
+
+  /* where the sequence stands. The fade machine below never touches it: leaving
+     puts the original back on screen but does not rewind the sequence, so the
+     next hover continues where the last one left off. Past the last pose it
+     wraps to the second, since the original is the resting state, not a step. */
+  let at = 0;
+  const next = () => {
+    at = at + 1 >= list.length ? 1 : at + 1;
+    retarget(list[at]);
+  };
+  const rest = () => retarget(list[0]);
+
   if (window.matchMedia && window.matchMedia('(hover:hover)').matches) {
     fig.addEventListener('pointerenter', next);
-    fig.addEventListener('pointerleave', () => show(0));
+    fig.addEventListener('pointerleave', rest);
   }
   fig.addEventListener('click', next);
 }
