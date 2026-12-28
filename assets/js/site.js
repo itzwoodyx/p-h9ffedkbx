@@ -135,9 +135,22 @@ const toolName = t => (t === 'Ai' ? 'Illustrator' : 'Photoshop');
 const countOf = p => (p.pages || []).length + (p.campaigns || []).reduce((n, c) => n + c.pages.length, 0);
 
 /* ---------------- nav ---------------- */
-$('#navlinks').innerHTML = SECTIONS.map(s =>
-  `<a href="#/work/${s.id}" data-sec="${s.id}">${s.title}</a>`).join('') +
-  `<a href="#/contact" data-sec="contact">Contact</a>`;
+/* The bar is a list he can edit: its own items when the content carries them,
+   and until then one per section plus Contact, exactly as before. */
+function navItems() {
+  const own = HOME && HOME.nav && Array.isArray(HOME.nav.items) && HOME.nav.items.length
+    ? HOME.nav.items : null;
+  if (own) return own.map(x => ({ label: x.label, href: x.href || '#/' }));
+  return SECTIONS.map(s => ({ label: s.title, href: '#/work/' + s.id }))
+    .concat([{ label: L.navContact || 'Contact', href: '#/contact' }]);
+}
+function paintNav() {
+  const bar = $('#navlinks');
+  if (!bar) return;
+  bar.innerHTML = navItems().map(it =>
+    `<a href="${it.href}">${esc(it.label)}</a>`).join('');
+}
+paintNav();
 
 /* the six labels need more width than a phone has, so below 560 they fold into
    a menu: the same list in the same order, opened from the mark's line. Shut,
@@ -1304,7 +1317,10 @@ function route() {
   document.documentElement.classList.toggle('is-proj', !!proj);
 
   $$('#navlinks a').forEach(a => {
-    a.classList.toggle('is-on', sec ? a.dataset.sec === sec.id : a.dataset.sec === path[0]);
+    /* the item is "on" when it points at the page he is looking at */
+    const here = '#' + location.hash.replace(/^#/, '');
+    const on = sec ? a.getAttribute('href') === '#/work/' + sec.id : a.getAttribute('href') === here;
+    a.classList.toggle('is-on', on);
   });
 
   if (!sec && path[0] !== 'contact') {
