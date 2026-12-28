@@ -1156,11 +1156,15 @@ html[data-rv="b"] .deck.reveal.in .fcell:nth-child(4){animation-delay:.75s}
    The artwork fills its box. Hassan is re-exporting the designs at 4:5 himself,
    so once those files land nothing is cropped; anything that is not 4:5 yet is
    filled for now. */
+/* three across, not four: a design split across three parts only reads as three
+   when the three are side by side, so the row is three tiles and the gap grows
+   with the tile instead of staying a hairline. Only the social and event grids
+   use this block; the plates and the branding board are separate. */
 /* a divider inside the grid spans the row rather than taking a cell */
 .ggrid > .gbar{grid-column:1/-1;margin:6px 0 2px}
 .ggrid{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:clamp(5px,.55vw,8px);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(7px,.75vw,12px);
 }
 .gtile{
   display:block;position:relative;aspect-ratio:4/5;

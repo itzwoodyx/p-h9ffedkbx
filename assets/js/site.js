@@ -774,7 +774,7 @@ const dividersBefore = (p, n) => (p.dividers || [])
 
 function designTiles(sec, p, pages, offset) {
   return pages.map((n, i) => `${dividersBefore(p, n)}
-    <a class="gtile reveal" style="--d:${(i % 4) * 70}ms" href="#/work/${sec.id}/${p.id}/${n}"
+    <a class="gtile reveal" style="--d:${(i % 3) * 70}ms" href="#/work/${sec.id}/${p.id}/${n}"
        aria-label="${esc(p.name)} — design ${offset + i + 1}">
       <img src="${srcOf(p, n)}" alt="${esc(p.name)} — design ${offset + i + 1}"${STILL ? '' : ' loading="lazy" decoding="async"'}>
       <span class="gtile-ov"><span>${esc(L.openDesign)}<i></i></span></span>
