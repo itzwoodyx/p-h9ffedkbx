@@ -1366,7 +1366,7 @@ html.still .viewer,html.still .vwr-card,html.still .vwr-img{transition:none}
 @media(max-width:760px){.still .summary{margin-top:0}}
 .sum-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(400px,34vw,700px);gap:clamp(28px,3.4vw,52px);align-items:start;min-height:clamp(380px,54vh,640px)}
 .sum-copy{max-width:none}
-.sum-label{position:relative;display:flex;align-items:center;font-size:12px;font-weight:600;color:var(--sum-label,var(--fg-3));margin-bottom:clamp(16px,2vw,26px)}
+.sum-label{position:relative;display:flex;align-items:center;font-size:12px;font-weight:600;color:var(--sum-label,var(--fg-3));transition:color var(--fx-dur,300ms) var(--fx-ease,ease);margin-bottom:clamp(16px,2vw,26px)}
 .sum-label::before{content:'';position:absolute;left:-15px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--sum-dot,var(--r1))}
 .sum-name{font-family:'Mont',system-ui,sans-serif;font-weight:800;font-size:clamp(34px,5vw,72px);line-height:.95;letter-spacing:-.03em;color:var(--name-color,#fff);margin:0;transition:color .3s}
 .sum-name:hover{color:var(--name-hover,var(--name-color,#fff))}
@@ -1563,3 +1563,7 @@ html[data-logo-hover="none"] .brand:hover img.red{opacity:0}
 /* the CV rows answer a hover of his choosing, like everything else */
 .cv-job,.sk{transition:color var(--fx-dur,300ms) var(--fx-ease,ease),transform var(--fx-dur,300ms) var(--fx-ease,ease)}
 .cv-job:hover b,.sk:hover b{color:var(--fx-col,inherit)}
+
+/* the summary label's hover colour: his own when he sets one, otherwise the
+   red it has always turned on hover */
+.sum-label:hover{color:var(--sum-label-hover,var(--r1))}

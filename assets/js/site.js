@@ -1350,6 +1350,12 @@ function route() {
   renderedSec = sec;
   renderedProj = proj;
   if (pendingDesign) { const n = pendingDesign; pendingDesign = null; openToken(sec, proj, n, false); }
+
+  /* the page has just been written, so the per-element hover settings are put
+     on the elements that exist now — the name, the role line, the label, the
+     CV rows — not only on the static bar. It only sets attributes and custom
+     properties, so running it again changes nothing that is already right. */
+  applyTheme();
 }
 
 /* ---------------- the character beside the summary ---------------- */
