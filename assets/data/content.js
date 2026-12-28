@@ -1,0 +1,1296 @@
+/* Portfolio content. Everything the site shows that is not layout or styling.
+   Edited by /admin and written back to this file; the site reads it at load. */
+window.SITE = {
+  "meta": {
+    "title": "Hassan Aboelnour — Graphic Designer",
+    "description": "Hassan Aboelnour, graphic designer. Branding, social media, menus and outdoor work."
+  },
+  "footer": {
+    "name": "Hassan Aboelnour",
+    "role": "Graphic designer",
+    "rights": "&copy; 2026 — All rights reserved"
+  },
+  "labels": {
+    "navContact": "Contact",
+    "featured": "Featured projects",
+    "more": "More",
+    "all": "All",
+    "our": "Our",
+    "year": "2026",
+    "nextSection": "Next section",
+    "allSections": "All sections",
+    "backTo": "Back to",
+    "previous": "Previous",
+    "next": "Next",
+    "openDesign": "Open design",
+    "openEvent": "Open event",
+    "theFeed": "The feed",
+    "otherGroup": "Other",
+    "plate": "Plate",
+    "selectedPlates": "Selected plates",
+    "brandBoard": "The brand board",
+    "brandBoardFoot": [
+      "Column grid",
+      "Variable spans",
+      "Independent asset blocks",
+      "12"
+    ],
+    "sector": "Sector",
+    "scope": "Scope",
+    "tools": "Tools",
+    "designs": "Designs",
+    "viewerDesign": "The design",
+    "viewerFeeling": "The feeling",
+    "viewerGoal": "The goal",
+    "viewerPrev": "Previous design",
+    "viewerNext": "Next design",
+    "clientsLabel": "Clients & brands",
+    "sectionsEyebrow": "Sections",
+    "sectionsHeading": "Enter a<br>section",
+    "sectionsLead": "Five sections, each its own page: the clients in it, then each client's own work.",
+    "folderCount": "99+ clients",
+    "groupClientOne": "client",
+    "groupClientMany": "clients",
+    "unitDesignOne": "design",
+    "unitDesignMany": "designs",
+    "unitPlateOne": "plate",
+    "unitPlateMany": "plates",
+    "brandBoardNote": "12 columns &middot; variable spans"
+  },
+  "home": {
+    "entrance": {
+      "name": "Hassan Aboelnour",
+      "word": "Portfolio",
+      "role": "Graphic Designer — Branding · Social · Menus",
+      "hero": {
+        "src": "assets/img/hero-moon-1600.jpg",
+        "jpg": [
+          "assets/img/hero-moon-1200.jpg",
+          "assets/img/hero-moon-1600.jpg",
+          "assets/img/hero-moon-2800.jpg"
+        ],
+        "webp": [
+          "assets/img/hero-moon-1200.webp",
+          "assets/img/hero-moon-1600.webp",
+          "assets/img/hero-moon-2800.webp"
+        ],
+        "phoneJpg": "assets/img/hero-moon-phone.jpg",
+        "phoneWebp": "assets/img/hero-moon-phone.webp"
+      }
+    },
+    "summary": {
+      "label": "Summary",
+      "accent": "Graphic Designer",
+      "name": "HASSAN ABOELNOUR",
+      "title": "AKA : WOODY",
+      "paragraphs": [
+        {
+          "delay": 360,
+          "html": "Hi, I’m Hassan Mostafa Aboelnour a <mark class=\"hl\">graphic designer</mark> with nearly <mark class=\"hl\">6 years of experience</mark> in social media design and branding. I specialize in crafting bold, eye-catching visuals with a blend of  vintage charm and modern elegance."
+        },
+        {
+          "delay": 450,
+          "html": "I’ve worked with <mark class=\"hl\">local and international clients</mark>, including Wood-B, a brand I proudly <mark class=\"hl\">co-founded</mark>, G-Empire Business Solutions, and two companies based in Germany. I’m passionate about the food industry, <mark class=\"hl\">especially working with restaurants</mark>, and I bring creativity, speed, elegance, and strong organization to every project."
+        },
+        {
+          "delay": 540,
+          "html": "Fluent in <mark class=\"hl\">Photoshop and Illustrator</mark>, and recently expanding into UI/UX design, I believe in creating designs that don’t just get noticed — <mark class=\"hl\">they make an impact</mark>."
+        },
+        {
+          "delay": 630,
+          "html": "My next chapter? <mark class=\"hl\">Growing my brand and exploring new creative fields</mark>."
+        }
+      ],
+      "character": {
+        "src": "assets/img/char.webp",
+        "w": 1237,
+        "h": 1298
+      }
+    }
+  },
+  "cv": {
+    "experienceLabel": "Professional experience",
+    "jobs": [
+      {
+        "b": "Super Cart, Egypt (Online Store)",
+        "span": "Graphic Designer",
+        "em": "Nov 2022 – Mar 2023"
+      },
+      {
+        "b": "Steuerberater Nord, Germany",
+        "span": "Graphic Designer",
+        "em": "Jan 2023 – Mar 2023"
+      },
+      {
+        "b": "Brandschutz Ruhrgebiet, Germany",
+        "span": "Graphic Designer",
+        "em": "Jan 2023 – Mar 2023"
+      },
+      {
+        "b": "WOOD-B: Together, Egypt",
+        "span": "Founder & Graphic Designer",
+        "em": "Apr 2024 – Present"
+      },
+      {
+        "b": "G-Empire Business Solutions, Egypt",
+        "span": "Graphic Designer",
+        "em": "Aug 2024 – Present"
+      }
+    ],
+    "educationLabel": "Education",
+    "education": [
+      {
+        "b": "Tanta University – Egypt",
+        "span": "Faculty of Science – Computer Science Department",
+        "em": "Nov 2022 – Graduated June 2026"
+      }
+    ],
+    "languagesLabel": "Languages",
+    "languages": [
+      {
+        "b": "Arabic",
+        "span": "Native"
+      },
+      {
+        "b": "English",
+        "span": "Intermediate (B1)"
+      }
+    ],
+    "hobbiesLabel": "Hobbies",
+    "hobbies": [
+      "Video Games",
+      "Photography",
+      "Running",
+      "Drawing"
+    ],
+    "skillsLabel": "Skills and Tools",
+    "skills": [
+      {
+        "name": "Adobe Photoshop",
+        "icon": "assets/img/skill-ps.png",
+        "on": 5,
+        "off": 0
+      },
+      {
+        "name": "AI Creative Tools",
+        "icon": "assets/img/skill-aitools.png",
+        "on": 5,
+        "off": 0
+      },
+      {
+        "name": "Adobe Illustrator",
+        "icon": "assets/img/skill-ai.png",
+        "on": 4,
+        "off": 1
+      },
+      {
+        "name": "Adobe Lightroom",
+        "icon": "assets/img/skill-lr.png",
+        "on": 3,
+        "off": 2
+      },
+      {
+        "name": "Figma",
+        "icon": "assets/img/skill-figma.png",
+        "on": 2,
+        "off": 3
+      }
+    ]
+  },
+  "contact": {
+    "lead": "Design that moves business.",
+    "items": [
+      {
+        "kind": "phone",
+        "href": "tel:+201206988079",
+        "text": "+20 120 698 8079"
+      },
+      {
+        "kind": "mail",
+        "href": "mailto:hassan7772300@gmail.com",
+        "text": "hassan7772300@gmail.com"
+      },
+      {
+        "kind": "pin",
+        "text": "Egypt"
+      }
+    ],
+    "socials": [
+      {
+        "kind": "wa",
+        "href": "https://wa.me/201206988079",
+        "label": "WhatsApp"
+      },
+      {
+        "kind": "ig",
+        "href": "https://www.instagram.com/itzwo_ody",
+        "label": "Instagram"
+      },
+      {
+        "kind": "be",
+        "href": "https://www.behance.net/itzwo_ody",
+        "label": "Behance"
+      }
+    ]
+  },
+  "clientLogos": [
+    [
+      "wood-b",
+      "Wood-B",
+      230,
+      82,
+      0.801
+    ],
+    [
+      "the-crepe-company",
+      "The Crepe Company",
+      186,
+      158,
+      1.202
+    ],
+    [
+      "the-bun",
+      "The Bun",
+      200,
+      158,
+      1.202
+    ],
+    [
+      "banino",
+      "Banino",
+      158,
+      158,
+      1.202
+    ],
+    [
+      "crave",
+      "Crave",
+      158,
+      51,
+      0.694
+    ],
+    [
+      "koffee-rise",
+      "Koffee Rise",
+      97,
+      130,
+      1.229
+    ],
+    [
+      "half-million",
+      "Half Million",
+      216,
+      74,
+      1.015
+    ],
+    [
+      "g-empire",
+      "G-Empire Business Solutions",
+      239,
+      59,
+      0.775
+    ],
+    [
+      "harrods-pizza",
+      "Harrods Pizza",
+      183,
+      76,
+      1.068
+    ],
+    [
+      "la-rosto",
+      "La Rosto",
+      222,
+      64,
+      0.693
+    ],
+    [
+      "pizza-pino",
+      "Pizza Pino",
+      157,
+      103,
+      1.202
+    ],
+    [
+      "al-halawany",
+      "Al Halawany",
+      94,
+      164,
+      1.202
+    ],
+    [
+      "al-pasha",
+      "Al Pasha",
+      194,
+      153,
+      1.202
+    ],
+    [
+      "aladawi",
+      "Aladawi",
+      213,
+      68,
+      1.042
+    ],
+    [
+      "click-solutions",
+      "Click Solutions",
+      120,
+      164,
+      1.202
+    ],
+    [
+      "classic-bakery",
+      "Classic Bakery",
+      228,
+      76,
+      1.015
+    ],
+    [
+      "crispo",
+      "Crispo",
+      181,
+      124,
+      1.202
+    ],
+    [
+      "cursor",
+      "Cursor",
+      239,
+      56,
+      0.789
+    ],
+    [
+      "fish-club",
+      "Fish Club",
+      222,
+      57,
+      0.834
+    ],
+    [
+      "fo-taste",
+      "FO Taste",
+      152,
+      154,
+      1.255
+    ],
+    [
+      "food-corner",
+      "Food Corner",
+      198,
+      47,
+      0.72
+    ],
+    [
+      "mediglow",
+      "MediGlow",
+      184,
+      96,
+      1.202
+    ],
+    [
+      "micro-vision",
+      "Micro Vision",
+      118,
+      135,
+      1.202
+    ],
+    [
+      "oros",
+      "ORO'S",
+      158,
+      80,
+      1.202
+    ],
+    [
+      "papa-kufta",
+      "Papa Kufta",
+      158,
+      81,
+      1.153
+    ],
+    [
+      "pura",
+      "Pura",
+      199,
+      43,
+      0.668
+    ],
+    [
+      "qada",
+      "Qada",
+      138,
+      87,
+      1.159
+    ],
+    [
+      "sirina-dental",
+      "Sirina Dental",
+      192,
+      56,
+      1.175
+    ],
+    [
+      "smart",
+      "Smart",
+      158,
+      75,
+      1.068
+    ],
+    [
+      "streak",
+      "Streak",
+      158,
+      113,
+      1.202
+    ],
+    [
+      "taco",
+      "Taco",
+      193,
+      86,
+      0.948
+    ],
+    [
+      "tastro",
+      "Tastro",
+      141,
+      75,
+      1.095
+    ],
+    [
+      "tokyo-grill",
+      "Tokyo Grill",
+      205,
+      130,
+      1.127
+    ],
+    [
+      "toskanini",
+      "Toskanini",
+      114,
+      119,
+      1.202
+    ],
+    [
+      "trago",
+      "Trago",
+      207,
+      43,
+      0.641
+    ],
+    [
+      "ura-sushi",
+      "Ura Sushi",
+      158,
+      130,
+      1.202
+    ]
+  ],
+  "clientTones": {
+    "wood-b": "#E0D0C0",
+    "woodys": "#A00000",
+    "elghrabawy": "#B0B0B0",
+    "salint": "#F07010",
+    "crepe": "#1E2A40",
+    "the-bun": "#607040",
+    "banino": "#F0C070",
+    "crave": "#E0A0C0",
+    "koffee-rise": "#E0D0C0",
+    "half-million": "#D0B090",
+    "shiba-dental": "#D0C0B0",
+    "g-empire": "#C0A070",
+    "chicken-cheese": "#B07010",
+    "crepe-outdoor": "#1E2A40",
+    "crepe-menus": "#1E2A40",
+    "harrods": "#507040",
+    "la-rosetto": "#A02020",
+    "pizza-pino": "#B03020",
+    "world-cup": "#1B2B45",
+    "gta-iv": "#F5B8CB"
+  },
+  "logoMark": {
+    "al-halawany": [
+      0.573,
+      0.339
+    ],
+    "al-pasha": [
+      1.268,
+      0.411
+    ],
+    "aladawi": [
+      3.132,
+      0.218
+    ],
+    "banino": [
+      1,
+      0.205
+    ],
+    "classic-bakery": [
+      3,
+      0.256
+    ],
+    "click-solutions": [
+      0.732,
+      0.222
+    ],
+    "crave": [
+      5.448,
+      0.447
+    ],
+    "crispo": [
+      1.46,
+      0.366
+    ],
+    "cursor": [
+      4.268,
+      0.318
+    ],
+    "fish-club": [
+      3.877,
+      0.327
+    ],
+    "fo-taste": [
+      0.981,
+      0.293
+    ],
+    "food-corner": [
+      4.213,
+      0.394
+    ],
+    "g-empire": [
+      4.051,
+      0.415
+    ],
+    "half-million": [
+      2.919,
+      0.158
+    ],
+    "harrods-pizza": [
+      2.44,
+      0.282
+    ],
+    "koffee-rise": [
+      0.746,
+      0.409
+    ],
+    "la-rosto": [
+      3.469,
+      0.499
+    ],
+    "mediglow": [
+      1.917,
+      0.215
+    ],
+    "micro-vision": [
+      0.874,
+      0.21
+    ],
+    "oros": [
+      1.975,
+      0.313
+    ],
+    "papa-kufta": [
+      1.951,
+      0.335
+    ],
+    "pizza-pino": [
+      1.524,
+      0.337
+    ],
+    "pura": [
+      4.628,
+      0.59
+    ],
+    "qada": [
+      1.586,
+      0.387
+    ],
+    "sirina-dental": [
+      3.429,
+      0.237
+    ],
+    "smart": [
+      2.107,
+      0.42
+    ],
+    "streak": [
+      1.398,
+      0.296
+    ],
+    "taco": [
+      2.244,
+      0.409
+    ],
+    "tastro": [
+      1.88,
+      0.201
+    ],
+    "the-bun": [
+      1.266,
+      0.229
+    ],
+    "the-crepe-company": [
+      1.177,
+      0.225
+    ],
+    "tokyo-grill": [
+      1.577,
+      0.42
+    ],
+    "toskanini": [
+      0.958,
+      0.509
+    ],
+    "trago": [
+      4.814,
+      0.343
+    ],
+    "ura-sushi": [
+      1.215,
+      0.3
+    ],
+    "wood-b": [
+      2.805,
+      0.548
+    ],
+    "woody-personal": [
+      0.603,
+      0.381
+    ]
+  },
+  "designNotePlaceholder": {
+    "what": "One piece from the social system, shown at its own 4:5 crop.",
+    "feeling": "Warm and direct: the food carries the frame and the type stays out of its way.",
+    "goal": "Stop the scroll in a fast feed and make the offer readable in the first second.",
+    "tags": [
+      "Feed",
+      "4:5",
+      "Social system"
+    ]
+  },
+  "designNotes": {},
+  "sections": [
+    {
+      "id": "branding",
+      "num": "01",
+      "title": "Branding",
+      "script": "identities",
+      "layout": "plates",
+      "blurb": "Marks, palettes and packaging, built from the ground up.",
+      "desc": "Complete branding projects featuring creative concepts, distinctive logo designs, and thoughtfully crafted visual identities that build strong and memorable brands.",
+      "projects": [
+        {
+          "id": "wood-b",
+          "name": "Wood-B : Together",
+          "script": "local brand",
+          "slug": "wood-b",
+          "mark": "wood-b",
+          "sector": "Lifestyle",
+          "intro": "Identity and packaging for Wood-B, a local lifestyle brand: the mark, the type and colours it is set in, and the printed and packaged pieces it appears on.",
+          "scope": "Identity · Packaging",
+          "tools": [
+            "Ai",
+            "Ps"
+          ],
+          "pages": [
+            5
+          ],
+          "logo": "assets/img/clients/wood-b.png",
+          "palette": [
+            "#EFE6D9",
+            "#E3C9B4",
+            "#D2B295",
+            "#B98F6A",
+            "#8C6A4C",
+            "#5C4636"
+          ],
+          "dividers": []
+        },
+        {
+          "id": "woodys",
+          "name": "Woody's",
+          "script": "tech & gaming",
+          "slug": "woodys",
+          "sector": "Tech and gaming retail",
+          "intro": "Identity and product artwork for Woody's, a tech and gaming retailer: the mark, the type and colours, and the artwork that carries it onto product.",
+          "scope": "Identity · Product art",
+          "tools": [
+            "Ai",
+            "Ps"
+          ],
+          "pages": [
+            6
+          ],
+          "logo": "assets/img/woody-personal.png",
+          "palette": [
+            "#17171A",
+            "#2E2E36",
+            "#5A1216",
+            "#8E181D",
+            "#C42027",
+            "#101013"
+          ],
+          "dividers": []
+        },
+        {
+          "id": "elghrabawy",
+          "name": "Elghrabawy",
+          "script": "photography",
+          "slug": "elghrabawy",
+          "sector": "Commercial photography studio",
+          "intro": "Logo and identity for Elghrabawy, a commercial photography studio: the mark, the type and colours, and the pieces it is applied to.",
+          "scope": "Logo · Identity",
+          "tools": [
+            "Ai",
+            "Ps"
+          ],
+          "pages": [
+            7
+          ],
+          "palette": [
+            "#F1F1F1",
+            "#D2D2D2",
+            "#A6A6A6",
+            "#6E6E6E",
+            "#3A3A3A",
+            "#232323"
+          ],
+          "dividers": []
+        },
+        {
+          "id": "salint",
+          "name": "Salint Games",
+          "script": "games",
+          "slug": "salint",
+          "sector": "Games studio",
+          "intro": "Logo and identity for Salint Games, a games studio: the mark, the type and colours, and the pieces it is applied to.",
+          "scope": "Logo · Identity",
+          "tools": [
+            "Ai",
+            "Ps"
+          ],
+          "pages": [
+            8
+          ],
+          "palette": [
+            "#F08020",
+            "#F09A2A",
+            "#B4400F",
+            "#7A1010",
+            "#E3DED6",
+            "#262626"
+          ],
+          "dividers": []
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "num": "02",
+      "title": "Event Visuals",
+      "script": "events",
+      "layout": "event",
+      "unit": "event",
+      "blurb": "Posters, flyers and visuals made to carry the moment.",
+      "desc": "Creative visual experiences inspired by major events, special occasions, and cultural moments, combining distinctive concepts, bold visuals, and engaging storytelling to capture the spirit of every event.",
+      "projects": [
+        {
+          "id": "world-cup",
+          "name": "World Cup",
+          "script": "sports event",
+          "slug": "world-cup",
+          "sector": "Sports event",
+          "scope": "Event system · Visuals",
+          "tools": [
+            "Ai",
+            "Ps"
+          ],
+          "hero": 901,
+          "pages": [
+            901,
+            902,
+            903,
+            904,
+            905,
+            906,
+            907,
+            908,
+            909
+          ],
+          "art": {
+            "901": "assets/art/events/world-cup-hero.svg",
+            "902": "assets/art/events/world-cup-02.svg",
+            "903": "assets/art/events/world-cup-03.svg",
+            "904": "assets/art/events/world-cup-04.svg",
+            "905": "assets/art/events/world-cup-05.svg",
+            "906": "assets/art/events/world-cup-06.svg",
+            "907": "assets/art/events/world-cup-07.svg",
+            "908": "assets/art/events/world-cup-08.svg",
+            "909": "assets/art/events/world-cup-09.svg"
+          },
+          "artM": {
+            "901": "assets/art/events/world-cup-hero-m.svg"
+          },
+          "note": {
+            "what": "A slot in the World Cup set, held at the 4:5 feed crop so the row stays even.",
+            "feeling": "Not written yet; the artwork comes first.",
+            "goal": "Not written yet.",
+            "tags": [
+              "Feed",
+              "4:5",
+              "Event system"
+            ]
+          },
+          "dividers": []
+        },
+        {
+          "id": "gta-iv",
+          "name": "GTA IV",
+          "script": "video game",
+          "slug": "gta-iv",
+          "sector": "Video game",
+          "scope": "Event system · Visuals",
+          "tools": [
+            "Ai",
+            "Ps"
+          ],
+          "hero": 911,
+          "pages": [
+            911,
+            912,
+            913,
+            914,
+            915,
+            916,
+            917,
+            918,
+            919
+          ],
+          "art": {
+            "911": "assets/art/events/gta-iv-hero.svg",
+            "912": "assets/art/events/gta-iv-02.svg",
+            "913": "assets/art/events/gta-iv-03.svg",
+            "914": "assets/art/events/gta-iv-04.svg",
+            "915": "assets/art/events/gta-iv-05.svg",
+            "916": "assets/art/events/gta-iv-06.svg",
+            "917": "assets/art/events/gta-iv-07.svg",
+            "918": "assets/art/events/gta-iv-08.svg",
+            "919": "assets/art/events/gta-iv-09.svg"
+          },
+          "artM": {
+            "911": "assets/art/events/gta-iv-hero-m.svg"
+          },
+          "note": {
+            "what": "A slot in the GTA IV set, held at the 4:5 feed crop so the row stays even.",
+            "feeling": "Not written yet; the artwork comes first.",
+            "goal": "Not written yet.",
+            "tags": [
+              "Feed",
+              "4:5",
+              "Event system"
+            ]
+          },
+          "dividers": []
+        }
+      ]
+    },
+    {
+      "id": "social",
+      "num": "03",
+      "title": "Social Media",
+      "script": "social media",
+      "layout": "grid",
+      "blurb": "Feeds, post systems and templates, client by client.",
+      "desc": "Social media visuals where every design reflects the brand’s personality and communicates its message clearly, creating engaging content that attracts attention and helps brands stand out online.",
+      "groups": [
+        {
+          "label": "Restaurants & cafés",
+          "ids": [
+            "crepe",
+            "the-bun",
+            "banino",
+            "crave",
+            "koffee-rise"
+          ]
+        },
+        {
+          "label": "Local brands",
+          "ids": [
+            "half-million",
+            "wood-b-social"
+          ]
+        },
+        {
+          "label": "Clinics",
+          "ids": [
+            "shiba-dental"
+          ]
+        },
+        {
+          "label": "Agency",
+          "ids": [
+            "g-empire"
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "crepe",
+          "name": "The Crepe Company",
+          "script": "Restaurant",
+          "slug": "crepe",
+          "sector": "Restaurant",
+          "scope": "Social system · Feed",
+          "intro": "The Crepe Company is a proudly Egyptian brand specializing in fresh, fully-loaded crepes packed with endless sauces and rich fillings. From sweet to savory, and even their unique Pizza Crepe, every bite is crafted to impress. With years of experience in the industry, the brand has consistently maintained top quality and unforgettable flavors, setting a high standard in the market.",
+          "tools": [
+            "Ai",
+            "Ps"
+          ],
+          "pages": [
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            113,
+            114,
+            116,
+            117,
+            118
+          ],
+          "campaigns": [
+            {
+              "name": "Opening campaign",
+              "pages": [
+                112,
+                119,
+                121
+              ]
+            },
+            {
+              "name": "Giveaway campaign",
+              "pages": [
+                111,
+                115,
+                120
+              ]
+            }
+          ],
+          "art": {
+            "101": "assets/art/crepe/d01.jpg",
+            "102": "assets/art/crepe/d02.jpg",
+            "103": "assets/art/crepe/d03.jpg",
+            "104": "assets/art/crepe/d04.jpg",
+            "105": "assets/art/crepe/d05.jpg",
+            "106": "assets/art/crepe/d06.jpg",
+            "107": "assets/art/crepe/d07.jpg",
+            "108": "assets/art/crepe/d08.jpg",
+            "109": "assets/art/crepe/d09.jpg",
+            "110": "assets/art/crepe/d10.jpg",
+            "111": "assets/art/crepe/d11.jpg",
+            "112": "assets/art/crepe/d12.jpg",
+            "113": "assets/art/crepe/d13.jpg",
+            "114": "assets/art/crepe/d14.jpg",
+            "115": "assets/art/crepe/d15.jpg",
+            "116": "assets/art/crepe/d16.jpg",
+            "117": "assets/art/crepe/d17.jpg",
+            "118": "assets/art/crepe/d18.jpg",
+            "119": "assets/art/crepe/d19.jpg",
+            "120": "assets/art/crepe/d20.jpg",
+            "121": "assets/art/crepe/d21.jpg"
+          },
+          "logo": "assets/img/clients/the-crepe-company.png",
+          "dividers": []
+        },
+        {
+          "id": "the-bun",
+          "name": "The Bun",
+          "script": "Restaurant",
+          "slug": "the-bun",
+          "sector": "Restaurant",
+          "scope": "Social system · Feed",
+          "intro": "The Crepe Company is a proudly Egyptian brand specializing in fresh, fully-loaded crepes packed with endless sauces and rich fillings. From sweet to savory, and even their unique Pizza Crepe, every bite is crafted to impress. With years of experience in the industry, the brand has consistently maintained top quality and unforgettable flavors, setting a high standard in the market.",
+          "tools": [
+            "Ai",
+            "Ps"
+          ],
+          "pages": [
+            15,
+            16,
+            17,
+            18
+          ],
+          "logo": "assets/img/clients/the-bun.png",
+          "dividers": []
+        },
+        {
+          "id": "banino",
+          "name": "Banino",
+          "script": "Restaurant",
+          "slug": "banino",
+          "sector": "Food brand",
+          "scope": "Social system · Feed",
+          "intro": "The Crepe Company is a proudly Egyptian brand specializing in fresh, fully-loaded crepes packed with endless sauces and rich fillings. From sweet to savory, and even their unique Pizza Crepe, every bite is crafted to impress. With years of experience in the industry, the brand has consistently maintained top quality and unforgettable flavors, setting a high standard in the market.",
+          "tools": [
+            "Ai",
+            "Ps"
+          ],
+          "pages": [
+            19,
+            20,
+            21
+          ],
+          "logo": "assets/img/clients/banino.png",
+          "dividers": []
+        },
+        {
+          "id": "crave",
+          "name": "Crave",
+          "script": "Café",
+          "slug": "crave",
+          "sector": "Café",
+          "scope": "Social system · Feed",
+          "intro": "The Crepe Company is a proudly Egyptian brand specializing in fresh, fully-loaded crepes packed with endless sauces and rich fillings. From sweet to savory, and even their unique Pizza Crepe, every bite is crafted to impress. With years of experience in the industry, the brand has consistently maintained top quality and unforgettable flavors, setting a high standard in the market.",
+          "tools": [
+            "Ai",
+            "Ps"
+          ],
+          "pages": [
+            22,
+            23
+          ],
+          "logo": "assets/img/clients/crave.png",
+          "dividers": []
+        },
+        {
+          "id": "koffee-rise",
+          "name": "Koffee Rise",
+          "script": "café",
+          "slug": "koffee-rise",
+          "sector": "Café",
+          "scope": "Social system · Feed",
+          "intro": "The Crepe Company is a proudly Egyptian brand specializing in fresh, fully-loaded crepes packed with endless sauces and rich fillings. From sweet to savory, and even their unique Pizza Crepe, every bite is crafted to impress. With years of experience in the industry, the brand has consistently maintained top quality and unforgettable flavors, setting a high standard in the market.",
+          "tools": [
+            "Ai",
+            "Ps"
+          ],
+          "pages": [
+            24
+          ],
+          "logo": "assets/img/clients/koffee-rise.png",
+          "dividers": []
+        },
+        {
+          "id": "half-million",
+          "name": "Half Million",
+          "script": "Perfume, local brand",
+          "slug": "half-million",
+          "sector": "Perfume",
+          "scope": "Social system · Feed",
+          "intro": "The Crepe Company is a proudly Egyptian brand specializing in fresh, fully-loaded crepes packed with endless sauces and rich fillings. From sweet to savory, and even their unique Pizza Crepe, every bite is crafted to impress. With years of experience in the industry, the brand has consistently maintained top quality and unforgettable flavors, setting a high standard in the market.",
+          "tools": [
+            "Ai",
+            "Ps"
+          ],
+          "pages": [
+            25,
+            26,
+            27
+          ],
+          "logo": "assets/img/clients/half-million.png",
+          "dividers": []
+        },
+        {
+          "id": "shiba-dental",
+          "name": "Sirina Dental",
+          "script": "clinic",
+          "slug": "shiba-dental",
+          "sector": "Dental clinic",
+          "scope": "Social system · Feed",
+          "intro": "The Crepe Company is a proudly Egyptian brand specializing in fresh, fully-loaded crepes packed with endless sauces and rich fillings. From sweet to savory, and even their unique Pizza Crepe, every bite is crafted to impress. With years of experience in the industry, the brand has consistently maintained top quality and unforgettable flavors, setting a high standard in the market.",
+          "tools": [
+            "Ai",
+            "Ps"
+          ],
+          "pages": [
+            28
+          ],
+          "logo": "assets/img/clients/sirina-dental.png",
+          "dividers": []
+        },
+        {
+          "id": "g-empire",
+          "name": "G-Empire Business Solutions",
+          "script": "Marketing agency",
+          "slug": "g-empire",
+          "sector": "Agency",
+          "scope": "Social system · Feed",
+          "intro": "The Crepe Company is a proudly Egyptian brand specializing in fresh, fully-loaded crepes packed with endless sauces and rich fillings. From sweet to savory, and even their unique Pizza Crepe, every bite is crafted to impress. With years of experience in the industry, the brand has consistently maintained top quality and unforgettable flavors, setting a high standard in the market.",
+          "tools": [
+            "Ai",
+            "Ps"
+          ],
+          "pages": [
+            31
+          ],
+          "logo": "assets/img/clients/g-empire.png",
+          "dividers": []
+        },
+        {
+          "id": "wood-b-social",
+          "name": "Wood-B : Together",
+          "script": "Local brand",
+          "slug": "wood-b",
+          "sector": "Lifestyle",
+          "scope": "Social system · Feed",
+          "intro": "The Crepe Company is a proudly Egyptian brand specializing in fresh, fully-loaded crepes packed with endless sauces and rich fillings. From sweet to savory, and even their unique Pizza Crepe, every bite is crafted to impress. With years of experience in the industry, the brand has consistently maintained top quality and unforgettable flavors, setting a high standard in the market.",
+          "tools": [
+            "Ai",
+            "Ps"
+          ],
+          "pages": [
+            29,
+            30
+          ],
+          "logo": "assets/img/clients/wood-b.png",
+          "dividers": []
+        }
+      ]
+    },
+    {
+      "id": "outdoors",
+      "num": "04",
+      "title": "Outdoors",
+      "script": "on the street",
+      "layout": "plates",
+      "blurb": "Work made for the street, the branch and the launch.",
+      "desc": "Professional outdoor advertising designs created to capture attention instantly, using bold visuals and clear ideas that draw the viewer’s eye and deliver the message effectively in public spaces.",
+      "projects": [
+        {
+          "id": "chicken-cheese",
+          "name": "Chicken & Cheese",
+          "script": "outdoor",
+          "slug": "ev-chicken",
+          "sector": "Restaurant",
+          "scope": "Outdoor · Poster",
+          "intro": "The Crepe Company is a proudly Egyptian brand specializing in fresh, fully-loaded crepes packed with endless sauces and rich fillings. From sweet to savory, and even their unique Pizza Crepe, every bite is crafted to impress. With years of experience in the industry, the brand has consistently maintained top quality and unforgettable flavors, setting a high standard in the market.",
+          "tools": [
+            "Ai",
+            "Ps"
+          ],
+          "pages": [
+            32
+          ],
+          "dividers": []
+        },
+        {
+          "id": "crepe-outdoor",
+          "name": "The Crepe Company",
+          "script": "shop front",
+          "slug": "crepe",
+          "sector": "Restaurant",
+          "scope": "Outdoor · Signage",
+          "intro": "The Crepe Company is a proudly Egyptian brand specializing in fresh, fully-loaded crepes packed with endless sauces and rich fillings. From sweet to savory, and even their unique Pizza Crepe, every bite is crafted to impress. With years of experience in the industry, the brand has consistently maintained top quality and unforgettable flavors, setting a high standard in the market.",
+          "tools": [
+            "Ai",
+            "Ps"
+          ],
+          "pages": [
+            34
+          ],
+          "logo": "assets/img/clients/the-crepe-company.png",
+          "dividers": []
+        }
+      ]
+    },
+    {
+      "id": "menus",
+      "num": "05",
+      "title": "Menus",
+      "script": "print & digital",
+      "layout": "plates",
+      "blurb": "Menus laid out to be read fast, in print and on the phone.",
+      "desc": "Menu designs where each piece reflects the brand’s identity with its own unique spirit, featuring creative concepts and diverse styles that bring variety and character to every menu.",
+      "projects": [
+        {
+          "id": "crepe-menus",
+          "name": "The Crepe Company",
+          "script": "menus",
+          "slug": "crepe",
+          "sector": "Restaurant",
+          "scope": "Menu · Print",
+          "intro": "The Crepe Company is a proudly Egyptian brand specializing in fresh, fully-loaded crepes packed with endless sauces and rich fillings. From sweet to savory, and even their unique Pizza Crepe, every bite is crafted to impress. With years of experience in the industry, the brand has consistently maintained top quality and unforgettable flavors, setting a high standard in the market.",
+          "tools": [
+            "Ai",
+            "Ps"
+          ],
+          "pages": [
+            33
+          ],
+          "logo": "assets/img/clients/the-crepe-company.png",
+          "dividers": []
+        },
+        {
+          "id": "harrods",
+          "name": "Harrods Pizza",
+          "script": "menus",
+          "slug": "harrods",
+          "sector": "Restaurant",
+          "scope": "Menu · Print",
+          "intro": "The Crepe Company is a proudly Egyptian brand specializing in fresh, fully-loaded crepes packed with endless sauces and rich fillings. From sweet to savory, and even their unique Pizza Crepe, every bite is crafted to impress. With years of experience in the industry, the brand has consistently maintained top quality and unforgettable flavors, setting a high standard in the market.",
+          "tools": [
+            "Ai",
+            "Ps"
+          ],
+          "pages": [
+            35
+          ],
+          "logo": "assets/img/clients/harrods-pizza.png",
+          "dividers": []
+        },
+        {
+          "id": "la-rosetto",
+          "name": "La Rosto",
+          "script": "menus",
+          "slug": "la-rosto",
+          "sector": "Restaurant",
+          "scope": "Menu · Print",
+          "intro": "The Crepe Company is a proudly Egyptian brand specializing in fresh, fully-loaded crepes packed with endless sauces and rich fillings. From sweet to savory, and even their unique Pizza Crepe, every bite is crafted to impress. With years of experience in the industry, the brand has consistently maintained top quality and unforgettable flavors, setting a high standard in the market.",
+          "tools": [
+            "Ai",
+            "Ps"
+          ],
+          "pages": [
+            36
+          ],
+          "logo": "assets/img/clients/la-rosto.png",
+          "dividers": []
+        },
+        {
+          "id": "pizza-pino",
+          "name": "Pizza Pino",
+          "script": "menus",
+          "slug": "pizza-pino",
+          "sector": "Restaurant",
+          "scope": "Menu · Print",
+          "intro": "The Crepe Company is a proudly Egyptian brand specializing in fresh, fully-loaded crepes packed with endless sauces and rich fillings. From sweet to savory, and even their unique Pizza Crepe, every bite is crafted to impress. With years of experience in the industry, the brand has consistently maintained top quality and unforgettable flavors, setting a high standard in the market.",
+          "tools": [
+            "Ai",
+            "Ps"
+          ],
+          "pages": [
+            37
+          ],
+          "logo": "assets/img/clients/pizza-pino.png",
+          "dividers": []
+        }
+      ]
+    }
+  ]
+};

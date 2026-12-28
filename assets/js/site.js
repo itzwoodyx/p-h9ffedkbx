@@ -29,44 +29,7 @@ const srcOf = (p, n) => (p.art && p.art[String(n)]) ? p.art[String(n)] : plate(n
    same optical height and the long wordmarks stop sprawling. Both numbers are
    measured from the files themselves, the aspect of the ink box and the ink as
    a share of it, so a new logo only needs its row here. */
-const LOGO_MARK = {
-  'al-halawany': [0.573, 0.339],
-  'al-pasha': [1.268, 0.411],
-  'aladawi': [3.132, 0.218],
-  'banino': [1.000, 0.205],
-  'classic-bakery': [3.000, 0.256],
-  'click-solutions': [0.732, 0.222],
-  'crave': [5.448, 0.447],
-  'crispo': [1.460, 0.366],
-  'cursor': [4.268, 0.318],
-  'fish-club': [3.877, 0.327],
-  'fo-taste': [0.981, 0.293],
-  'food-corner': [4.213, 0.394],
-  'g-empire': [4.051, 0.415],
-  'half-million': [2.919, 0.158],
-  'harrods-pizza': [2.440, 0.282],
-  'koffee-rise': [0.746, 0.409],
-  'la-rosto': [3.469, 0.499],
-  'mediglow': [1.917, 0.215],
-  'micro-vision': [0.874, 0.210],
-  'oros': [1.975, 0.313],
-  'papa-kufta': [1.951, 0.335],
-  'pizza-pino': [1.524, 0.337],
-  'pura': [4.628, 0.590],
-  'qada': [1.586, 0.387],
-  'sirina-dental': [3.429, 0.237],
-  'smart': [2.107, 0.420],
-  'streak': [1.398, 0.296],
-  'taco': [2.244, 0.409],
-  'tastro': [1.880, 0.201],
-  'the-bun': [1.266, 0.229],
-  'the-crepe-company': [1.177, 0.225],
-  'tokyo-grill': [1.577, 0.420],
-  'toskanini': [0.958, 0.509],
-  'trago': [4.814, 0.343],
-  'ura-sushi': [1.215, 0.300],
-  'wood-b': [2.805, 0.548],
-};
+const LOGO_MARK = SITE.logoMark;
 const markOf = p => LOGO_MARK[(p.logo || '').split('/').pop().replace('.png', '')] || [1, 0.3];
 const logoAr = p => markOf(p)[0];
 /* the size whose ink box carries `ink` pixels of ink, then scaled down as a
@@ -89,54 +52,20 @@ const logoSize2 = (p, ink, maxW, maxH, mInk, mMaxW, mMaxH) => {
   return `--w:${w.toFixed(1)}px;--h:${h.toFixed(1)}px;--mw:${mw.toFixed(1)}px;--mh:${mh.toFixed(1)}px`;
 };
 
-/* The Crepe Company: the four presentation boards cut apart into the 21
-   designs they held, so each tile is one design and nothing is cropped. */
-const CREPE_SHOTS = Array.from({ length: 21 }, (_, i) => `assets/art/crepe/d${String(i + 1).padStart(2, '0')}.jpg`);
-const CREPE_PAGES = CREPE_SHOTS.map((_, i) => 101 + i);
-const CREPE_ART = Object.fromEntries(CREPE_PAGES.map((n, i) => [n, CREPE_SHOTS[i]]));
+/* each project's artwork paths live in the content file */
 
-/* The client intro under the name. Hassan sends each client's own copy later, so the
-   space is real: a project's `intro` string is the one place that text drops in, and
-   nothing else has to change when it does. The Crepe paragraph belongs to Crepe, so
-   only Crepe's own pages carry it; every other project carries a neutral line that
-   says what the project is and what was designed, and claims nothing beyond that. */
-const INTRO_PLACEHOLDER = "The Crepe Company is a proudly Egyptian brand specializing in fresh, fully-loaded crepes packed with endless sauces and rich fillings. From sweet to savory, and even their unique Pizza Crepe, every bite is crafted to impress. With years of experience in the industry, the brand has consistently maintained top quality and unforgettable flavors, setting a high standard in the market.";
+/* project intros live on the project itself, in the content file */
 
-const BRAND_INTRO = {
-  'wood-b': "Identity and packaging for Wood-B, a local lifestyle brand: the mark, the type and colours it is set in, and the printed and packaged pieces it appears on.",
-  'woodys': "Identity and product artwork for Woody's, a tech and gaming retailer: the mark, the type and colours, and the artwork that carries it onto product.",
-  'elghrabawy': "Logo and identity for Elghrabawy, a commercial photography studio: the mark, the type and colours, and the pieces it is applied to.",
-  'salint': "Logo and identity for Salint Games, a games studio: the mark, the type and colours, and the pieces it is applied to."
-};
+
 
 /* Per-design copy for the viewer panel. Every design is keyed "<client id>/<plate
    number>"; anything without an entry falls back to the placeholder, so filling
    one in is a single object and no markup changes. The placeholder is here so
    the panel has real shape until Hassan sends each design's own words. */
-const DESIGN_NOTE_PLACEHOLDER = {
-  what: 'One piece from the social system, shown at its own 4:5 crop.',
-  feeling: 'Warm and direct: the food carries the frame and the type stays out of its way.',
-  goal: 'Stop the scroll in a fast feed and make the offer readable in the first second.',
-  tags: ['Feed', '4:5', 'Social system']
-};
-const DESIGN_NOTES = {
-  /* 'crepe/105': { what: '...', feeling: '...', goal: '...', tags: ['...'] }, */
-};
+const DESIGN_NOTE_PLACEHOLDER = SITE.designNotePlaceholder;
+const DESIGN_NOTES = SITE.designNotes;
 /* A set that is still empty says so, rather than borrowing the social wording:
    the panel keeps its three rows, and what it says is that the slot is a slot. */
-/* the note a slot carries until real work and real copy arrive. It is written
-   once and takes the event's name, so a second event does not inherit the
-   first one's wording. */
-const eventSlotNote = name => ({
-  what: `A slot in the ${name} set, held at the 4:5 feed crop so the row stays even.`,
-  feeling: 'Not written yet; the artwork comes first.',
-  goal: 'Not written yet.',
-  /* the same three chips a social design carries, read off the same panel: a
-     design in an event set is a feed piece at 4:5, made for the event system.
-     They sit in the design's own note record, so one slot can carry its own set
-     through DESIGN_NOTES without touching the rest. */
-  tags: ['Feed', '4:5', 'Event system']
-});
 const designNote = (proj, n) => DESIGN_NOTES[proj.id + '/' + n] || proj.note || DESIGN_NOTE_PLACEHOLDER;
 
 /* Branding pages are set on a twelve-column board rather than a stack of
@@ -161,221 +90,25 @@ const BRAND_SLOTS = [
   { k: 'final',  label: 'Final',          c1: 1,  c2: 13, m1: 1, m2: 7, r: 5, ar: 7.37, t: 1 }
 ];
 
-const SECTIONS = [
-  {
-    id: 'branding', num: '01', title: 'Branding', script: 'identities', layout: 'plates',
-    blurb: 'Marks, palettes and packaging, built from the ground up.',
-    desc: `Complete branding projects featuring creative concepts, distinctive logo designs, and thoughtfully crafted visual identities that build strong and memorable brands.`,
-    projects: [
-      { id: 'wood-b', name: 'Wood-B : Together', script: 'local brand', slug: 'wood-b', mark: 'wood-b',
-        sector: 'Lifestyle',
-        intro: BRAND_INTRO['wood-b'],
-        scope: 'Identity · Packaging', tools: ['Ai', 'Ps'], pages: [5],
-        logo: 'assets/img/clients/wood-b.png',
-        /* the project's own colours, read off its identity sheet: cream, beige,
-           tan, warm brown. A block without artwork yet takes one of these, so
-           the board already looks like this client before a single image lands.
-           When a real piece arrives it is added as `brand: { slotKey: {src} }`
-           and that block becomes the image instead of the colour field. */
-        palette: ['#EFE6D9', '#E3C9B4', '#D2B295', '#B98F6A', '#8C6A4C', '#5C4636'] },
-      { id: 'woodys', name: "Woody's", script: 'tech & gaming', slug: 'woodys',
-        sector: 'Tech and gaming retail',
-        intro: BRAND_INTRO['woodys'],
-        scope: 'Identity · Product art', tools: ['Ai', 'Ps'], pages: [6],
-        logo: 'assets/img/woody-personal.png',
-        palette: ['#17171A', '#2E2E36', '#5A1216', '#8E181D', '#C42027', '#101013'] },
-      { id: 'elghrabawy', name: 'Elghrabawy', script: 'photography', slug: 'elghrabawy',
-        sector: 'Commercial photography studio',
-        intro: BRAND_INTRO['elghrabawy'],
-        scope: 'Logo · Identity', tools: ['Ai', 'Ps'], pages: [7],
-        palette: ['#F1F1F1', '#D2D2D2', '#A6A6A6', '#6E6E6E', '#3A3A3A', '#232323'] },
-      { id: 'salint', name: 'Salint Games', script: 'games', slug: 'salint',
-        sector: 'Games studio',
-        intro: BRAND_INTRO['salint'],
-        scope: 'Logo · Identity', tools: ['Ai', 'Ps'], pages: [8],
-        palette: ['#F08020', '#F09A2A', '#B4400F', '#7A1010', '#E3DED6', '#262626'] }
-    ]
-  },
-  {
-    /* The section is grouped by event, not by client: one event is one project,
-       however many names appear inside it. `unit` is what makes the wording
-       follow, so a section of events never calls them clients. */
-    id: 'events', num: '02', title: 'Event Visuals', script: 'events', layout: 'event',
-    unit: 'event',
-    blurb: 'Posters, flyers and visuals made to carry the moment.',
-    desc: `Creative visual experiences inspired by major events, special occasions, and cultural moments, combining distinctive concepts, bold visuals, and engaging storytelling to capture the spirit of every event.`,
-    projects: [
-      { id: 'world-cup', name: 'World Cup', script: 'sports event', slug: 'world-cup',
-        sector: 'Sports event', scope: 'Event system · Visuals',
-        tools: ['Ai', 'Ps'],
-        /* the key visual is design 01 of the set: the wide rectangle on the
-           event page is that design, so it hovers and opens like every tile
-           under it. `art` maps each design number to its own file, which is
-           where the real artwork will land; the slots below are neutral, they
-           claim nothing and they are not a mock-up of anyone's work. */
-        hero: 901,
-        pages: [901, 902, 903, 904, 905, 906, 907, 908, 909],
-        art: {
-          /* the whole set is still to come, so every slot is the same purple
-             placeholder as the band above it: the page reads as one empty set
-             rather than a mix of real work and holes. */
-          901: 'assets/art/events/world-cup-hero.svg',
-          902: 'assets/art/events/world-cup-02.svg',
-          903: 'assets/art/events/world-cup-03.svg',
-          904: 'assets/art/events/world-cup-04.svg',
-          905: 'assets/art/events/world-cup-05.svg',
-          906: 'assets/art/events/world-cup-06.svg',
-          907: 'assets/art/events/world-cup-07.svg',
-          908: 'assets/art/events/world-cup-08.svg',
-          909: 'assets/art/events/world-cup-09.svg'
-        },
-        /* the key visual is a band, not a 4:5 plate, so it carries a second cut
-           at 2:1 for phones. The frame there follows the artwork's own ratio;
-           one 7:2 file inside a 2:1 frame is what left dark bars above and
-           below the band. */
-        artM: { 901: 'assets/art/events/world-cup-hero-m.svg' },
-        note: eventSlotNote('World Cup') },
-      { id: 'gta-iv', name: 'GTA IV', script: 'video game', slug: 'gta-iv',
-        sector: 'Video game', scope: 'Event system · Visuals',
-        tools: ['Ai', 'Ps'],
-        /* the second event, built on the same shape as the first: a 7:2 key
-           visual as design 01, eight designs under it in rows of four, and the
-           same purple placeholder in every slot until the real work lands. */
-        hero: 911,
-        pages: [911, 912, 913, 914, 915, 916, 917, 918, 919],
-        art: {
-          911: 'assets/art/events/gta-iv-hero.svg',
-          912: 'assets/art/events/gta-iv-02.svg',
-          913: 'assets/art/events/gta-iv-03.svg',
-          914: 'assets/art/events/gta-iv-04.svg',
-          915: 'assets/art/events/gta-iv-05.svg',
-          916: 'assets/art/events/gta-iv-06.svg',
-          917: 'assets/art/events/gta-iv-07.svg',
-          918: 'assets/art/events/gta-iv-08.svg',
-          919: 'assets/art/events/gta-iv-09.svg'
-        },
-        artM: { 911: 'assets/art/events/gta-iv-hero-m.svg' },
-        note: eventSlotNote('GTA IV') }
-    ]
-  },
-  {
-    id: 'social', num: '03', title: 'Social Media', script: 'social media', layout: 'grid',
-    blurb: 'Feeds, post systems and templates, client by client.',
-    desc: `Social media visuals where every design reflects the brand’s personality and communicates its message clearly, creating engaging content that attracts attention and helps brands stand out online.`,
-    /* the client list reads as one page but groups by what each client is, the
-       same way a project page groups its campaigns: a label row, then the rows.
-       The order here is the order on the page; the numbering runs straight
-       through every group rather than restarting. */
-    groups: [
-      { label: 'Restaurants & cafés', ids: ['crepe', 'the-bun', 'banino', 'crave', 'koffee-rise'] },
-      { label: 'Local brands', ids: ['half-million', 'wood-b-social'] },
-      { label: 'Clinics', ids: ['shiba-dental'] },
-      { label: 'Agency', ids: ['g-empire'] }
-    ],
-    projects: [
-      /* The 21 carved designs, split by what the artwork actually is: the
-         soft opening, the seven new branches and the Faisal opening are one
-         campaign; the three "free wrap" giveaway posts are another; everything
-         else runs in the feed. */
-      { id: 'crepe', name: 'The Crepe Company', script: 'Restaurant', slug: 'crepe',
-        sector: 'Restaurant', scope: 'Social system · Feed',
-        intro: INTRO_PLACEHOLDER,
-        tools: ['Ai', 'Ps'],
-        pages: [101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 113, 114, 116, 117, 118],
-        campaigns: [
-          { name: 'Opening campaign', pages: [112, 119, 121] },
-          { name: 'Giveaway campaign', pages: [111, 115, 120] }
-        ],
-        art: CREPE_ART,
-        logo: 'assets/img/clients/the-crepe-company.png' },
-      { id: 'the-bun', name: 'The Bun', script: 'Restaurant', slug: 'the-bun',
-        sector: 'Restaurant', scope: 'Social system · Feed',
-        intro: INTRO_PLACEHOLDER,
-        tools: ['Ai', 'Ps'], pages: [15, 16, 17, 18],
-        logo: 'assets/img/clients/the-bun.png' },
-      { id: 'banino', name: 'Banino', script: 'Restaurant', slug: 'banino',
-        sector: 'Food brand', scope: 'Social system · Feed',
-        intro: INTRO_PLACEHOLDER,
-        tools: ['Ai', 'Ps'], pages: [19, 20, 21],
-        logo: 'assets/img/clients/banino.png' },
-      { id: 'crave', name: 'Crave', script: 'Café', slug: 'crave',
-        sector: 'Café', scope: 'Social system · Feed',
-        intro: INTRO_PLACEHOLDER,
-        tools: ['Ai', 'Ps'], pages: [22, 23],
-        logo: 'assets/img/clients/crave.png' },
-      { id: 'koffee-rise', name: 'Koffee Rise', script: 'café', slug: 'koffee-rise',
-        sector: 'Café', scope: 'Social system · Feed',
-        intro: INTRO_PLACEHOLDER,
-        tools: ['Ai', 'Ps'], pages: [24],
-        logo: 'assets/img/clients/koffee-rise.png' },
-      { id: 'half-million', name: 'Half Million', script: 'Perfume, local brand', slug: 'half-million',
-        sector: 'Perfume', scope: 'Social system · Feed',
-        intro: INTRO_PLACEHOLDER,
-        tools: ['Ai', 'Ps'], pages: [25, 26, 27],
-        logo: 'assets/img/clients/half-million.png' },
-      { id: 'shiba-dental', name: 'Sirina Dental', script: 'clinic', slug: 'shiba-dental',
-        sector: 'Dental clinic', scope: 'Social system · Feed',
-        intro: INTRO_PLACEHOLDER,
-        tools: ['Ai', 'Ps'], pages: [28],
-        logo: 'assets/img/clients/sirina-dental.png' },
-      { id: 'g-empire', name: 'G-Empire Business Solutions', script: 'Marketing agency', slug: 'g-empire',
-        sector: 'Agency', scope: 'Social system · Feed',
-        intro: INTRO_PLACEHOLDER,
-        tools: ['Ai', 'Ps'], pages: [31],
-        logo: 'assets/img/clients/g-empire.png' },
-      { id: 'wood-b-social', name: 'Wood-B : Together', script: 'Local brand', slug: 'wood-b',
-        sector: 'Lifestyle', scope: 'Social system · Feed',
-        intro: INTRO_PLACEHOLDER,
-        tools: ['Ai', 'Ps'], pages: [29, 30],
-        logo: 'assets/img/clients/wood-b.png' }
-      /* 2 World sat here; the World Cup set belongs under Event Visuals, so it
-         is not part of this section's client list */
-    ]
-  },
-  {
-    id: 'outdoors', num: '04', title: 'Outdoors', script: 'on the street', layout: 'plates',
-    blurb: 'Work made for the street, the branch and the launch.',
-    desc: `Professional outdoor advertising designs created to capture attention instantly, using bold visuals and clear ideas that draw the viewer’s eye and deliver the message effectively in public spaces.`,
-    projects: [
-      { id: 'chicken-cheese', name: 'Chicken & Cheese', script: 'outdoor', slug: 'ev-chicken',
-        sector: 'Restaurant', scope: 'Outdoor · Poster',
-        intro: INTRO_PLACEHOLDER,
-        tools: ['Ai', 'Ps'], pages: [32] },
-      { id: 'crepe-outdoor', name: 'The Crepe Company', script: 'shop front', slug: 'crepe',
-        sector: 'Restaurant', scope: 'Outdoor · Signage',
-        intro: INTRO_PLACEHOLDER,
-        tools: ['Ai', 'Ps'], pages: [34],
-        logo: 'assets/img/clients/the-crepe-company.png' }
-    ]
-  },
-  {
-    id: 'menus', num: '05', title: 'Menus', script: 'print & digital', layout: 'plates',
-    blurb: 'Menus laid out to be read fast, in print and on the phone.',
-    desc: `Menu designs where each piece reflects the brand’s identity with its own unique spirit, featuring creative concepts and diverse styles that bring variety and character to every menu.`,
-    projects: [
-      { id: 'crepe-menus', name: 'The Crepe Company', script: 'menus', slug: 'crepe',
-        sector: 'Restaurant', scope: 'Menu · Print',
-        intro: INTRO_PLACEHOLDER,
-        tools: ['Ai', 'Ps'], pages: [33],
-        logo: 'assets/img/clients/the-crepe-company.png' },
-      { id: 'harrods', name: 'Harrods Pizza', script: 'menus', slug: 'harrods',
-        sector: 'Restaurant', scope: 'Menu · Print',
-        intro: INTRO_PLACEHOLDER,
-        tools: ['Ai', 'Ps'], pages: [35],
-        logo: 'assets/img/clients/harrods-pizza.png' },
-      { id: 'la-rosetto', name: 'La Rosto', script: 'menus', slug: 'la-rosto',
-        sector: 'Restaurant', scope: 'Menu · Print',
-        intro: INTRO_PLACEHOLDER,
-        tools: ['Ai', 'Ps'], pages: [36],
-        logo: 'assets/img/clients/la-rosto.png' },
-      { id: 'pizza-pino', name: 'Pizza Pino', script: 'menus', slug: 'pizza-pino',
-        sector: 'Restaurant', scope: 'Menu · Print',
-        intro: INTRO_PLACEHOLDER,
-        tools: ['Ai', 'Ps'], pages: [37],
-        logo: 'assets/img/clients/pizza-pino.png' }
-    ]
+/* Content lives in assets/data/content.js and is edited by /admin. */
+const SECTIONS = SITE.sections;
+/* short handles for the copy the content file carries */
+const L = SITE.labels, HOME = SITE.home, CV = SITE.cv, CONTACT = SITE.contact;
+
+/* the head and the footer are content too, so they come from the content file
+   rather than from index.html: the file's own values stay as the no-script
+   fallback and are replaced the moment this runs */
+document.title = SITE.meta.title;
+{
+  const md = document.querySelector('meta[name="description"]');
+  if (md) md.setAttribute('content', SITE.meta.description);
+  const f = document.querySelectorAll('footer.foot span');
+  if (f.length === 3) {
+    f[0].textContent = SITE.footer.name;
+    f[1].textContent = SITE.footer.role;
+    f[2].innerHTML = SITE.footer.rights;
   }
-];
+}
 
 /* the discipline row under the summary: the site's own sections, in the nav's
    order, so it can never drift from them again. Event Visuals is held back
@@ -389,44 +122,7 @@ const findProj = (secId, pid) => {
   return s ? { sec: s, proj: s.projects.find(p => p.id === pid) } : {};
 };
 
-const CLIENT_LOGOS = [
-  ['wood-b', 'Wood-B', 230, 82, 0.801],
-  ['the-crepe-company', 'The Crepe Company', 186, 158, 1.202],
-  ['the-bun', 'The Bun', 200, 158, 1.202],
-  ['banino', 'Banino', 158, 158, 1.202],
-  ['crave', 'Crave', 158, 51, 0.694],
-  ['koffee-rise', 'Koffee Rise', 97, 130, 1.229],
-  ['half-million', 'Half Million', 216, 74, 1.015],
-  ['g-empire', 'G-Empire Business Solutions', 239, 59, 0.775],
-  ['harrods-pizza', 'Harrods Pizza', 183, 76, 1.068],
-  ['la-rosto', 'La Rosto', 222, 64, 0.693],
-  ['pizza-pino', 'Pizza Pino', 157, 103, 1.202],
-  ['al-halawany', 'Al Halawany', 94, 164, 1.202],
-  ['al-pasha', 'Al Pasha', 194, 153, 1.202],
-  ['aladawi', 'Aladawi', 213, 68, 1.042],
-  ['click-solutions', 'Click Solutions', 120, 164, 1.202],
-  ['classic-bakery', 'Classic Bakery', 228, 76, 1.015],
-  ['crispo', 'Crispo', 181, 124, 1.202],
-  ['cursor', 'Cursor', 239, 56, 0.789],
-  ['fish-club', 'Fish Club', 222, 57, 0.834],
-  ['fo-taste', 'FO Taste', 152, 154, 1.255],
-  ['food-corner', 'Food Corner', 198, 47, 0.72],
-  ['mediglow', 'MediGlow', 184, 96, 1.202],
-  ['micro-vision', 'Micro Vision', 118, 135, 1.202],
-  ['oros', 'ORO\'S', 158, 80, 1.202],
-  ['papa-kufta', 'Papa Kufta', 158, 81, 1.153],
-  ['pura', 'Pura', 199, 43, 0.668],
-  ['qada', 'Qada', 138, 87, 1.159],
-  ['sirina-dental', 'Sirina Dental', 192, 56, 1.175],
-  ['smart', 'Smart', 158, 75, 1.068],
-  ['streak', 'Streak', 158, 113, 1.202],
-  ['taco', 'Taco', 193, 86, 0.948],
-  ['tastro', 'Tastro', 141, 75, 1.095],
-  ['tokyo-grill', 'Tokyo Grill', 205, 130, 1.127],
-  ['toskanini', 'Toskanini', 114, 119, 1.202],
-  ['trago', 'Trago', 207, 43, 0.641],
-  ['ura-sushi', 'Ura Sushi', 158, 130, 1.202]
-];
+const CLIENT_LOGOS = SITE.clientLogos;
 
 /* ---------------- helpers ---------------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -480,22 +176,50 @@ function closeSection(cls) {
   return `
   <section class="close ${cls || ''}" id="contact">
     <div class="wrap close-inner rv-stagger">
-      <p class="close-lead">Design that moves business.</p>
-      <div class="close-items">
-        <a class="citem" href="tel:+201206988079">${ICON_PHONE}+20 120 698 8079</a>
-        <a class="citem" href="mailto:hassan7772300@gmail.com">${ICON_MAIL}hassan7772300@gmail.com</a>
-        <span class="citem">${ICON_PIN}Egypt</span>
+      <p class="close-lead">${esc(CONTACT.lead)}</p>
+      <div class="close-items">${CONTACT.items.map(it => it.kind === 'pin'
+          ? `\n        <span class="citem">${ICON_PIN}${esc(it.text)}</span>`
+          : `\n        <a class="citem" href="${esc(it.href)}">${it.kind === 'phone' ? ICON_PHONE : ICON_MAIL}${esc(it.text)}</a>`).join('')}
       </div>
-      <div class="close-icons">
-        <a class="cicon" href="https://wa.me/201206988079" target="_blank" rel="noopener" aria-label="WhatsApp">${ICON_WA}</a>
-        <a class="cicon" href="https://www.instagram.com/itzwo_ody" target="_blank" rel="noopener" aria-label="Instagram">${ICON_IG}</a>
-        <a class="cicon" href="https://www.behance.net/itzwo_ody" target="_blank" rel="noopener" aria-label="Behance"><span class="be">Bē</span></a>
+      <div class="close-icons">${CONTACT.socials.map(s => `\n        <a class="cicon" href="${esc(s.href)}" target="_blank" rel="noopener" aria-label="${esc(s.label)}">${s.kind === 'wa' ? ICON_WA : s.kind === 'ig' ? ICON_IG : '<span class="be">Bē</span>'}</a>`).join('')}
       </div>
     </div>
   </section>`;
 }
 
 /* ---------------- home ---------------- */
+/* ---------------- the home screen's two pictures ---------------- */
+/* Both are content: a new hero or a new character is a path change in the
+   dashboard, not an edit to this file. The values below are what the page used
+   before they became fields, so an empty content file still renders the same
+   page. */
+const HERO_FALLBACK = {
+  src: 'assets/img/hero-moon-1600.jpg',
+  jpg: ['assets/img/hero-moon-1200.jpg', 'assets/img/hero-moon-1600.jpg', 'assets/img/hero-moon-2800.jpg'],
+  webp: ['assets/img/hero-moon-1200.webp', 'assets/img/hero-moon-1600.webp', 'assets/img/hero-moon-2800.webp'],
+  phoneJpg: 'assets/img/hero-moon-phone.jpg',
+  phoneWebp: 'assets/img/hero-moon-phone.webp'
+};
+const CHAR_FALLBACK = { src: 'assets/img/char.webp', w: 1237, h: 1298 };
+
+/* a width descriptor comes from the file name (-1600.jpg → 1600w), so a set of
+   sizes can be any files, not only the ones this page shipped with */
+const heroW = f => { const m = String(f).match(/-(\d+)\.\w+$/); return m ? ' ' + m[1] + 'w' : ''; };
+const heroSet = list => list.map(f => f + heroW(f)).join(', ');
+
+function heroPicture() {
+  const h = Object.assign({}, HERO_FALLBACK, (HOME.entrance && HOME.entrance.hero) || {});
+  const out = ['      <picture>'];
+  if (h.phoneWebp) out.push(`        <source media="(max-width:760px)" type="image/webp" srcset="${h.phoneWebp}">`);
+  if (h.phoneJpg) out.push(`        <source media="(max-width:760px)" type="image/jpeg" srcset="${h.phoneJpg}">`);
+  if (h.webp && h.webp.length) out.push(`        <source type="image/webp" sizes="100vw"\n          srcset="${heroSet(h.webp)}">`);
+  out.push(`        <img class="art" src="${h.src}" alt="" fetchpriority="high" decoding="async"\n          sizes="100vw"\n          srcset="${heroSet(h.jpg || [])}">`);
+  out.push('      </picture>');
+  return out.join('\n');
+}
+
+const CHAR = Object.assign({}, CHAR_FALLBACK, (HOME.summary && HOME.summary.character) || {});
+
 function homeView() {
   // the drawer: Branding is the open folder, the other three are closed above it
   const openSec = SECTIONS[0];
@@ -522,7 +246,7 @@ function homeView() {
       <span class="ftab left"><b>${openSec.num}</b>${openSec.title}</span>
       <span class="fcontents">
         <span class="fmeta"><b>${openSec.num}</b><em>${esc(openSec.script)}</em></span>
-        <span class="fcount">99+ clients</span>
+        <span class="fcount">${esc(L.folderCount)}</span>
         <span class="ftitle">${esc(openSec.blurb)}</span>
         <p class="fdesc">${esc(openSec.desc)}</p>
       </span>
@@ -541,25 +265,17 @@ function homeView() {
   <!-- ENTRANCE: image alone → the figure falls → PORTFOLIO arrives -->
   <section class="entrance" id="entrance">
     <div class="pin">
-      <picture>
-        <source media="(max-width:760px)" type="image/webp" srcset="assets/img/hero-moon-phone.webp">
-        <source media="(max-width:760px)" type="image/jpeg" srcset="assets/img/hero-moon-phone.jpg">
-        <source type="image/webp" sizes="100vw"
-          srcset="assets/img/hero-moon-1200.webp 1200w, assets/img/hero-moon-1600.webp 1600w, assets/img/hero-moon-2800.webp 2800w">
-        <img class="art" src="assets/img/hero-moon-1600.jpg" alt="" fetchpriority="high" decoding="async"
-          sizes="100vw"
-          srcset="assets/img/hero-moon-1200.jpg 1200w, assets/img/hero-moon-1600.jpg 1600w, assets/img/hero-moon-2800.jpg 2800w">
-      </picture>
+${heroPicture()}
       <div class="veil" aria-hidden="true"></div>
       <div class="hgrid" aria-hidden="true"></div>
 
       <div class="lockup">
         <a class="mark" href="#/" aria-label="Hassan Aboelnour, back to the top"><img class="white" src="assets/img/monogram.png" alt=""><img class="red" src="assets/img/monogram-red.png" alt=""></a>
-        <div class="lockup-name">Hassan Aboelnour</div>
+        <div class="lockup-name">${esc(HOME.entrance.name)}</div>
         <div class="lockup-word">
-          <h1 class="word">Portfolio</h1>
+          <h1 class="word">${esc(HOME.entrance.word)}</h1>
         </div>
-        <div class="lockup-role">Graphic Designer — Branding · Social · Menus</div>
+        <div class="lockup-role">${esc(HOME.entrance.role)}</div>
       </div>
 
       <div class="cue" aria-hidden="true"><span></span></div>
@@ -570,21 +286,18 @@ function homeView() {
   <section class="summary" id="summary">
     <div class="wrap sum-grid">
       <div class="sum-copy">
-        <div class="sum-label reveal">Summary</div>
-        <div class="sum-accent reveal" style="--d:60ms">Graphic Designer</div>
-        <h2 class="sum-name rv-mask" style="--d:90ms">HASSAN ABOELNOUR</h2>
-        <div class="sum-title reveal" style="--d:260ms">AKA : WOODY</div>
+        <div class="sum-label reveal">${esc(HOME.summary.label)}</div>
+        <div class="sum-accent reveal" style="--d:60ms">${esc(HOME.summary.accent)}</div>
+        <h2 class="sum-name rv-mask" style="--d:90ms">${esc(HOME.summary.name)}</h2>
+        <div class="sum-title reveal" style="--d:260ms">${esc(HOME.summary.title)}</div>
         <div class="sum-body">
-          <p class="sum-lead reveal" style="--d:360ms">Hi, I’m Hassan Mostafa Aboelnour a <mark class="hl">graphic designer</mark> with nearly <mark class="hl">6 years of experience</mark> in social media design and branding. I specialize in crafting bold, eye-catching visuals with a blend of  vintage charm and modern elegance.</p>
-          <p class="sum-lead reveal" style="--d:450ms">I’ve worked with <mark class="hl">local and international clients</mark>, including Wood-B, a brand I proudly <mark class="hl">co-founded</mark>, G-Empire Business Solutions, and two companies based in Germany. I’m passionate about the food industry, <mark class="hl">especially working with restaurants</mark>, and I bring creativity, speed, elegance, and strong organization to every project.</p>
-          <p class="sum-lead reveal" style="--d:540ms">Fluent in <mark class="hl">Photoshop and Illustrator</mark>, and recently expanding into UI/UX design, I believe in creating designs that don’t just get noticed — <mark class="hl">they make an impact</mark>.</p>
-          <p class="sum-lead reveal" style="--d:630ms">My next chapter? <mark class="hl">Growing my brand and exploring new creative fields</mark>.</p>
+${HOME.summary.paragraphs.map(p => `          <p class="sum-lead reveal" style="--d:${p.delay}ms">${p.html}</p>`).join('\n')}
         </div>
         <ul class="sum-disc reveal" style="--d:640ms">
           ${DISCIPLINES.map(s => `<li><a href="#/work/${s.id}">${esc(s.title)}</a></li>`).join('')}
         </ul>
       </div>
-      <figure class="sum-fig rv-img reveal" style="--d:200ms" aria-hidden="true"><img class="sum-char" src="assets/img/char.webp" alt="" width="1237" height="1298" decoding="async"></figure>
+      <figure class="sum-fig rv-img reveal" style="--d:200ms" aria-hidden="true"><img class="sum-char" src="${CHAR.src}" alt="" width="${CHAR.w}" height="${CHAR.h}" decoding="async"></figure>
     </div>
   </section>
 
@@ -595,31 +308,11 @@ function homeView() {
       <div class="cv-col reveal">
         <div class="cv-label">Professional experience</div>
         <ul class="cv-list">
-          <li class="cv-job">
-            <b>Super Cart, Egypt (Online Store)</b>
-            <span>Graphic Designer</span>
-            <em>Nov 2022 – Mar 2023</em>
-          </li>
-          <li class="cv-job">
-            <b>Steuerberater Nord, Germany</b>
-            <span>Graphic Designer</span>
-            <em>Jan 2023 – Mar 2023</em>
-          </li>
-          <li class="cv-job">
-            <b>Brandschutz Ruhrgebiet, Germany</b>
-            <span>Graphic Designer</span>
-            <em>Jan 2023 – Mar 2023</em>
-          </li>
-          <li class="cv-job">
-            <b>WOOD-B: Together, Egypt</b>
-            <span>Founder &amp; Graphic Designer</span>
-            <em>Apr 2024 – Present</em>
-          </li>
-          <li class="cv-job">
-            <b>G-Empire Business Solutions, Egypt</b>
-            <span>Graphic Designer</span>
-            <em>Aug 2024 – Present</em>
-          </li>
+${CV.jobs.map(j => `          <li class="cv-job">
+            <b>${esc(j.b)}</b>
+            <span>${esc(j.span)}</span>
+            <em>${esc(j.em)}</em>
+          </li>`).join('\n')}
         </ul>
       </div>
 
@@ -627,26 +320,25 @@ function homeView() {
         <div class="cv-block reveal">
           <div class="cv-label">Education</div>
           <ul class="cv-list">
-            <li class="cv-job">
-              <b>Tanta University – Egypt</b>
-              <span>Faculty of Science – Computer Science Department</span>
-              <em>Nov 2022 – Graduated June 2026</em>
-            </li>
+${CV.education.map(j => `            <li class="cv-job">
+              <b>${esc(j.b)}</b>
+              <span>${esc(j.span)}</span>
+              <em>${esc(j.em)}</em>
+            </li>`).join('\n')}
           </ul>
         </div>
 
         <div class="cv-block reveal">
           <div class="cv-label">Languages</div>
-          <ul class="cv-list">
-            <li class="cv-job"><b>Arabic</b><span>Native</span></li>
-            <li class="cv-job"><b>English</b><span>Intermediate (B1)</span></li>
+          <ul class="cv-list">${CV.languages.map(l => `
+            <li class="cv-job"><b>${esc(l.b)}</b><span>${esc(l.span)}</span></li>`).join('')}
           </ul>
         </div>
 
         <div class="cv-block reveal">
           <div class="cv-label">Hobbies</div>
           <ul class="cv-plain">
-            <li>Video Games</li><li>Photography</li><li>Running</li><li>Drawing</li>
+            ${CV.hobbies.map(h => `<li>${esc(h)}</li>`).join('')}
           </ul>
         </div>
       </div>
@@ -654,41 +346,13 @@ function homeView() {
       <div class="cv-col reveal">
         <div class="cv-label">Skills and Tools</div>
         <ul class="sk-list">
-          <li class="sk">
-            <span class="sk-ic"><img src="assets/img/skill-ps.png" alt="" width="40" height="40" decoding="async"></span>
+${CV.skills.map(sk => `          <li class="sk">
+            <span class="sk-ic"><img src="${esc(sk.icon)}" alt="" width="40" height="40" decoding="async"></span>
             <span class="sk-body">
-              <b>Adobe Photoshop</b>
-              <span class="sk-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+              <b>${esc(sk.name)}</b>
+              <span class="sk-dots">${'<i class="on"></i>'.repeat(sk.on)}${'<i class="off"></i>'.repeat(sk.off)}</span>
             </span>
-          </li>
-          <li class="sk">
-            <span class="sk-ic"><img src="assets/img/skill-aitools.png" alt="" width="40" height="40" decoding="async"></span>
-            <span class="sk-body">
-              <b>AI Creative Tools</b>
-              <span class="sk-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
-            </span>
-          </li>
-          <li class="sk">
-            <span class="sk-ic"><img src="assets/img/skill-ai.png" alt="" width="40" height="40" decoding="async"></span>
-            <span class="sk-body">
-              <b>Adobe Illustrator</b>
-              <span class="sk-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i></span>
-            </span>
-          </li>
-          <li class="sk">
-            <span class="sk-ic"><img src="assets/img/skill-lr.png" alt="" width="40" height="40" decoding="async"></span>
-            <span class="sk-body">
-              <b>Adobe Lightroom</b>
-              <span class="sk-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i></span>
-            </span>
-          </li>
-          <li class="sk">
-            <span class="sk-ic"><img src="assets/img/skill-figma.png" alt="" width="40" height="40" decoding="async"></span>
-            <span class="sk-body">
-              <b>Figma</b>
-              <span class="sk-dots"><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i></span>
-            </span>
-          </li>
+          </li>`).join('\n')}
         </ul>
       </div>
     </div>
@@ -696,7 +360,7 @@ function homeView() {
 
   <!-- CLIENTS -->
   <section class="clients" id="clients" aria-label="Clients">
-    <div class="clab reveal">Clients &amp; brands</div>
+    <div class="clab reveal">${esc(L.clientsLabel)}</div>
     <div class="marquee reveal" style="--d:80ms">
       <div class="marquee-track">${marquee(CLIENT_LOGOS)}${marquee(CLIENT_LOGOS)}</div>
     </div>
@@ -707,10 +371,10 @@ function homeView() {
 
   <!-- SECTIONS -->
   <section class="sections" id="sections">
-    <div class="eyebrow reveal"><b>01</b><i></i>Sections</div>
+    <div class="eyebrow reveal"><b>01</b><i></i>${esc(L.sectionsEyebrow)}</div>
     <div class="sec-top reveal">
-      <h2 class="display h2-lg">Enter a<br>section</h2>
-      <p class="sec-lead">Five sections, each its own page: the clients in it, then each client's own work.</p>
+      <h2 class="display h2-lg">${L.sectionsHeading}</h2>
+      <p class="sec-lead">${esc(L.sectionsLead)}</p>
     </div>
     <div class="deck reveal">${strip}</div>
   </section>
@@ -731,7 +395,7 @@ function clientRow(sec, p, i) {
         <b>${esc(p.name)}</b>
         <em>${esc(p.script)}</em>
       </span>
-      <span class="prow-meta">${esc(p.scope)}<br><span>${countOf(p)} ${sec.layout === 'grid' ? (countOf(p) === 1 ? 'design' : 'designs') : (countOf(p) === 1 ? 'plate' : 'plates')} · ${p.tools.join(' ')}</span></span>
+      <span class="prow-meta">${esc(p.scope)}<br><span>${countOf(p)} ${sec.layout === 'grid' ? (countOf(p) === 1 ? esc(L.unitDesignOne) : esc(L.unitDesignMany)) : (countOf(p) === 1 ? esc(L.unitPlateOne) : esc(L.unitPlateMany))} · ${p.tools.join(' ')}</span></span>
       <span class="prow-go">Open<i></i></span>
     </a>`;
 }
@@ -742,7 +406,7 @@ function clientRow(sec, p, i) {
 function clientGroup(label, clients, sec, from) {
   return `
       <section class="pgroup">
-        <div class="gbar gbar-client reveal"><span>${esc(label)}</span><span>${clients.length} ${clients.length === 1 ? 'client' : 'clients'}</span></div>
+        <div class="gbar gbar-client reveal"><span>${esc(label)}</span><span>${clients.length} ${clients.length === 1 ? esc(L.groupClientOne) : esc(L.groupClientMany)}</span></div>
         <div class="plist">${clients.map((p, n) => clientRow(sec, p, from + n)).join('')}</div>
       </section>`;
 }
@@ -763,7 +427,7 @@ function plainSectionView(sec) {
       from += clients.length;
     });
     const rest = sec.projects.filter(p => !seen.has(p.id));
-    if (rest.length) rows += clientGroup('Other', rest, sec, from);
+    if (rest.length) rows += clientGroup(L.otherGroup, rest, sec, from);
     rows = `<div class="pgroups">${rows}</div>`;
   } else {
     rows = `<div class="plist">${sec.projects.map((p, i) => clientRow(sec, p, i)).join('')}</div>`;
@@ -791,9 +455,9 @@ function plainSectionView(sec) {
       ${rows}
 
       <div class="pagefoot reveal">
-        <a class="backlink" href="#/">All sections<i></i></a>
+        <a class="backlink" href="#/">${esc(L.allSections)}<i></i></a>
         <a class="nextsec" href="#/work/${next.id}">
-          <span>Next section</span>
+          <span>${esc(L.nextSection)}</span>
           <b>${next.num} — ${next.title}</b>
         </a>
       </div>
@@ -819,9 +483,9 @@ function sectionShowcase(sec) {
 
   const foot = `
       <div class="pagefoot reveal">
-        <a class="backlink" href="#/">All sections<i></i></a>
+        <a class="backlink" href="#/">${esc(L.allSections)}<i></i></a>
         <a class="nextsec" href="#/work/${next.id}">
-          <span>Next section</span>
+          <span>${esc(L.nextSection)}</span>
           <b>${next.num} — ${next.title}</b>
         </a>
       </div>`;
@@ -856,15 +520,15 @@ function sectionShowcase(sec) {
       <header class="chead">
         <div class="chead-top reveal">
           <span class="chead-count"><b>${unitTitle}</b> ${clientNum(clients.length)}</span>
-          <span class="chead-year">Our ${plural} / 2026</span>
+          <span class="chead-year">${esc(L.our)} ${plural} / ${esc(L.year)}</span>
         </div>
         <h1 class="display h1-lg rv-mask" style="--d:60ms">${esc(sec.title)}</h1>
         <p class="chead-sub reveal">${esc(sec.desc)}</p>
       </header>
 
-      <div class="featbar reveal"><span>Featured projects</span><span>${clientNum(feat.length)}</span></div>
+      <div class="featbar reveal"><span>${esc(L.featured)}</span><span>${clientNum(feat.length)}</span></div>
       <div class="featgrid${feat.length === 1 ? ' is-single' : ''}" style="--fg-n:${feat.length}">${feat.map((p, i) => featuredBlock(sec, p, i)).join('')}</div>
-      ${rest.length ? `<div class="morebar reveal"><span>More ${plural}</span><span>All ${plural}</span></div>
+      ${rest.length ? `<div class="morebar reveal"><span>${esc(L.more)} ${plural}</span><span>${esc(L.all)} ${plural}</span></div>
       <div class="clist">${rest.map((p, i) => clientRowFlat(sec, p, feat.length + i)).join('')}</div>` : ''}
       ${foot}
     </div>
@@ -913,7 +577,7 @@ function brandBlock(p, s, i) {
 
 function brandBoard(p) {
   return `<div class="bbgrid">${BRAND_SLOTS.map((s, i) => brandBlock(p, s, i)).join('')}</div>
-    <p class="bbfoot"><span>Column grid</span><span>Variable spans</span><span>Independent asset blocks</span><span>12</span></p>`;
+    <p class="bbfoot">${L.brandBoardFoot.map(f => `<span>${esc(f)}</span>`).join('')}</p>`;
 }
 
 function projectView(sec, p) {
@@ -924,7 +588,7 @@ function projectView(sec, p) {
         <img src="${plate(n)}" alt="${esc(p.name)} — plate ${i + 1}"${STILL ? '' : ' loading="lazy" decoding="async"'}>
       </a>
       <figcaption>
-        <b>Plate ${String(i + 1).padStart(2, '0')}</b>
+        <b>${esc(L.plate)} ${String(i + 1).padStart(2, '0')}</b>
         <span class="plate-cap">${esc(p.name)} · ${esc(p.scope)}</span>
         <span>${String(i + 1).padStart(2, '0')} / ${String(p.pages.length).padStart(2, '0')}</span>
       </figcaption>
@@ -953,7 +617,7 @@ function projectView(sec, p) {
         <div class="pkick reveal">
           <span>${esc(p.scope)}</span>
           <i></i>
-          <span>${p.palette ? `${brandCount()} blocks` : `${p.pages.length} ${p.pages.length === 1 ? 'plate' : 'plates'}`}</span>
+          <span>${p.palette ? `${brandCount()} blocks` : `${p.pages.length} ${p.pages.length === 1 ? esc(L.unitPlateOne) : esc(L.unitPlateMany)}`}</span>
         </div>
 
         <div class="ptitle">
@@ -963,24 +627,24 @@ function projectView(sec, p) {
 
         <dl class="pfacts rv-stagger">
           <div><dt>Client</dt><dd>${esc(p.name)}</dd></div>
-          <div><dt>Sector</dt><dd>${esc(p.sector)}</dd></div>
-          <div><dt>Scope</dt><dd>${esc(p.scope)}</dd></div>
-          <div><dt>Tools</dt><dd>${p.tools.map(toolName).join(' · ')}</dd></div>
+          <div><dt>${esc(L.sector)}</dt><dd>${esc(p.sector)}</dd></div>
+          <div><dt>${esc(L.scope)}</dt><dd>${esc(p.scope)}</dd></div>
+          <div><dt>${esc(L.tools)}</dt><dd>${p.tools.map(toolName).join(' · ')}</dd></div>
         </dl>
       </header>
 
       <div class="platebar reveal">
-        <span>${p.palette ? 'The brand board' : 'Selected plates'}</span>
-        <span>${p.palette ? '12 columns &middot; variable spans' : `01 &mdash; ${String(p.pages.length).padStart(2, '0')}`}</span>
+        <span>${p.palette ? esc(L.brandBoard) : esc(L.selectedPlates)}</span>
+        <span>${p.palette ? L.brandBoardNote : `01 &mdash; ${String(p.pages.length).padStart(2, '0')}`}</span>
       </div>
 
       ${p.palette ? brandBoard(p) : `<div class="plates">${plates}</div>`}
 
       <div class="pagefoot reveal">
-        <a class="backlink" href="#/work/${sec.id}">Back to ${sec.title}<i></i></a>
+        <a class="backlink" href="#/work/${sec.id}">${esc(L.backTo)} ${sec.title}<i></i></a>
         <div class="siblings">
-          <a href="#/work/${sec.id}/${prev.id}"><span>Previous</span><b>${esc(prev.name)}</b></a>
-          <a href="#/work/${sec.id}/${next.id}"><span>Next</span><b>${esc(next.name)}</b></a>
+          <a href="#/work/${sec.id}/${prev.id}"><span>${esc(L.previous)}</span><b>${esc(prev.name)}</b></a>
+          <a href="#/work/${sec.id}/${next.id}"><span>${esc(L.next)}</span><b>${esc(next.name)}</b></a>
         </div>
       </div>
     </div>
@@ -988,12 +652,22 @@ function projectView(sec, p) {
 }
 
 /* ---------------- social client page (plain grid) ---------------- */
+/* A divider is a label row inside the grid, not a page of its own: it spans the
+   full row so a run of designs can be named where it starts, and the grid
+   carries on under it. A project with no dividers renders exactly as before. */
+const dividerRow = d => `
+    <div class="gbar gbar-in reveal" style="grid-column:1/-1">
+      <span>${esc(d.label || '')}</span>${d.note ? `<span>${esc(d.note)}</span>` : ''}
+    </div>`;
+const dividersBefore = (p, n) => (p.dividers || [])
+  .filter(d => Number(d.before) === Number(n)).map(dividerRow).join('');
+
 function designTiles(sec, p, pages, offset) {
-  return pages.map((n, i) => `
+  return pages.map((n, i) => `${dividersBefore(p, n)}
     <a class="gtile reveal" style="--d:${(i % 4) * 70}ms" href="#/work/${sec.id}/${p.id}/${n}"
        aria-label="${esc(p.name)} — design ${offset + i + 1}">
       <img src="${srcOf(p, n)}" alt="${esc(p.name)} — design ${offset + i + 1}"${STILL ? '' : ' loading="lazy" decoding="async"'}>
-      <span class="gtile-ov"><span>Open design<i></i></span></span>
+      <span class="gtile-ov"><span>${esc(L.openDesign)}<i></i></span></span>
     </a>`).join('');
 }
 
@@ -1001,7 +675,7 @@ function socialView(sec, p) {
   /* the feed first, then one section per named campaign: each with its own
      label row and count, divided from the one before it */
   const sections = [];
-  if (p.pages.length) sections.push({ name: 'The feed', pages: p.pages });
+  if (p.pages.length) sections.push({ name: L.theFeed, pages: p.pages });
   (p.campaigns || []).forEach(c => { if (c.pages.length) sections.push({ name: c.name, pages: c.pages }); });
 
   const total = sections.reduce((n, s) => n + s.pages.length, 0);
@@ -1039,10 +713,10 @@ function socialView(sec, p) {
             ${p.intro ? `<p class="pintro">${esc(p.intro)}</p>` : ''}
           </div>
           <dl class="shead-meta rv-stagger">
-            <div><dt>Sector</dt><dd>${esc(p.sector)}</dd></div>
-            <div><dt>Scope</dt><dd>${esc(p.scope)}</dd></div>
-            <div><dt>Designs</dt><dd>${String(total).padStart(2, '0')}</dd></div>
-            <div><dt>Tools</dt><dd>${p.tools.map(toolName).join(' · ')}</dd></div>
+            <div><dt>${esc(L.sector)}</dt><dd>${esc(p.sector)}</dd></div>
+            <div><dt>${esc(L.scope)}</dt><dd>${esc(p.scope)}</dd></div>
+            <div><dt>${esc(L.designs)}</dt><dd>${String(total).padStart(2, '0')}</dd></div>
+            <div><dt>${esc(L.tools)}</dt><dd>${p.tools.map(toolName).join(' · ')}</dd></div>
           </dl>
         </div>
       </header>
@@ -1050,10 +724,10 @@ function socialView(sec, p) {
       ${body}
 
       <div class="pagefoot reveal">
-        <a class="backlink" href="#/work/${sec.id}">Back to ${sec.title}<i></i></a>
+        <a class="backlink" href="#/work/${sec.id}">${esc(L.backTo)} ${sec.title}<i></i></a>
         <div class="siblings">
-          <a href="#/work/${sec.id}/${prev.id}"><span>Previous</span><b>${esc(prev.name)}</b></a>
-          <a href="#/work/${sec.id}/${next.id}"><span>Next</span><b>${esc(next.name)}</b></a>
+          <a href="#/work/${sec.id}/${prev.id}"><span>${esc(L.previous)}</span><b>${esc(prev.name)}</b></a>
+          <a href="#/work/${sec.id}/${next.id}"><span>${esc(L.next)}</span><b>${esc(next.name)}</b></a>
         </div>
       </div>
     </div>
@@ -1077,9 +751,9 @@ function eventView(sec, p) {
      footer carries one link rather than the same one twice */
   const sibs = !many ? ''
     : prev.id === next.id
-      ? `<a href="#/work/${sec.id}/${next.id}"><span>Next</span><b>${esc(next.name)}</b></a>`
-      : `<a href="#/work/${sec.id}/${prev.id}"><span>Previous</span><b>${esc(prev.name)}</b></a>
-          <a href="#/work/${sec.id}/${next.id}"><span>Next</span><b>${esc(next.name)}</b></a>`;
+      ? `<a href="#/work/${sec.id}/${next.id}"><span>${esc(L.next)}</span><b>${esc(next.name)}</b></a>`
+      : `<a href="#/work/${sec.id}/${prev.id}"><span>${esc(L.previous)}</span><b>${esc(prev.name)}</b></a>
+          <a href="#/work/${sec.id}/${next.id}"><span>${esc(L.next)}</span><b>${esc(next.name)}</b></a>`;
 
   return `
   <section class="page socialpage eventpage">
@@ -1096,10 +770,10 @@ function eventView(sec, p) {
             ${p.intro ? `<p class="pintro">${esc(p.intro)}</p>` : ''}
           </div>
           <dl class="shead-meta rv-stagger">
-            <div><dt>Sector</dt><dd>${esc(p.sector)}</dd></div>
-            <div><dt>Scope</dt><dd>${esc(p.scope)}</dd></div>
-            <div><dt>Designs</dt><dd>${String(p.pages.length).padStart(2, '0')}</dd></div>
-            <div><dt>Tools</dt><dd>${p.tools.map(toolName).join(' · ')}</dd></div>
+            <div><dt>${esc(L.sector)}</dt><dd>${esc(p.sector)}</dd></div>
+            <div><dt>${esc(L.scope)}</dt><dd>${esc(p.scope)}</dd></div>
+            <div><dt>${esc(L.designs)}</dt><dd>${String(p.pages.length).padStart(2, '0')}</dd></div>
+            <div><dt>${esc(L.tools)}</dt><dd>${p.tools.map(toolName).join(' · ')}</dd></div>
           </dl>
         </div>
       </header>
@@ -1108,14 +782,14 @@ function eventView(sec, p) {
         <a class="gtile ehero-tile" href="#/work/${sec.id}/${p.id}/${heroN}"
            aria-label="${esc(p.name)} — key visual">
           <picture class="ehero-pic">${p.artM && p.artM[String(heroN)] ? `<source media="(max-width:600px)" srcset="${p.artM[String(heroN)]}">` : ''}<img src="${srcOf(p, heroN)}" alt="${esc(p.name)} — key visual"${STILL ? '' : ' loading="lazy" decoding="async"'}></picture>
-          <span class="gtile-ov"><span>Open design<i></i></span></span>
+          <span class="gtile-ov"><span>${esc(L.openDesign)}<i></i></span></span>
         </a>
       </figure>
 
       ${rest.length ? `<div class="ggrid">${designTiles(sec, p, rest, 1)}</div>` : ''}
 
       <div class="pagefoot reveal">
-        <a class="backlink" href="#/work/${sec.id}">Back to ${esc(sec.title)}<i></i></a>
+        <a class="backlink" href="#/work/${sec.id}">${esc(L.backTo)} ${esc(sec.title)}<i></i></a>
         ${sibs ? `<div class="siblings">${sibs}</div>` : ''}
       </div>
     </div>
@@ -1155,17 +829,17 @@ function mountViewer() {
           <span class="vwr-idx"><b>01</b><i></i><span>01</span></span>
         </header>
         <dl class="vwr-notes">
-          <div><dt>The design</dt><dd data-note="what"></dd></div>
-          <div><dt>The feeling</dt><dd data-note="feeling"></dd></div>
-          <div><dt>The goal</dt><dd data-note="goal"></dd></div>
+          <div><dt>${esc(L.viewerDesign)}</dt><dd data-note="what"></dd></div>
+          <div><dt>${esc(L.viewerFeeling)}</dt><dd data-note="feeling"></dd></div>
+          <div><dt>${esc(L.viewerGoal)}</dt><dd data-note="goal"></dd></div>
         </dl>
         <ul class="vwr-tags"></ul>
       </aside>
     </div>
     <div class="vwr-nav">
-      <button class="vwr-btn vwr-prev" type="button" aria-label="Previous design">${CHEV}</button>
+      <button class="vwr-btn vwr-prev" type="button" aria-label="${esc(L.viewerPrev)}">${CHEV}</button>
       <span class="vwr-mcount" aria-hidden="true"><b>01</b><i></i><span>01</span></span>
-      <button class="vwr-btn vwr-next" type="button" aria-label="Next design">${CHEV}</button>
+      <button class="vwr-btn vwr-next" type="button" aria-label="${esc(L.viewerNext)}">${CHEV}</button>
     </div>
     <button class="vwr-x" type="button" data-vwr-close aria-label="Close">${CROSS}</button>`;
   document.body.appendChild(el);
@@ -1434,14 +1108,7 @@ let pendingDesign = null;    /* a design to open once its page has rendered */
    client's own colour, sampled off its current cover and lifted where the cover
    is too dark to hold type on the page. A real cover drops into the same box,
    fills it, and the name keeps a gradient under it so it stays readable. */
-const CLIENT_TONES = {
-  'wood-b': '#E0D0C0', 'woodys': '#A00000', 'elghrabawy': '#B0B0B0', 'salint': '#F07010',
-  'crepe': '#1E2A40', 'the-bun': '#607040', 'banino': '#F0C070', 'crave': '#E0A0C0',
-  'koffee-rise': '#E0D0C0', 'half-million': '#D0B090', 'shiba-dental': '#D0C0B0',
-  'g-empire': '#C0A070', 'chicken-cheese': '#B07010', 'crepe-outdoor': '#1E2A40',
-  'crepe-menus': '#1E2A40', 'harrods': '#507040', 'la-rosetto': '#A02020', 'pizza-pino': '#B03020',
-  'world-cup': '#1B2B45', 'gta-iv': '#F5B8CB'
-};
+const CLIENT_TONES = SITE.clientTones;
 
 const clientNum = n => String(n).padStart(2, '0');
 
@@ -1464,9 +1131,15 @@ const clientCategory = (sec, p) => {
 
 function featuredBlock(sec, p, i) {
   const tone = CLIENT_TONES[p.id] || '#1A1A1A';
+  /* the featured card is a picture when he has one. The tone stays underneath it
+     as the ground the picture loads over, and is the whole card while no picture
+     exists, so a project with neither still reads as a block rather than a hole. */
+  const card = p.card
+    ? `<img src="${esc(p.card).replace(/"/g, '&quot;')}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`
+    : '';
   return `
         <a class="feat reveal" href="#/work/${sec.id}/${p.id}" style="--d:${i * 70}ms">
-          <span class="feat-cover" style="--bg:${tone};--ink:${clientInk(tone)}">
+          <span class="feat-cover" style="--bg:${tone};--ink:${clientInk(tone)}">${card}
             <span class="feat-mark">Featured / ${clientNum(i + 1)}</span>
             <span class="feat-name">${esc(p.name)}</span>
             <span class="feat-ov"><span>Open ${sec.unit || 'client'}<i></i></span></span>
