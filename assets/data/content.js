@@ -1088,7 +1088,7 @@ window.SITE = {
             "121": "assets/art/crepe/d21.jpg"
           },
           "logo": "assets/img/clients/the-crepe-company.png",
-          "card": "assets/img/covers2/crepe-card.webp",
+          "card": "assets/img/covers2/crepe-card-v2.webp",
           "dividers": []
         },
         {
@@ -1110,6 +1110,7 @@ window.SITE = {
             18
           ],
           "logo": "assets/img/clients/the-bun.png",
+          "card": "assets/img/covers2/bun-card.webp",
           "dividers": []
         },
         {
@@ -1130,6 +1131,7 @@ window.SITE = {
             21
           ],
           "logo": "assets/img/clients/banino.png",
+          "card": "assets/img/covers2/banino-card.webp",
           "dividers": []
         },
         {
