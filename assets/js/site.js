@@ -683,7 +683,7 @@ const brandCount = p => brandSlots(p).length;
 function brandBlock(p, s, i) {
   const a = p.brand && p.brand[s.k];
   const tone = (p.palette && p.palette[s.t]) || '#1A1A1A';
-  const style = `--c1:${s.c1};--c2:${s.c2};--m1:${s.m1};--m2:${s.m2};--r:${s.r};--ar:${(a && a.ar) || s.ar};--d:${Math.min(i, 8) * 60}ms`;
+  const style = `--c1:${s.c1};--c2:${s.c2};--m1:${s.m1};--m2:${s.m2};--r:${s.r};--rs:${s.rows || 1};--ar:${(a && a.ar) || s.ar};--d:${Math.min(i, 8) * 60}ms`;
   /* a block with artwork is a link to that artwork, opened full size; a block
      without it is a field of the client's own colour carrying the block's name
      and its one line, so the board reads as the set of assets it will hold */
@@ -698,7 +698,7 @@ function brandBlock(p, s, i) {
        changing a pixel */
     : `<div class="bblock-frame is-tone" style="--bg:${tone}" data-block="${s.k}"></div>`;
   return `
-    <figure class="bblock reveal${s.rows === 2 ? ' bblock--tall' : ''}" style="${style}">
+    <figure class="bblock reveal${s.rows > 1 ? ' bblock--tall' : ''}" style="${style}">
       ${frame}
       <figcaption><span class="bblock-l">${esc(s.label)}</span></figcaption>
     </figure>`;
@@ -712,9 +712,9 @@ function brandBoard(p) {
 function projectView(sec, p) {
   const idx = sec.projects.findIndex(x => x.id === p.id);
   const plates = p.pages.map((n, i) => `
-    <figure class="plate rv-img reveal" style="--d:${Math.min(i, 6) * 70}ms">
-      <a class="plate-frame" href="${plate(n)}" target="_blank" rel="noopener" aria-label="Open plate ${i + 1} full size">
-        <img src="${plate(n)}" alt="${esc(p.name)} — plate ${i + 1}"${STILL ? '' : ' loading="lazy" decoding="async"'}>
+    <figure class="plate rv-img reveal" data-plate="${n}" style="--d:${Math.min(i, 6) * 70}ms">
+      <a class="plate-frame" href="${esc(srcOf(p,n))}" target="_blank" rel="noopener" aria-label="Open plate ${i + 1} full size">
+        <img src="${esc(srcOf(p,n))}" alt="${esc(p.name)} — plate ${i + 1}"${STILL ? '' : ' loading="lazy" decoding="async"'}>
       </a>
       <figcaption>
         <b>${esc(L.plate)} ${String(i + 1).padStart(2, '0')}</b>
@@ -804,8 +804,8 @@ function socialView(sec, p) {
   /* the feed first, then one section per named campaign: each with its own
      label row and count, divided from the one before it */
   const sections = [];
-  if (p.pages.length) sections.push({ name: L.theFeed, pages: p.pages });
-  (p.campaigns || []).forEach(c => { if (c.pages.length) sections.push({ name: c.name, pages: c.pages }); });
+  if (p.pages.length) sections.push({ name: L.theFeed, pages: p.pages, campaignIndex:-1 });
+  (p.campaigns || []).forEach((c,index) => { if (c.pages.length) sections.push({ name: c.name, pages: c.pages, campaignIndex:index }); });
 
   const total = sections.reduce((n, s) => n + s.pages.length, 0);
   let offset = 0;
@@ -813,8 +813,8 @@ function socialView(sec, p) {
     const grid = `<div class="ggrid">${designTiles(sec, p, s.pages, offset)}</div>`;
     offset += s.pages.length;
     return `
-      <section class="gsec">
-        <div class="gbar${i ? ' gbar-camp' : ''} reveal">
+      <section class="gsec" data-campaign-index="${s.campaignIndex}">
+        <div class="gbar${s.campaignIndex>=0 ? ' gbar-camp' : ''} reveal">
           <span>${esc(s.name)}</span>
           <span>${s.pages.length} ${s.pages.length === 1 ? 'design' : 'designs'}</span>
         </div>

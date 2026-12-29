@@ -653,7 +653,7 @@ a.plate .plate-frame{display:block}
   grid-column:var(--c1)/var(--c2);grid-row:var(--r);
   display:flex;flex-direction:column;min-width:0;margin:0;
 }
-.bblock--tall{align-self:stretch;grid-row:var(--r)/span 2}
+.bblock--tall{align-self:stretch;grid-row:var(--r)/span var(--rs,2)}
 .bblock-frame{
   display:block;position:relative;overflow:hidden;
   aspect-ratio:var(--ar,1.8);
