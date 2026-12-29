@@ -661,8 +661,24 @@ function sectionView(sec) {
    waiting on artwork keeps its span and its label and draws the twelve column
    guides inside itself, so an empty slot reads as part of the grid rather than
    as a hole. */
-const brandArt = p => (p.brand ? BRAND_SLOTS.filter(s => p.brand[s.k]) : []);
-const brandCount = () => BRAND_SLOTS.length;
+/* A project can carry its own board: the same twelve columns, but the blocks are
+   whatever he placed there, each with its own span. A project with no layout of
+   its own keeps the nine slots above, so every board that exists today draws
+   exactly as it did. */
+const brandSlots = p => (Array.isArray(p.brandLayout) && p.brandLayout.length)
+  ? p.brandLayout.map((b, i) => ({
+      k: b.k || ('block' + i),
+      label: b.label || ('Block ' + (i + 1)),
+      c1: Number(b.c1) || 1, c2: Number(b.c2) || 13,
+      m1: Number(b.m1) || 1, m2: Number(b.m2) || 7,
+      r: Number(b.r) || (i + 1),
+      ar: Number(b.ar) || 1.8,
+      t: Number(b.t) || 0,
+      rows: Number(b.rows) || 1
+    }))
+  : BRAND_SLOTS;
+const brandArt = p => (p.brand ? brandSlots(p).filter(s => p.brand[s.k]) : []);
+const brandCount = p => brandSlots(p).length;
 
 function brandBlock(p, s, i) {
   const a = p.brand && p.brand[s.k];
@@ -686,7 +702,7 @@ function brandBlock(p, s, i) {
 }
 
 function brandBoard(p) {
-  return `<div class="bbgrid">${BRAND_SLOTS.map((s, i) => brandBlock(p, s, i)).join('')}</div>
+  return `<div class="bbgrid">${brandSlots(p).map((s, i) => brandBlock(p, s, i)).join('')}</div>
     <p class="bbfoot">${L.brandBoardFoot.map(f => `<span>${esc(f)}</span>`).join('')}</p>`;
 }
 
@@ -727,7 +743,7 @@ function projectView(sec, p) {
         <div class="pkick reveal">
           <span>${esc(p.scope)}</span>
           <i></i>
-          <span>${p.palette ? `${brandCount()} blocks` : `${p.pages.length} ${p.pages.length === 1 ? esc(L.unitPlateOne) : esc(L.unitPlateMany)}`}</span>
+          <span>${p.palette ? `${brandCount(p)} blocks` : `${p.pages.length} ${p.pages.length === 1 ? esc(L.unitPlateOne) : esc(L.unitPlateMany)}`}</span>
         </div>
 
         <div class="ptitle">
@@ -1053,7 +1069,7 @@ function openDesign(sec, proj, n, pushed) {
    is the client's own asset blocks rather than numbered plates, so he can flip
    through the board from one block to the next without going back. */
 function brandItems(p) {
-  return BRAND_SLOTS.filter(s => p.brand && p.brand[s.k]).map(s => ({
+  return brandSlots(p).filter(s => p.brand && p.brand[s.k]).map(s => ({
     k: s.k,
     label: s.label,
     src: p.brand[s.k].src,
