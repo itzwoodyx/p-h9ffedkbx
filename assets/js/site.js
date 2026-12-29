@@ -693,7 +693,10 @@ function brandBlock(p, s, i) {
          <img src="${a.src}" alt="${esc(p.name)} — ${esc(s.label)}"${STILL ? '' : ' loading="lazy" decoding="async"'}>
          <span class="bblock-ov"><span>Open full size<i></i></span></span>
        </a>`
-    : `<div class="bblock-frame is-tone" style="--bg:${tone}"></div>`;
+    /* an empty slot carries its key too: it is the same slot whether or not it
+       holds artwork yet, so it can be addressed and given one without the board
+       changing a pixel */
+    : `<div class="bblock-frame is-tone" style="--bg:${tone}" data-block="${s.k}"></div>`;
   return `
     <figure class="bblock reveal${s.rows === 2 ? ' bblock--tall' : ''}" style="${style}">
       ${frame}
