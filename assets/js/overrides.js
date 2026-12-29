@@ -1,0 +1,62 @@
+/* The design values he set in the editor, put on the page.
+
+   The editor writes rules into the content file instead of editing this
+   stylesheet, so every value he changes arrives as one small rule that lands
+   after the site's own styles. A value he never touched is not here at all, and
+   with no rules in the file this adds nothing to the page. */
+(function () {
+  var style = null;
+
+  function rules() {
+    var s = window.SITE && window.SITE.styles;
+    return (s && s.rules) || {};
+  }
+
+  function build() {
+    var r = rules();
+    var keys = Object.keys(r);
+    if (!keys.length) return '';
+    /* global first, then the page, then the element: the same order the editor
+       shows, so an element keeps what he set on it */
+    var order = function (k) { return k.charAt(0) === 'g' ? 0 : k.charAt(0) === 'p' ? 1 : 2; };
+    keys.sort(function (a, b) { return order(a) - order(b); });
+
+    var plain = [];
+    var media = {};
+    keys.forEach(function (k) {
+      var rule = r[k];
+      if (!rule || !rule.sel || !rule.decls) return;
+      var body = Object.keys(rule.decls).filter(function (p) {
+        return rule.decls[p] !== '' && rule.decls[p] != null;
+      }).map(function (p) { return p + ':' + rule.decls[p]; }).join(';');
+      if (!body) return;
+      var line = rule.sel + '{' + body + '}';
+      if (rule.media) (media[rule.media] = media[rule.media] || []).push(line);
+      else plain.push(line);
+    });
+
+    var out = plain.slice();
+    Object.keys(media).forEach(function (m) {
+      out.push('@media' + m + '{' + media[m].join('') + '}');
+    });
+    return out.join('\n');
+  }
+
+  function paint() {
+    var css = build();
+    if (!css) { if (style) style.textContent = ''; return; }
+    if (!style) {
+      style = document.createElement('style');
+      style.id = 'site-overrides';
+      document.head.appendChild(style);
+    }
+    style.textContent = css;
+  }
+
+  /* the page redraws on every route change, and the content file can be
+     replaced while the page is open (the editor does exactly that), so the
+     rules are rebuilt whenever the page changes under them */
+  paint();
+  window.addEventListener('hashchange', function () { setTimeout(paint, 0); });
+  window.SITE_STYLES_REPAINT = paint;
+})();
