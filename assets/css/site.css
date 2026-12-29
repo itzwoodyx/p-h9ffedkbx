@@ -796,7 +796,12 @@ a.bblock-frame:hover .bblock-ov{opacity:1}
   opacity:0;transition:opacity .4s var(--ease);
 }
 .feat-cover:has(img)::after{opacity:1}
-.feat-cover:has(img){color:#fff}
+/* a card that holds a picture has no tone behind the picture. The 1px border
+   ring was painting the client's tone (Crepe's is a dark blue, The Bun's a
+   green) over the edge of the photo, which reads as a coloured hairline round
+   the card. The picture cards keep the border for the hover, but the tone no
+   longer paints under it. */
+.feat-cover:has(img){color:#fff;border-color:transparent;background-clip:padding-box}
 .feat-mark{
   position:absolute;top:clamp(14px,1.4vw,20px);right:clamp(14px,1.4vw,20px);
   font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:inherit;opacity:.7;
