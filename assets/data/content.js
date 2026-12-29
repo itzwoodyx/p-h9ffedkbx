@@ -1023,7 +1023,7 @@ window.SITE = {
           "script": "Restaurant",
           "slug": "crepe",
           "sector": "Restaurant",
-          "scope": "Social system · Feed · TEST",
+          "scope": "Social system · Feed",
           "intro": "The Crepe Company is a proudly Egyptian brand specializing in fresh, fully-loaded crepes packed with endless sauces and rich fillings. From sweet to savory, and even their unique Pizza Crepe, every bite is crafted to impress. With years of experience in the industry, the brand has consistently maintained top quality and unforgettable flavors, setting a high standard in the market.",
           "tools": [
             "Ai",
