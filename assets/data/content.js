@@ -1205,7 +1205,26 @@ window.SITE = {
               ]
             }
           ],
-          "band": [101,102,103,104,105,106,113,114,115,116,117,118,119,120,121,122,123,124],
+          "tileArt": {
+            "101": "assets/art/crepe/t01.webp",
+            "102": "assets/art/crepe/t02.webp",
+            "103": "assets/art/crepe/t03.webp",
+            "104": "assets/art/crepe/t04.webp",
+            "105": "assets/art/crepe/t05.webp",
+            "106": "assets/art/crepe/t06.webp",
+            "113": "assets/art/crepe/t13.webp",
+            "114": "assets/art/crepe/t14.webp",
+            "115": "assets/art/crepe/t15.webp",
+            "116": "assets/art/crepe/t16.webp",
+            "117": "assets/art/crepe/t17.webp",
+            "118": "assets/art/crepe/t18.webp",
+            "119": "assets/art/crepe/t19.webp",
+            "120": "assets/art/crepe/t20.webp",
+            "121": "assets/art/crepe/t21.webp",
+            "122": "assets/art/crepe/t22.webp",
+            "123": "assets/art/crepe/t23.webp",
+            "124": "assets/art/crepe/t24.webp"
+          },
           "art": {
             "101": "assets/art/crepe/d01.webp",
             "102": "assets/art/crepe/d02.webp",
