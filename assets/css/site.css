@@ -1022,7 +1022,12 @@ html[data-rv="b"] .deck.reveal.in .fcell:nth-child(4){animation-delay:.75s}
 }
 @media(max-width:860px){
   .nav{gap:10px}
-  .nav-links{gap:12px;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+  .nav-links{gap:12px}
+  /* the fade belongs to a strip that really overflows: it is the hint that
+     there is more to the right. The six labels fit from 561px up, so it is
+     off unless site.js measures an overflow, and then the last label is
+     faded only because it is genuinely cut. */
+  .nav-links.is-scroll{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
   .nav-links a{font-size:12px;letter-spacing:0}
 }
 @media(max-width:760px){
