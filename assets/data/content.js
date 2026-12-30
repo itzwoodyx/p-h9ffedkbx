@@ -1377,5 +1377,18 @@ window.SITE = {
         }
       ]
     }
-  ]
+  ],
+  "styles": {
+    "rules": {
+      "e:brandBlock:block:branding:wood-b:logo:radius": {
+        "sel": "html[data-woody-page=\"work/branding/wood-b\"] .bblock:has([data-block=\"logo\"]) .bblock-frame",
+        "media": "",
+        "decls": {
+          "border-radius": "30px"
+        },
+        "important": false,
+        "editedValue": 30
+      }
+    }
+  }
 };
