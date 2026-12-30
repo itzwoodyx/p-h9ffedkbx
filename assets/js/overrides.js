@@ -47,6 +47,7 @@
     /* keyframes are stored whole (CSS cannot override a single step) and
        written back whole. No !important: it is ignored inside @keyframes. */
     var kf = (window.SITE && window.SITE.styles && window.SITE.styles.keyframes) || {};
+    var kfMedia = (window.SITE && window.SITE.styles && window.SITE.styles.keyframeMedia) || {};
     Object.keys(kf).forEach(function (name) {
       var steps = kf[name];
       if (!steps || !steps.length) return;
@@ -56,7 +57,12 @@
           .map(function (p) { return p + ':' + decls[p]; }).join(';');
         return css ? st.sel + '{' + css + '}' : '';
       }).join('');
-      if (body) out.push('@keyframes ' + name + '{' + body + '}');
+      if (!body) return;
+      /* a block the site declares inside a media query is written back inside
+         the same one, so an override cannot widen where it applies */
+      var media = String(kfMedia[name] || '').trim();
+      var block = '@keyframes ' + name + '{' + body + '}';
+      out.push(media ? media + '{' + block + '}' : block);
     });
     return out.join('\n');
   }
