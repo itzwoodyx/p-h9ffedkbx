@@ -1158,7 +1158,7 @@ window.SITE = {
             "Ps"
           ],
           "note": {
-            "what": "One piece from the social system, shown whole, cropped only by the edge of the tile.",
+            "what": "One piece from the social system, shown whole in the tile.",
             "feeling": "Warm and direct: the food carries the frame and the type stays out of its way.",
             "goal": "Stop the scroll in a fast feed and make the offer readable in the first second.",
             "tags": [
