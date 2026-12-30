@@ -202,7 +202,7 @@ function closeSection(cls) {
   return `
   <section class="close ${cls || ''}" id="contact">
     <div class="wrap close-inner rv-stagger">
-      <p class="close-lead">${esc(CONTACT.lead)}</p>
+      <h1 class="close-lead">${esc(CONTACT.lead)}</h1>
       <div class="close-items">${CONTACT.items.map(it => it.kind === 'pin'
           ? `\n        <span class="citem">${ICON_PIN}${esc(it.text)}</span>`
           : `\n        <a class="citem" href="${esc(it.href)}">${it.kind === 'phone' ? ICON_PHONE : ICON_MAIL}${esc(it.text)}</a>`).join('')}
@@ -302,7 +302,7 @@ function applyTheme() {
     const els = document.querySelectorAll(FX[k]);
     els.forEach(el => {
       el.dataset.fx = cfg.hoverEffect || '';
-      el.style.setProperty('--fx-dur', (Number(cfg.duration) || 300) + 'ms');
+      el.style.setProperty('--fx-dur', (Number.isFinite(cfg.duration) ? Math.max(0,cfg.duration) : 300) + 'ms');
       el.style.setProperty('--fx-ease', cfg.easing || 'ease');
       const col = cfg.hoverColor || cfg.hoverText || '';
       el.style.setProperty('--fx-col', col);
@@ -1443,7 +1443,6 @@ function initCharacterCycle() {
     return;
   }
 
-  const dur = CHAR_FADE;
   const ease = 'cubic-bezier(.45,0,.55,1)';
 
   /* shown: what the base layer holds, always a fully opaque frame.
@@ -1478,6 +1477,8 @@ function initCharacterCycle() {
   }
 
   function animateTo(value) {
+    const duration = parseFloat(getComputedStyle(fig).getPropertyValue('--character-fade'));
+    const dur = Number.isFinite(duration) ? Math.max(0,duration) : CHAR_FADE;
     /* reduced motion: no fade at all. The step is a cut, and it commits here
        rather than through finish(), which reads the rendered opacity back */
     if (dur === 0) {
