@@ -752,6 +752,90 @@ window.SITE = {
     ]
   },
   "designNotes": {
+    "the-bun/1": {
+      "title": "Box Boom",
+      "what": "A top-down composition showcases four different burgers in one box, supported by expressive typography and bold brand colors.",
+      "feeling": "Energetic, generous, and indulgent.",
+      "goal": "Highlight the variety of the box and position it as an appealing meal for sharing.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "the-bun/2": {
+      "title": "Dinner at Home",
+      "what": "Layered packaging, oversized sandwiches, and a handwritten order receipt create a visually engaging takeaway scene.",
+      "feeling": "Comforting, personal, and appetizing.",
+      "goal": "Position the brand as a convenient and satisfying choice for dinner at home.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "the-bun/3": {
+      "title": "Eid Al-Fitr Celebration",
+      "what": "Arabic calligraphy, festive balloons, and branded food packaging come together in a clean celebratory composition.",
+      "feeling": "Joyful, welcoming, and festive.",
+      "goal": "Connect the brand with Eid celebrations while preserving its recognizable visual identity.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "the-bun/4": {
+      "title": "Your Favourite Order",
+      "what": "A layered product arrangement combines bold typography with handwritten details to create a more personal message.",
+      "feeling": "Friendly, vibrant, and inviting.",
+      "goal": "Encourage delivery orders by building anticipation around familiar customer favorites.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "the-bun/5": {
+      "title": "Great Taste, Better Price",
+      "what": "Warm directional lighting and a natural restaurant setting showcase a complete meal and its variety of sides.",
+      "feeling": "Relaxed, authentic, and satisfying.",
+      "goal": "Communicate affordability without compromising the perceived quality of the dining experience.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "the-bun/6": {
+      "title": "Strips Offer",
+      "what": "A top-down food arrangement uses clear product labels and prominent pricing to communicate the complete offer.",
+      "feeling": "Fresh, generous, and straightforward.",
+      "goal": "Make the meal contents and price immediately understandable, encouraging orders at the Mansoura branch.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "the-bun/7": {
+      "title": "Out of This World",
+      "what": "A cinematic space-themed scene features the restaurant, a futuristic astronaut, and a mysterious branded box.",
+      "feeling": "Intriguing, imaginative, and adventurous.",
+      "goal": "Build curiosity around an upcoming reveal and encourage audience speculation.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "the-bun/8": {
+      "title": "Stop Scrolling",
+      "what": "Warning signs, bold typography, and oversized burgers create a visually disruptive composition.",
+      "feeling": "Intense, energetic, and unapologetically bold.",
+      "goal": "Interrupt the scrolling experience and drive immediate interest in ordering.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "the-bun/9": {
+      "title": "A Festive Delivery",
+      "what": "A festive sleigh replaces the traditional serving box, presenting the burgers within a snowy seasonal setting.",
+      "feeling": "Joyful, playful, and imaginative.",
+      "goal": "Celebrate the New Year through a product-focused concept that reinforces brand recognition.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "the-bun/10": {
+      "title": "This Is Your Sign",
+      "what": "A sidewalk advertising board turns a familiar expression into a literal visual concept.",
+      "feeling": "Clever, approachable, and spontaneous.",
+      "goal": "Introduce the new sandwich through a relatable message that encourages immediate action.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "the-bun/11": {
+      "title": "Mix Chicken Tajen",
+      "what": "A top-down composition places the main dish at the center, surrounded by sides, sauces, and drinks.",
+      "feeling": "Generous, comforting, and satisfying.",
+      "goal": "Highlight the complete meal experience and showcase the variety beyond the brand's sandwiches.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "the-bun/12": {
+      "title": "Pop Chicken",
+      "what": "A cinematic studio setting places the burger on a director's chair, treating the product as the star of the scene.",
+      "feeling": "Dramatic, confident, and distinctive.",
+      "goal": "Give the Pop Chicken burger a memorable visual identity that distinguishes it from conventional food advertising.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
     "crepe/101": {
       "title": "The Half-Kilo Challenge",
       "what": "A crane lifting an oversized crepe turns its weight into a playful visual metaphor.",
