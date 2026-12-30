@@ -1184,7 +1184,6 @@ html[data-rv="b"] .deck.reveal.in .fcell:nth-child(4){animation-delay:.75s}
 }
 .gtile img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;
   transition:transform .7s var(--ease),filter .5s var(--ease)}
-.gtile-band{display:none}
 .gtile-ov{
   position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;
   padding:14px;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.72));
@@ -1547,32 +1546,25 @@ a.citem:hover svg{opacity:1}
       otherwise show the dark tile behind it.
    3. The viewer opens the art file itself, so a square design opens clean with
       no band around it.
-   The grid lays that same picture above and below every tile as .gtile-band. */
+   The grid lays a blurred copy of that picture behind every tile as .gtile-bg. */
 @media(min-width:1001px){
   .socialpage:not(.eventpage) .ggrid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-/* the tile is a column of three: a band, the design, a band. The design keeps
-   its own shape, so a 4:5 piece fills the tile and leaves the bands nothing,
-   and a square or a wide piece takes the height it needs and hands the rest to
-   the two bands in equal halves. No aspect ratio is hard-coded anywhere. */
-.socialpage:not(.eventpage) .gtile{display:flex;flex-direction:column}
-/* each band is the design's own edge carried outward: the picture is drawn far
-   taller than the band and only its last few per cent are shown, so the band is
-   that edge's own colour and brightness, stretched, with nothing sampled from
-   the middle of the picture, no blur to fade it and no page colour behind it.
-   The top band shows the top of the picture, the bottom band the bottom. */
-.socialpage:not(.eventpage) .gtile-band{
-  display:block;flex:1 1 0;min-height:0;
-  background-repeat:no-repeat;background-size:100% 4000%;
-  transition:filter .5s var(--ease);
+/* the tile carries a soft copy of the design itself behind it: the picture is
+   scaled to cover the tile, blurred hard enough that nothing in it can be read
+   as artwork, and pushed past every edge so the blur never fades into the page.
+   What is left above and below the design is a glow of the design's own colours
+   melting outward, never a page colour and never the drawing continuing. */
+.socialpage:not(.eventpage) .gtile-bg{
+  position:absolute;inset:-18%;z-index:0;
+  background-size:cover;background-position:50% 50%;
+  filter:blur(46px);transition:filter .5s var(--ease);
 }
-.socialpage:not(.eventpage) .gtile-band-top{background-position:50% 0}
-.socialpage:not(.eventpage) .gtile-band-bot{background-position:50% 100%}
-.socialpage:not(.eventpage) .gtile-art{flex:0 1 auto;width:100%;height:auto;object-fit:contain;position:relative;z-index:1}
-/* the design drains to grey as the tile lifts, and the bands go with it, so the
+.socialpage:not(.eventpage) .gtile-art{position:relative;z-index:1;object-fit:contain}
+/* the design drains to grey as the tile lifts, and the glow goes with it, so the
    hover state stays one picture instead of a grey design in a coloured frame */
 .socialpage:not(.eventpage) .gtile:hover .gtile-art{transform:none;filter:grayscale(1) blur(1px)}
-.socialpage:not(.eventpage) .gtile:hover .gtile-band{filter:grayscale(1)}
+.socialpage:not(.eventpage) .gtile:hover .gtile-bg{filter:blur(46px) grayscale(1)}
 
 /* ---------------- what he can set from the dashboard ---------------- */
 /* the dot beside the label: dot, square, or nothing at all */
