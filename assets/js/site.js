@@ -804,18 +804,19 @@ const dividerRow = d => `
 const dividersBefore = (p, n) => (p.dividers || [])
   .filter(d => Number(d.before) === Number(n)).map(dividerRow).join('');
 
-/* Every tile carries its own picture twice: once as a blurred layer behind,
-   once as the design itself, held whole on top. A square piece then sits in the
-   4:5 frame with its own colours above and below, and a piece that already
-   arrives 4:5 covers the frame edge to edge. Nothing here knows which project
-   it is rendering: any social project, present or future, gets the same
-   treatment from this one function. */
+/* Every tile is a column of three: the design's own top edge carried outward,
+   the design itself held whole, and its bottom edge carried outward. A square
+   piece then sits in the 4:5 frame on its own colours above and below it, and a
+   piece that already arrives 4:5 fills the frame and leaves the two bands
+   nothing. Nothing here knows which project it is rendering: any social
+   project, present or future, gets the same treatment from this one function. */
 function designTiles(sec, p, pages, offset) {
   return pages.map((n, i) => `${dividersBefore(p, n)}
     <a class="gtile reveal" style="--d:${(i % 3) * 70}ms" href="#/work/${sec.id}/${p.id}/${n}"
        aria-label="${esc(p.name)} — design ${offset + i + 1}">
-      <span class="gtile-bg" aria-hidden="true" style="background-image:url(${srcOf(p, n)})"></span>
-      <img src="${srcOf(p, n)}" alt="${esc(p.name)} — design ${offset + i + 1}"${STILL ? '' : ' loading="lazy" decoding="async"'}>
+      <span class="gtile-band gtile-band-top" aria-hidden="true" style="background-image:url(${srcOf(p, n)})"></span>
+      <img class="gtile-art" src="${srcOf(p, n)}" alt="${esc(p.name)} — design ${offset + i + 1}"${STILL ? '' : ' loading="lazy" decoding="async"'}>
+      <span class="gtile-band gtile-band-bot" aria-hidden="true" style="background-image:url(${srcOf(p, n)})"></span>
       <span class="gtile-ov"><span>${esc(L.openDesign)}<i></i></span></span>
     </a>`).join('');
 }
