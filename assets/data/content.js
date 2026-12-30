@@ -899,6 +899,27 @@ window.SITE = {
       "feeling": "Festive, rewarding, and unexpected.",
       "goal": "Turn the anticipation built by the teasers into interest in the Halloween promotion.",
       "tags": ["Feed", "4:5", "Social system"]
+    },
+    "crepe/122": {
+      "title": "The Seventh Branch",
+      "what": "An oversized number seven, the restaurant exterior, and the pyramids create a location-driven announcement.",
+      "feeling": "Celebratory, ambitious, and confident.",
+      "goal": "Announce the brand's expansion while establishing a strong connection with its new Faisal location.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "crepe/123": {
+      "title": "Grand Opening Offer",
+      "what": "Bold promotional typography and prominent food imagery create a clear hierarchy between the offer and the product.",
+      "feeling": "Exciting, generous, and inviting.",
+      "goal": "Encourage opening-day visits by communicating the exclusive offer and its limited availability.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "crepe/124": {
+      "title": "Now Open in Faisal",
+      "what": "A newspaper announcement within a lifestyle photograph turns the branch opening into a relatable news moment.",
+      "feeling": "Authentic, cheerful, and approachable.",
+      "goal": "Spread awareness of the new branch and encourage local customers to visit.",
+      "tags": ["Feed", "4:5", "Social system"]
     }
   },
   "sections": [
