@@ -878,6 +878,27 @@ window.SITE = {
       "feeling": "Relaxed, spontaneous, and social.",
       "goal": "Position the appetizer boxes as a convenient choice for casual outings and shared moments.",
       "tags": ["Feed", "4:5", "Social system"]
+    },
+    "crepe/119": {
+      "title": "Halloween Teaser",
+      "what": "A glowing pumpkin, distressed typography, and dark textures introduce the Halloween campaign without revealing the offer.",
+      "feeling": "Mysterious, suspenseful, and playful.",
+      "goal": "Build curiosity and anticipation ahead of the campaign reveal.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "crepe/120": {
+      "title": "Trick or Eat",
+      "what": "Ghost characters wearing sunglasses combine Halloween imagery with branded packaging and a playful twist on a familiar phrase.",
+      "feeling": "Humorous, rebellious, and youthful.",
+      "goal": "Build campaign recognition and keep the audience engaged before the final reveal.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "crepe/121": {
+      "title": "It's a Treat from Us",
+      "what": "The recurring ghost character brings the food into focus, maintaining visual continuity with the earlier teasers.",
+      "feeling": "Festive, rewarding, and unexpected.",
+      "goal": "Turn the anticipation built by the teasers into interest in the Halloween promotion.",
+      "tags": ["Feed", "4:5", "Social system"]
     }
   },
   "sections": [
