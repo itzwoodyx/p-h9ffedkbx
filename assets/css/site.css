@@ -1541,6 +1541,17 @@ a.citem:hover svg{opacity:1}
   .ggrid:has(> .gtile img[src*="art/crepe/"]){grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 
+/* A square design in a 4:5 tile: the design sits whole and uncropped in the
+   middle, its own image blurred and a shade darker fills the rest of the frame,
+   so from outside it reads as one 4:5 frame rather than a crop. The art file
+   itself stays the pure square, which is what the viewer opens. */
+.gtile-band::before{
+  content:"";position:absolute;inset:-8%;z-index:0;
+  background-image:var(--bg);background-size:cover;background-position:50% 50%;
+  filter:blur(18px) brightness(.82);
+}
+.gtile-band img{object-fit:contain;position:relative;z-index:1}
+
 /* ---------------- what he can set from the dashboard ---------------- */
 /* the dot beside the label: dot, square, or nothing at all */
 html[data-dot="square"] .sum-label::before{border-radius:1px}

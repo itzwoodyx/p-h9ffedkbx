@@ -804,13 +804,20 @@ const dividerRow = d => `
 const dividersBefore = (p, n) => (p.dividers || [])
   .filter(d => Number(d.before) === Number(n)).map(dividerRow).join('');
 
+/* A design that arrives square keeps its whole frame: the page blurs the
+   design's own image into the space above and below inside the 4:5 tile and
+   lays the design itself, uncropped, on top. The file stays the pure square,
+   so the viewer shows the design and not the frame. */
 function designTiles(sec, p, pages, offset) {
-  return pages.map((n, i) => `${dividersBefore(p, n)}
-    <a class="gtile reveal" style="--d:${(i % 3) * 70}ms" href="#/work/${sec.id}/${p.id}/${n}"
+  return pages.map((n, i) => {
+    const band = (p.band || []).indexOf(Number(n)) >= 0;
+    return `${dividersBefore(p, n)}
+    <a class="gtile reveal${band ? ' gtile-band' : ''}" style="--d:${(i % 3) * 70}ms${band ? `;--bg:url(${srcOf(p, n)})` : ''}" href="#/work/${sec.id}/${p.id}/${n}"
        aria-label="${esc(p.name)} — design ${offset + i + 1}">
       <img src="${srcOf(p, n)}" alt="${esc(p.name)} — design ${offset + i + 1}"${STILL ? '' : ' loading="lazy" decoding="async"'}>
       <span class="gtile-ov"><span>${esc(L.openDesign)}<i></i></span></span>
-    </a>`).join('');
+    </a>`;
+  }).join('');
 }
 
 function socialView(sec, p) {
