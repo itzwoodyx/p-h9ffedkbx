@@ -1377,18 +1377,5 @@ window.SITE = {
         }
       ]
     }
-  ],
-  "styles": {
-    "rules": {
-      "e:lockup:lockup:wordSize": {
-        "sel": "html[data-woody-page=\"home\"] .lockup .lockup-word .word",
-        "media": "",
-        "decls": {
-          "font-size": "118px"
-        },
-        "important": false,
-        "editedValue": "118px"
-      }
-    }
-  }
+  ]
 };
