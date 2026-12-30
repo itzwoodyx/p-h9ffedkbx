@@ -1534,7 +1534,9 @@ a.citem:hover svg{opacity:1}
 
 /* The Crepe feed runs four across on a desktop, the way he sets that feed, and
    every tile is the site's own 4:5. A design that arrives square sits whole in
-   the 4:5 tile and the outside edges are cropped; opened, it shows complete. */
+   the 4:5 tile, with its own ground blurred above and below inside the frame so
+   nothing of the artwork is cropped; opened, it shows complete. The files that
+   already arrive 4:5 fill the tile straight. */
 @media(min-width:1001px){
   .ggrid:has(> .gtile img[src*="art/crepe/"]){grid-template-columns:repeat(4,minmax(0,1fr))}
 }
