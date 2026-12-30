@@ -742,7 +742,7 @@ window.SITE = {
     }
   },
   "designNotePlaceholder": {
-    "what": "One piece from the social system, shown at its own 4:5 crop.",
+    "what": "One piece from the social system, shown whole in the tile.",
     "feeling": "Warm and direct: the food carries the frame and the type stays out of its way.",
     "goal": "Stop the scroll in a fast feed and make the offer readable in the first second.",
     "tags": [
