@@ -759,7 +759,7 @@ window.SITE = {
       "goal": "Make the half-kilo portion memorable by turning its size into a challenge.",
       "tags": [
         "Feed",
-        "1:1",
+        "4:5",
         "Social system"
       ]
     },
@@ -770,7 +770,7 @@ window.SITE = {
       "goal": "Communicate portion size and product value through visual appetite appeal.",
       "tags": [
         "Feed",
-        "1:1",
+        "4:5",
         "Social system"
       ]
     },
@@ -781,7 +781,7 @@ window.SITE = {
       "goal": "Connect the brand with the Eid celebration in a distinctive and recognizable way.",
       "tags": [
         "Feed",
-        "1:1",
+        "4:5",
         "Social system"
       ]
     },
@@ -792,7 +792,7 @@ window.SITE = {
       "goal": "Position the spicy crepe as an appealing break from the daily work routine.",
       "tags": [
         "Feed",
-        "1:1",
+        "4:5",
         "Social system"
       ]
     },
@@ -803,7 +803,7 @@ window.SITE = {
       "goal": "Show the value of the complete meal and make its components instantly recognizable.",
       "tags": [
         "Feed",
-        "1:1",
+        "4:5",
         "Social system"
       ]
     },
@@ -814,7 +814,7 @@ window.SITE = {
       "goal": "Introduce the new product as a convenient meal that fits an active, on-the-go lifestyle.",
       "tags": [
         "Feed",
-        "1:1",
+        "4:5",
         "Social system"
       ]
     }
@@ -1097,28 +1097,28 @@ window.SITE = {
             "Ps"
           ],
           "note": {
-            "what": "One piece from the social system, shown whole in its square frame.",
+            "what": "One piece from the social system, shown whole, cropped only by the edge of the tile.",
             "feeling": "Warm and direct: the food carries the frame and the type stays out of its way.",
             "goal": "Stop the scroll in a fast feed and make the offer readable in the first second.",
             "tags": [
               "Feed",
-              "1:1",
+              "4:5",
               "Social system"
             ]
           },
           "pages": [
-            101,
-            102,
-            103,
-            104,
-            105,
-            106,
             107,
             108,
             109,
             110,
             111,
             112,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
             113,
             114,
             115,

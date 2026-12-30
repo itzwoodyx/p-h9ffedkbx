@@ -1532,11 +1532,12 @@ a.citem:hover svg{opacity:1}
   .foot span:hover{color:var(--r2)}
 }
 
-/* Hassan's own Crepe exports are square, one file per design at 1600x1600, so
-   the tile is square here and the image fills it as every other tile does. The
-   old 800x1000 files carried a band top and bottom and needed the image pulled
-   up and clipped; those files are gone, so that offset goes with them. */
-.gtile:has(img[src*="art/crepe/"]){aspect-ratio:1/1}
+/* The Crepe feed runs four across on a desktop, the way he sets that feed, and
+   every tile is the site's own 4:5. A design that arrives square sits whole in
+   the 4:5 tile and the outside edges are cropped; opened, it shows complete. */
+@media(min-width:1001px){
+  .ggrid:has(> .gtile img[src*="art/crepe/"]){grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 
 /* ---------------- what he can set from the dashboard ---------------- */
 /* the dot beside the label: dot, square, or nothing at all */
