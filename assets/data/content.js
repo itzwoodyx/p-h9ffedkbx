@@ -836,6 +836,48 @@ window.SITE = {
       "goal": "Give the Pop Chicken burger a memorable visual identity that distinguishes it from conventional food advertising.",
       "tags": ["Feed", "4:5", "Social system"]
     },
+    "the-bun/13": {
+      "title": "Ready, Steady, Go",
+      "what": "An oversized Doritos Chicken burger dominates a racing circuit, using dramatic perspective to emphasize its scale and presence.",
+      "feeling": "Thrilling, powerful, and energetic.",
+      "goal": "Give the product a bold personality by associating its intense flavor with the excitement of motorsport.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "the-bun/14": {
+      "title": "The Joy of Eid",
+      "what": "Oversized burgers are integrated into an amusement park, combining festive scenery with the brand's signature colors.",
+      "feeling": "Joyful, playful, and nostalgic.",
+      "goal": "Associate the brand with the happiness of Eid outings and shared celebrations.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "the-bun/15": {
+      "title": "The Best-Seller",
+      "what": "A formal stage and elevated pedestal present the Pop Chicken sandwich as a product worthy of recognition.",
+      "feeling": "Prestigious, confident, and distinguished.",
+      "goal": "Reinforce the product's best-seller positioning and encourage customers to discover why it stands out.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "the-bun/16": {
+      "title": "The Missing Pizza",
+      "what": "A fictional newspaper report turns a quickly eaten pizza into a humorous missing-item story.",
+      "feeling": "Witty, intriguing, and playful.",
+      "goal": "Communicate the pizza's irresistible appeal through humor rather than a conventional product advertisement.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "the-bun/17": {
+      "title": "Fresh Mushroom Grilled Chicken",
+      "what": "A centered overhead composition uses a dark background to highlight the dish's ingredients, colors, and textures.",
+      "feeling": "Refined, fresh, and appetizing.",
+      "goal": "Introduce the new dish and broaden customer awareness of the brand's menu beyond burgers and sandwiches.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "the-bun/18": {
+      "title": "Mother's Day",
+      "what": "A generous food arrangement combines signature red tones, rose petals, and gift imagery to create a celebratory setting.",
+      "feeling": "Warm, affectionate, and appreciative.",
+      "goal": "Connect the brand with Mother's Day by positioning shared meals as part of meaningful family moments.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
     "crepe/101": {
       "title": "The Half-Kilo Challenge",
       "what": "A crane lifting an oversized crepe turns its weight into a playful visual metaphor.",
