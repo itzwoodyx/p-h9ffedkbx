@@ -1532,14 +1532,16 @@ a.citem:hover svg{opacity:1}
   .foot span:hover{color:var(--r2)}
 }
 
-/* The Crepe feed runs four across on a desktop, the way he sets that feed, and
-   every tile is the site's own 4:5. A design that arrives square gets a 4:5 tile
-   version: the design whole and uncropped in the middle, its own image blurred
-   above and below at the art's own brightness and colours, so the frame reads
-   as a continuation of the picture rather than a crop or a dark band. Opened,
-   it shows the pure square. The files that already arrive 4:5 fill the tile. */
+/* Every social media project runs four across on a desktop, the way he sets
+   those feeds, and every tile is the site's own 4:5. On a phone the site's two
+   across stays. The event page is not a project feed and keeps the three across
+   it had. A design that arrives square gets a 4:5 tile version: the design whole
+   and uncropped in the middle, its own image blurred above and below at the
+   art's own brightness and colours, so the frame reads as a continuation of the
+   picture rather than a crop or a dark band. Opened, it shows the pure square.
+   The files that already arrive 4:5 fill the tile. */
 @media(min-width:1001px){
-  .ggrid:has(> .gtile img[src*="art/crepe/"]){grid-template-columns:repeat(4,minmax(0,1fr))}
+  .socialpage:not(.eventpage) .ggrid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 
 /* ---------------- what he can set from the dashboard ---------------- */
