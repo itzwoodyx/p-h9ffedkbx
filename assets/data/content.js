@@ -1082,25 +1082,17 @@ window.SITE = {
       "tags": ["Feed", "4:5", "Social system"]
     },
     "crepe/111": {
-      "title": "A Cartoon Crossover",
-      "what": "The brand's restaurant and menu are reimagined within the familiar animated world of SpongeBob.",
-      "feeling": "Humorous, nostalgic, and unexpected.",
-      "goal": "Encourage audience engagement through recognizable pop culture and playful brand storytelling.",
+      "title": "Bikini Bottom Trend",
+      "what": "The Crepe Company's restaurant is reimagined within SpongeBob's Bikini Bottom, inspired by the viral Egyptian Facebook group trend.",
+      "feeling": "Humorous, nostalgic, and culturally relevant.",
+      "goal": "Tap into a trending social conversation to increase brand relevance and encourage organic audience engagement.",
       "tags": ["Feed", "4:5", "Social system"]
     },
     "crepe/112": {
       "title": "Everything Changes Except the Taste",
-      "what": "Retro typography, vintage graphic textures, and food photography create a nostalgic advertising composition.",
-      "feeling": "Familiar, authentic, and timeless.",
-      "goal": "Reinforce the consistency of the brand's taste through a message that connects the past with the present.",
-      "tags": ["Feed", "4:5", "Social system"]
-    }
-,
-    "crepe/113": {
-      "title": "Back by Popular Demand",
-      "what": "A generous meal takes center stage, supported by a marquee-style announcement and a clear price tag.",
-      "feeling": "Exciting, satisfying, and familiar.",
-      "goal": "Announce the return of a customer favorite while emphasizing its affordability.",
+      "what": "Inspired by Egypt's viral return-to-the-90s trend, the design recreates vintage advertising through retro typography, faded colors, and nostalgic graphic textures.",
+      "feeling": "Nostalgic, familiar, and authentic.",
+      "goal": "Connect the brand with the nostalgic trend while reinforcing a simple message: times may change, but the taste remains the same.",
       "tags": ["Feed", "4:5", "Social system"]
     },
     "crepe/114": {
