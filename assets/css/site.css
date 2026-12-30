@@ -1532,17 +1532,30 @@ a.citem:hover svg{opacity:1}
   .foot span:hover{color:var(--r2)}
 }
 
-/* Every social media project runs four across on a desktop, the way he sets
-   those feeds, and every tile is the site's own 4:5. On a phone the site's two
-   across stays. The event page is not a project feed and keeps the three across
-   it had. A design that arrives square gets a 4:5 tile version: the design whole
-   and uncropped in the middle, its own image blurred above and below at the
-   art's own brightness and colours, so the frame reads as a continuation of the
-   picture rather than a crop or a dark band. Opened, it shows the pure square.
-   The files that already arrive 4:5 fill the tile. */
+/* THE SOCIAL FEED TREATMENT — one shared rule for every social project page,
+   present and future. Nothing here names a project, a plate or a file.
+   1. Four across on a desktop, the site's two across on a phone. The event page
+      is not a project feed and keeps the three across it had.
+   2. Every tile is the site's own 4:5, and the design is held whole inside it
+      rather than cropped. A piece that arrives 4:5 fills the frame exactly; a
+      piece that arrives square sits whole in the middle, and the tile paints
+      that same picture behind it, blurred and at its own brightness and
+      colours, so the space above and below reads as the picture continuing
+      rather than as a dark band. The blur layer is scaled past the tile edges,
+      because a blurred layer fades to transparent at its own edge and would
+      otherwise show the dark tile behind it.
+   3. The viewer opens the art file itself, so a square design opens clean with
+      no band around it.
+   The grid lays that same picture behind every tile as a .gtile-bg layer. */
 @media(min-width:1001px){
   .socialpage:not(.eventpage) .ggrid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+.socialpage:not(.eventpage) .gtile-bg{
+  position:absolute;inset:0;z-index:0;
+  background-size:cover;background-position:50% 50%;
+  filter:blur(24px);transform:scale(1.8);
+}
+.socialpage:not(.eventpage) .gtile img{object-fit:contain;position:relative;z-index:1}
 
 /* ---------------- what he can set from the dashboard ---------------- */
 /* the dot beside the label: dot, square, or nothing at all */
