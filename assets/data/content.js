@@ -1466,7 +1466,7 @@ window.SITE = {
           "slug": "banino",
           "sector": "Food brand",
           "scope": "Social system · Feed",
-          "intro": "The Crepe Company is a proudly Egyptian brand specializing in fresh, fully-loaded crepes packed with endless sauces and rich fillings. From sweet to savory, and even their unique Pizza Crepe, every bite is crafted to impress. With years of experience in the industry, the brand has consistently maintained top quality and unforgettable flavors, setting a high standard in the market.",
+          "intro": "Serving both sweet and savory crepes, the brand stands out with its bold, fast-paced, and trendy communication style that keeps it fresh and exciting. Loved by a young, energetic crowd, Banino's content is tempting, straight to the point, and impossible to scroll past-just like its oversized, crave-worthy crepes.",
           "tools": [
             "Ai",
             "Ps"
