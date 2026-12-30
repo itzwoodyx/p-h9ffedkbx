@@ -43,6 +43,21 @@
     Object.keys(media).forEach(function (m) {
       out.push('@media' + m + '{' + media[m].join('') + '}');
     });
+
+    /* keyframes are stored whole (CSS cannot override a single step) and
+       written back whole. No !important: it is ignored inside @keyframes. */
+    var kf = (window.SITE && window.SITE.styles && window.SITE.styles.keyframes) || {};
+    Object.keys(kf).forEach(function (name) {
+      var steps = kf[name];
+      if (!steps || !steps.length) return;
+      var body = steps.map(function (st) {
+        var decls = st.decls || {};
+        var css = Object.keys(decls).filter(function (p) { return decls[p] !== '' && decls[p] != null; })
+          .map(function (p) { return p + ':' + decls[p]; }).join(';');
+        return css ? st.sel + '{' + css + '}' : '';
+      }).join('');
+      if (body) out.push('@keyframes ' + name + '{' + body + '}');
+    });
     return out.join('\n');
   }
 
