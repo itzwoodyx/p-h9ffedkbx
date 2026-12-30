@@ -752,71 +752,89 @@ window.SITE = {
     ]
   },
   "designNotes": {
-  "crepe/101": {
+    "crepe/101": {
       "title": "The Half-Kilo Challenge",
       "what": "A crane lifting an oversized crepe turns its weight into a playful visual metaphor.",
       "feeling": "Bold, exaggerated, and full of playful confidence.",
       "goal": "Make the half-kilo portion memorable by turning its size into a challenge.",
-      "tags": [
-        "Feed",
-        "4:5",
-        "Social system"
-      ]
+      "tags": ["Feed", "4:5", "Social system"]
     },
-  "crepe/102": {
+    "crepe/102": {
       "title": "Half a Kilo of Flavor",
       "what": "A close-up composition highlights the generous filling, crispy textures, and rich sauces.",
       "feeling": "Indulgent, appetizing, and satisfyingly excessive.",
       "goal": "Communicate portion size and product value through visual appetite appeal.",
-      "tags": [
-        "Feed",
-        "4:5",
-        "Social system"
-      ]
+      "tags": ["Feed", "4:5", "Social system"]
     },
-  "crepe/103": {
+    "crepe/103": {
       "title": "Eid Celebration",
       "what": "A playful sheep character reimagines the brand's restaurant environment through a soft, handcrafted visual style.",
       "feeling": "Warm, cheerful, and approachable.",
       "goal": "Connect the brand with the Eid celebration in a distinctive and recognizable way.",
-      "tags": [
-        "Feed",
-        "4:5",
-        "Social system"
-      ]
+      "tags": ["Feed", "4:5", "Social system"]
     },
-  "crepe/104": {
+    "crepe/104": {
       "title": "Crepe Wal3ha",
       "what": "The spicy crepe is placed within an everyday work setting, combining product appeal with lifestyle storytelling.",
       "feeling": "Casual, relatable, and energetic.",
       "goal": "Position the spicy crepe as an appealing break from the daily work routine.",
-      "tags": [
-        "Feed",
-        "4:5",
-        "Social system"
-      ]
+      "tags": ["Feed", "4:5", "Social system"]
     },
-  "crepe/105": {
+    "crepe/105": {
       "title": "Hydra Crepe Combo",
       "what": "A human-centered composition presents each meal component with clear, direct visual labels.",
       "feeling": "Generous, dynamic, and approachable.",
       "goal": "Show the value of the complete meal and make its components instantly recognizable.",
-      "tags": [
-        "Feed",
-        "4:5",
-        "Social system"
-      ]
+      "tags": ["Feed", "4:5", "Social system"]
     },
-  "crepe/106": {
+    "crepe/106": {
       "title": "Crepe Box Launch",
       "what": "A first-person cycling perspective introduces the new Crepe Box through an unexpected lifestyle scene.",
       "feeling": "Adventurous, youthful, and spontaneous.",
       "goal": "Introduce the new product as a convenient meal that fits an active, on-the-go lifestyle.",
-      "tags": [
-        "Feed",
-        "4:5",
-        "Social system"
-      ]
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "crepe/107": {
+      "title": "Back to School",
+      "what": "A branded school locker and sketch-style typography frame the chicken and cheese crepe in a seasonal setting.",
+      "feeling": "Youthful, playful, and familiar.",
+      "goal": "Connect the product with the back-to-school season and everyday student routines.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "crepe/108": {
+      "title": "Product & Brand Experience",
+      "what": "A tightly framed lifestyle composition combines generous food portions with recognizable branded packaging.",
+      "feeling": "Fresh, indulgent, and confident.",
+      "goal": "Strengthen brand recognition while highlighting the richness of the product.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "crepe/109": {
+      "title": "Mawlid Celebration",
+      "what": "Traditional Mawlid sweets and the brand's crepe come together in a natural lifestyle moment.",
+      "feeling": "Festive, nostalgic, and culturally familiar.",
+      "goal": "Connect the brand with Egyptian traditions through a relatable seasonal experience.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "crepe/110": {
+      "title": "October Victory",
+      "what": "A cinematic composition integrates the product with historical imagery and commemorative Arabic typography.",
+      "feeling": "Proud, solemn, and nostalgic.",
+      "goal": "Mark a significant national occasion while maintaining a recognizable brand presence.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "crepe/111": {
+      "title": "A Cartoon Crossover",
+      "what": "The brand's restaurant and menu are reimagined within the familiar animated world of SpongeBob.",
+      "feeling": "Humorous, nostalgic, and unexpected.",
+      "goal": "Encourage audience engagement through recognizable pop culture and playful brand storytelling.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "crepe/112": {
+      "title": "Everything Changes Except the Taste",
+      "what": "Retro typography, vintage graphic textures, and food photography create a nostalgic advertising composition.",
+      "feeling": "Familiar, authentic, and timeless.",
+      "goal": "Reinforce the consistency of the brand's taste through a message that connects the past with the present.",
+      "tags": ["Feed", "4:5", "Social system"]
     }
   },
   "sections": [
