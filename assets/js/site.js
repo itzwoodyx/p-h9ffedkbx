@@ -177,6 +177,19 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 matchMedia('(min-width:561px)').addEventListener('change', e => { if (e.matches) navSet(false); });
 
+/* the right-edge fade is a hint for a row that does not fit. It used to sit on
+   every width below 861 whether or not the labels needed it, which faded the
+   last label on a row that fit exactly. Measure it instead: the class only goes
+   on when the links are actually wider than the room they have. */
+const navLinks = $('#navlinks');
+function navFit() {
+  if (!navLinks) return;
+  navLinks.classList.toggle('is-scroll', navLinks.scrollWidth - navLinks.clientWidth > 1);
+}
+navFit();
+window.addEventListener('resize', navFit, { passive: true });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(navFit);
+
 /* ---------------- closing block ---------------- */
 const ICON_WA = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.17 1.72 2.63 4.17 3.69.58.25 1.04.4 1.39.51.59.19 1.12.16 1.54.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/></svg>`;
 const ICON_IG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.1" cy="6.9" r="1.1" fill="currentColor" stroke="none"/></svg>`;
@@ -683,7 +696,7 @@ const brandCount = p => brandSlots(p).length;
 function brandBlock(p, s, i) {
   const a = p.brand && p.brand[s.k];
   const tone = (p.palette && p.palette[s.t]) || '#1A1A1A';
-  const style = `--c1:${s.c1};--c2:${s.c2};--m1:${s.m1};--m2:${s.m2};--r:${s.r};--ar:${(a && a.ar) || s.ar};--d:${Math.min(i, 8) * 60}ms`;
+  const style = `--c1:${s.c1};--c2:${s.c2};--m1:${s.m1};--m2:${s.m2};--r:${s.r};--rs:${s.rows || 1};--ar:${(a && a.ar) || s.ar};--d:${Math.min(i, 8) * 60}ms`;
   /* a block with artwork is a link to that artwork, opened full size; a block
      without it is a field of the client's own colour carrying the block's name
      and its one line, so the board reads as the set of assets it will hold */
@@ -698,7 +711,7 @@ function brandBlock(p, s, i) {
        changing a pixel */
     : `<div class="bblock-frame is-tone" style="--bg:${tone}" data-block="${s.k}"></div>`;
   return `
-    <figure class="bblock reveal${s.rows === 2 ? ' bblock--tall' : ''}" style="${style}">
+    <figure class="bblock reveal${s.rows > 1 ? ' bblock--tall' : ''}" style="${style}">
       ${frame}
       <figcaption><span class="bblock-l">${esc(s.label)}</span></figcaption>
     </figure>`;
@@ -712,9 +725,9 @@ function brandBoard(p) {
 function projectView(sec, p) {
   const idx = sec.projects.findIndex(x => x.id === p.id);
   const plates = p.pages.map((n, i) => `
-    <figure class="plate rv-img reveal" style="--d:${Math.min(i, 6) * 70}ms">
-      <a class="plate-frame" href="${plate(n)}" target="_blank" rel="noopener" aria-label="Open plate ${i + 1} full size">
-        <img src="${plate(n)}" alt="${esc(p.name)} — plate ${i + 1}"${STILL ? '' : ' loading="lazy" decoding="async"'}>
+    <figure class="plate rv-img reveal" data-plate="${n}" style="--d:${Math.min(i, 6) * 70}ms">
+      <a class="plate-frame" href="${esc(srcOf(p,n))}" target="_blank" rel="noopener" aria-label="Open plate ${i + 1} full size">
+        <img src="${esc(srcOf(p,n))}" alt="${esc(p.name)} — plate ${i + 1}"${STILL ? '' : ' loading="lazy" decoding="async"'}>
       </a>
       <figcaption>
         <b>${esc(L.plate)} ${String(i + 1).padStart(2, '0')}</b>
@@ -804,8 +817,8 @@ function socialView(sec, p) {
   /* the feed first, then one section per named campaign: each with its own
      label row and count, divided from the one before it */
   const sections = [];
-  if (p.pages.length) sections.push({ name: L.theFeed, pages: p.pages });
-  (p.campaigns || []).forEach(c => { if (c.pages.length) sections.push({ name: c.name, pages: c.pages }); });
+  if (p.pages.length) sections.push({ name: L.theFeed, pages: p.pages, campaignIndex:-1 });
+  (p.campaigns || []).forEach((c,index) => { if (c.pages.length) sections.push({ name: c.name, pages: c.pages, campaignIndex:index }); });
 
   const total = sections.reduce((n, s) => n + s.pages.length, 0);
   let offset = 0;
@@ -813,8 +826,8 @@ function socialView(sec, p) {
     const grid = `<div class="ggrid">${designTiles(sec, p, s.pages, offset)}</div>`;
     offset += s.pages.length;
     return `
-      <section class="gsec">
-        <div class="gbar${i ? ' gbar-camp' : ''} reveal">
+      <section class="gsec" data-campaign-index="${s.campaignIndex}">
+        <div class="gbar${s.campaignIndex>=0 ? ' gbar-camp' : ''} reveal">
           <span>${esc(s.name)}</span>
           <span>${s.pages.length} ${s.pages.length === 1 ? 'design' : 'designs'}</span>
         </div>
@@ -1738,3 +1751,4 @@ window.addEventListener('resize', onScroll);
 
 window.addEventListener('hashchange', route);
 route();
+navFit();

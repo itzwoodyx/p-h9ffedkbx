@@ -7,6 +7,10 @@
 (function () {
   var style = null;
 
+  function markPage() {
+    var parts = (new URLSearchParams(location.search).get('v') || location.hash.replace(/^#\/?/, '')).split('/').filter(Boolean);
+    document.documentElement.dataset.woodyPage = parts.slice(0, parts[0] === 'work' ? 3 : 1).join('/') || 'home';
+  }
   function rules() {
     var s = window.SITE && window.SITE.styles;
     return (s && s.rules) || {};
@@ -28,7 +32,7 @@
       if (!rule || !rule.sel || !rule.decls) return;
       var body = Object.keys(rule.decls).filter(function (p) {
         return rule.decls[p] !== '' && rule.decls[p] != null;
-      }).map(function (p) { return p + ':' + rule.decls[p]; }).join(';');
+      }).map(function (p) { return p + ':' + String(rule.decls[p]).replace(/\s*!important\s*$/i,'') + '!important'; }).join(';');
       if (!body) return;
       var line = rule.sel + '{' + body + '}';
       if (rule.media) (media[rule.media] = media[rule.media] || []).push(line);
@@ -43,6 +47,7 @@
   }
 
   function paint() {
+    markPage();
     var css = build();
     if (!css) { if (style) style.textContent = ''; return; }
     if (!style) {
