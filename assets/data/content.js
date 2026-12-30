@@ -1384,10 +1384,10 @@ window.SITE = {
         "sel": "html[data-woody-page=\"work/branding/wood-b\"] .bblock:has([data-block=\"logo\"]) .bblock-frame",
         "media": "",
         "decls": {
-          "border-radius": "30px"
+          "border-radius": "10px"
         },
         "important": false,
-        "editedValue": 30
+        "editedValue": 10
       }
     }
   }
