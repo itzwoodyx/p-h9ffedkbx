@@ -1304,7 +1304,7 @@ window.SITE = {
           "slug": "the-bun",
           "sector": "Restaurant",
           "scope": "Social system · Feed",
-          "intro": "The Crepe Company is a proudly Egyptian brand specializing in fresh, fully-loaded crepes packed with endless sauces and rich fillings. From sweet to savory, and even their unique Pizza Crepe, every bite is crafted to impress. With years of experience in the industry, the brand has consistently maintained top quality and unforgettable flavors, setting a high standard in the market.",
+          "intro": "The Bun is all about turning everyday eats into bold, trend-worthy bites. Serving burgers, pizzas, and sandwiches with its own creative twist, the brand keeps things fresh, exciting, and perfectly in tune with what's hot right now. Its short, snappy style reflects its energy—big flavors, big portions, and zero boring moments. Loved by a young crowd, The Bun delivers food that's fun to look at, tempting to try, and impossible to forget.",
           "tools": [
             "Ai",
             "Ps"
