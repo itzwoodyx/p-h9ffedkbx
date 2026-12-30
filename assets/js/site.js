@@ -970,7 +970,6 @@ function mountViewer() {
           <span class="vwr-k"></span>
           <span class="vwr-idx"><b>01</b><i></i><span>01</span></span>
         </header>
-        <h3 class="vwr-name" hidden></h3>
         <dl class="vwr-notes">
           <div><dt>${esc(L.viewerDesign)}</dt><dd data-note="what"></dd></div>
           <div><dt>${esc(L.viewerFeeling)}</dt><dd data-note="feeling"></dd></div>
@@ -1046,8 +1045,6 @@ function showDesign(idx) {
     const row = dd.closest('div');
     if (row) row.hidden = !dd.textContent;
   });
-  const nm = $('.vwr-name', el);
-  if (nm) { nm.textContent = note.title || ''; nm.hidden = !note.title; }
   const tags = $('.vwr-tags', el);
   tags.innerHTML = (note.tags || []).map(t => `<li>${esc(t)}</li>`).join('');
   tags.hidden = !(note.tags && note.tags.length);
