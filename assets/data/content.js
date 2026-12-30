@@ -752,6 +752,139 @@ window.SITE = {
     ]
   },
   "designNotes": {
+    "banino/1": {
+      "title": "Coming Soon",
+      "what": "A branded box, cinematic spotlight, and loading symbol create a mysterious product teaser.",
+      "feeling": "Intriguing, suspenseful, and anticipatory.",
+      "goal": "Build curiosity around the upcoming product without revealing its details.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "banino/2": {
+      "title": "Black Friday",
+      "what": "Layered Black Friday ribbons frame a close-up selection of crepes, combining promotional graphics with strong food imagery.",
+      "feeling": "Bold, energetic, and indulgent.",
+      "goal": "Capture attention during Black Friday and encourage customers to explore the brand's seasonal promotions.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "banino/3": {
+      "title": "New Item",
+      "what": "A top-down composition showcases the complete crepe box against oversized, repetitive typography.",
+      "feeling": "Fresh, generous, and straightforward.",
+      "goal": "Introduce the new product and make its contents and portion size immediately recognizable.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "banino/4": {
+      "title": "Big Fire Crepe",
+      "what": "Warm orange tones, illustrated flames, and a handheld product shot visually communicate the intensity of the spicy crepe.",
+      "feeling": "Fiery, adventurous, and bold.",
+      "goal": "Make the product's spicy character instantly recognizable and appeal to customers who enjoy intense flavors.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "banino/5": {
+      "title": "Mazinger × RGB",
+      "what": "Two generously filled crepes are paired with a recognizable retro robot character, combining food photography with pop culture.",
+      "feeling": "Powerful, nostalgic, and playful.",
+      "goal": "Create a memorable association between the products' names, generous fillings, and nostalgic entertainment.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "banino/6": {
+      "title": "Chicago Crepe",
+      "what": "An oversized crepe dominates a Chicago-inspired cityscape, turning the product's name into a visual concept.",
+      "feeling": "Urban, adventurous, and confident.",
+      "goal": "Strengthen product recognition by connecting its name with a distinctive visual environment.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "banino/7": {
+      "title": "Caught in the Act",
+      "what": "A police-themed setting and arrest-style headline reinterpret a trending Ministry of Interior format through food advertising.",
+      "feeling": "Humorous, bold, and culturally relevant.",
+      "goal": "Leverage a popular social media trend to showcase three crepe varieties and encourage audience engagement.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "banino/8": {
+      "title": "Movie Night",
+      "what": "A selection of crepes is presented in a cozy movie-night setting, featuring the Egyptian film Siko Siko.",
+      "feeling": "Relaxed, familiar, and entertaining.",
+      "goal": "Connect the brand with popular entertainment and position its products as a choice for movie nights.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "banino/9": {
+      "title": "Lunch with BANINO",
+      "what": "Bold Arabic typography and a generous food arrangement bring the brand into a familiar home setting.",
+      "feeling": "Comforting, inviting, and relatable.",
+      "goal": "Position BANINO as an appealing everyday lunch choice while showcasing its product variety.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "banino/10": {
+      "title": "RBG Crepe",
+      "what": "A dramatic industrial environment, warm lighting, and an oversized product composition emphasize the richness of the fillings.",
+      "feeling": "Intense, powerful, and indulgent.",
+      "goal": "Give the RBG Crepe a distinctive personality while highlighting its generous combination of ingredients.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "banino/11": {
+      "title": "Smoked Crepe",
+      "what": "A vintage car, golden lighting, and branded packaging create a lifestyle-driven product composition.",
+      "feeling": "Stylish, nostalgic, and effortlessly cool.",
+      "goal": "Connect the Smoked Crepe with a youthful lifestyle while strengthening recognition of the brand's visual identity.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "banino/12": {
+      "title": "Something New Is Coming",
+      "what": "A concealed object beneath branded fabric, framed by studio lighting, creates a theatrical product teaser.",
+      "feeling": "Mysterious, intriguing, and suspenseful.",
+      "goal": "Encourage audience speculation and build anticipation before the upcoming reveal.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "banino/13": {
+      "title": "Back to School",
+      "what": "Playful 3D characters inspired by familiar Egyptian schoolbook illustrations carry an oversized Chicago Crepe, combining nostalgia with exaggerated product scale.",
+      "feeling": "Cheerful, nostalgic, and playful.",
+      "goal": "Connect the product with the back-to-school season and position it as a satisfying study companion.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "banino/14": {
+      "title": "We're Hiring",
+      "what": "Halftone silhouettes, bold Arabic typography, and highlighted job titles create a distinctive recruitment announcement.",
+      "feeling": "Professional, modern, and approachable.",
+      "goal": "Attract potential candidates as the brand expands, while making available positions easy to identify.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "banino/15": {
+      "title": "Pepprooken Crepe",
+      "what": "A detailed product close-up, natural wooden textures, and minimal typography keep the focus on the generous fillings.",
+      "feeling": "Authentic, rich, and appetizing.",
+      "goal": "Highlight the product's ingredient variety and generous portion through a direct, food-focused approach.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "banino/16": {
+      "title": "Eyes on Chicago",
+      "what": "An extreme close-up uses the reflection in sunglasses to present the Chicago Crepe from an unexpected perspective.",
+      "feeling": "Trendy, playful, and confident.",
+      "goal": "Turn visual curiosity into product desire through an unconventional approach to food advertising.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "banino/17": {
+      "title": "The Arrival",
+      "what": "A vintage comic-book illustration uses Doctor Doom and a glowing portal to transform BANINO's storefront into the setting of a superhero story.",
+      "feeling": "Mysterious, cinematic, and suspenseful.",
+      "goal": "Capture the attention of superhero fans and build curiosity around the upcoming campaign.",
+      "tags": ["Campaign", "4:5", "Social system"]
+    },
+    "banino/18": {
+      "title": "The Assembly",
+      "what": "Five superheroes gather outside BANINO, maintaining the campaign's comic-book aesthetic, dark atmosphere, and visual continuity.",
+      "feeling": "Epic, tense, and anticipatory.",
+      "goal": "Develop the campaign's storyline and build anticipation without revealing the featured product.",
+      "tags": ["Campaign", "4:5", "Social system"]
+    },
+    "banino/19": {
+      "title": "A Taste That Saves the Planet",
+      "what": "An oversized crepe becomes the centerpiece of an epic superhero confrontation, combining dramatic comic-book storytelling with product-focused imagery.",
+      "feeling": "Powerful, adventurous, and imaginative.",
+      "goal": "Deliver the campaign's final reveal and make the product memorable through an entertaining pop-culture narrative.",
+      "tags": ["Campaign", "4:5", "Social system"]
+    },
     "the-bun/1": {
       "title": "Box Boom",
       "what": "A top-down composition showcases four different burgers in one box, supported by expressive typography and bold brand colors.",
@@ -1472,10 +1605,54 @@ window.SITE = {
             "Ps"
           ],
           "pages": [
-            19,
-            20,
-            21
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
           ],
+          "campaigns": [
+            {
+              "name": "Avengers Doomsday Campaign",
+              "pages": [
+                17,
+                18,
+                19
+              ]
+            }
+          ],
+          "art": {
+            "1": "assets/art/banino/d01.webp",
+            "2": "assets/art/banino/d02.webp",
+            "3": "assets/art/banino/d03.webp",
+            "4": "assets/art/banino/d04.webp",
+            "5": "assets/art/banino/d05.webp",
+            "6": "assets/art/banino/d06.webp",
+            "7": "assets/art/banino/d07.webp",
+            "8": "assets/art/banino/d08.webp",
+            "9": "assets/art/banino/d09.webp",
+            "10": "assets/art/banino/d10.webp",
+            "11": "assets/art/banino/d11.webp",
+            "12": "assets/art/banino/d12.webp",
+            "13": "assets/art/banino/d13.webp",
+            "14": "assets/art/banino/d14.webp",
+            "15": "assets/art/banino/d15.webp",
+            "16": "assets/art/banino/d16.webp",
+            "17": "assets/art/banino/d17.webp",
+            "18": "assets/art/banino/d18.webp",
+            "19": "assets/art/banino/d19.webp"
+          },
           "logo": "assets/img/clients/banino.png",
           "card": "assets/img/covers2/banino-card.webp",
           "dividers": []
