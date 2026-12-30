@@ -751,7 +751,74 @@ window.SITE = {
       "Social system"
     ]
   },
-  "designNotes": {},
+  "designNotes": {
+  "crepe/101": {
+      "title": "The Half-Kilo Challenge",
+      "what": "A crane lifting an oversized crepe turns its weight into a playful visual metaphor.",
+      "feeling": "Bold, exaggerated, and full of playful confidence.",
+      "goal": "Make the half-kilo portion memorable by turning its size into a challenge.",
+      "tags": [
+        "Feed",
+        "1:1",
+        "Social system"
+      ]
+    },
+  "crepe/102": {
+      "title": "Half a Kilo of Flavor",
+      "what": "A close-up composition highlights the generous filling, crispy textures, and rich sauces.",
+      "feeling": "Indulgent, appetizing, and satisfyingly excessive.",
+      "goal": "Communicate portion size and product value through visual appetite appeal.",
+      "tags": [
+        "Feed",
+        "1:1",
+        "Social system"
+      ]
+    },
+  "crepe/103": {
+      "title": "Eid Celebration",
+      "what": "A playful sheep character reimagines the brand's restaurant environment through a soft, handcrafted visual style.",
+      "feeling": "Warm, cheerful, and approachable.",
+      "goal": "Connect the brand with the Eid celebration in a distinctive and recognizable way.",
+      "tags": [
+        "Feed",
+        "1:1",
+        "Social system"
+      ]
+    },
+  "crepe/104": {
+      "title": "Crepe Wal3ha",
+      "what": "The spicy crepe is placed within an everyday work setting, combining product appeal with lifestyle storytelling.",
+      "feeling": "Casual, relatable, and energetic.",
+      "goal": "Position the spicy crepe as an appealing break from the daily work routine.",
+      "tags": [
+        "Feed",
+        "1:1",
+        "Social system"
+      ]
+    },
+  "crepe/105": {
+      "title": "Hydra Crepe Combo",
+      "what": "A human-centered composition presents each meal component with clear, direct visual labels.",
+      "feeling": "Generous, dynamic, and approachable.",
+      "goal": "Show the value of the complete meal and make its components instantly recognizable.",
+      "tags": [
+        "Feed",
+        "1:1",
+        "Social system"
+      ]
+    },
+  "crepe/106": {
+      "title": "Crepe Box Launch",
+      "what": "A first-person cycling perspective introduces the new Crepe Box through an unexpected lifestyle scene.",
+      "feeling": "Adventurous, youthful, and spontaneous.",
+      "goal": "Introduce the new product as a convenient meal that fits an active, on-the-go lifestyle.",
+      "tags": [
+        "Feed",
+        "1:1",
+        "Social system"
+      ]
+    }
+  },
   "sections": [
     {
       "id": "branding",

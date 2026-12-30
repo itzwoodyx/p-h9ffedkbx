@@ -1278,6 +1278,11 @@ html.is-viewer body{padding-right:var(--sbw,0px)}
 .vwr-idx{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--fg-3);white-space:nowrap}
 .vwr-idx b{color:var(--fg);font-weight:600}
 .vwr-idx i,.vwr-mcount i{width:12px;height:1px;background:rgba(255,255,255,.28);display:block}
+/* a design that carries its own name shows it under the kicker, so the panel
+   opens on the design's title before the three notes. No name, no line. */
+.vwr-name{margin:clamp(14px,1.6vw,20px) 0 0;font-size:clamp(17px,1.5vw,21px);line-height:1.24;
+  font-weight:600;color:var(--fg);letter-spacing:-.01em}
+.vwr-name[hidden]{display:none}
 .vwr-notes{margin:0;display:flex;flex-direction:column;gap:clamp(16px,1.7vw,22px);
   padding:clamp(18px,2vw,24px) 0 0}
 .vwr-notes dt{font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
@@ -1323,6 +1328,7 @@ html.still .viewer,html.still .vwr-card,html.still .vwr-img{transition:none}
   .vwr-panel{width:auto;border-left:0;border-top:1px solid rgba(255,255,255,.09);padding:16px 18px 18px}
   .vwr-phead{padding-bottom:12px}
   .vwr-idx{display:none}
+  .vwr-name{font-size:16px;margin-top:12px}
   .vwr-notes{gap:12px;padding-top:14px}
   .vwr-notes dt{margin-bottom:5px}
   .vwr-notes dd{font-size:12.5px}
