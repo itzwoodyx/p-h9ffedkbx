@@ -1532,13 +1532,11 @@ a.citem:hover svg{opacity:1}
   .foot span:hover{color:var(--r2)}
 }
 
-/* The 21 carved Crepe tiles are 800x1000 with the design 800x800 and a 100px
-   band top and bottom, so the tile is square here and the image is pulled up by
-   exactly that band (10% of its own height) and clipped. No artwork file is
-   touched. When Hassan's own 4:5 exports replace these files, drop this block:
-   the tile goes back to 4:5 and nothing is offset or cropped. */
+/* Hassan's own Crepe exports are square, one file per design at 1600x1600, so
+   the tile is square here and the image fills it as every other tile does. The
+   old 800x1000 files carried a band top and bottom and needed the image pulled
+   up and clipped; those files are gone, so that offset goes with them. */
 .gtile:has(img[src*="art/crepe/"]){aspect-ratio:1/1}
-.gtile:has(img[src*="art/crepe/"]) img{height:auto;object-fit:contain;translate:0 -10%}
 
 /* ---------------- what he can set from the dashboard ---------------- */
 /* the dot beside the label: dot, square, or nothing at all */

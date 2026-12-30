@@ -1029,6 +1029,16 @@ window.SITE = {
             "Ai",
             "Ps"
           ],
+          "note": {
+            "what": "One piece from the social system, shown whole in its square frame.",
+            "feeling": "Warm and direct: the food carries the frame and the type stays out of its way.",
+            "goal": "Stop the scroll in a fast feed and make the offer readable in the first second.",
+            "tags": [
+              "Feed",
+              "1:1",
+              "Social system"
+            ]
+          },
           "pages": [
             101,
             102,
@@ -1040,52 +1050,58 @@ window.SITE = {
             108,
             109,
             110,
+            111,
+            112,
             113,
             114,
+            115,
             116,
             117,
             118
           ],
           "campaigns": [
             {
-              "name": "Opening campaign",
+              "name": "Opening Campaign",
               "pages": [
-                112,
-                119,
-                121
+                122,
+                123,
+                124
               ]
             },
             {
-              "name": "Giveaway campaign",
+              "name": "Halloween Campaign",
               "pages": [
-                111,
-                115,
-                120
+                119,
+                120,
+                121
               ]
             }
           ],
           "art": {
-            "101": "assets/art/crepe/d01.jpg",
-            "102": "assets/art/crepe/d02.jpg",
-            "103": "assets/art/crepe/d03.jpg",
-            "104": "assets/art/crepe/d04.jpg",
-            "105": "assets/art/crepe/d05.jpg",
-            "106": "assets/art/crepe/d06.jpg",
-            "107": "assets/art/crepe/d07.jpg",
-            "108": "assets/art/crepe/d08.jpg",
-            "109": "assets/art/crepe/d09.jpg",
-            "110": "assets/art/crepe/d10.jpg",
-            "111": "assets/art/crepe/d11.jpg",
-            "112": "assets/art/crepe/d12.jpg",
-            "113": "assets/art/crepe/d13.jpg",
-            "114": "assets/art/crepe/d14.jpg",
-            "115": "assets/art/crepe/d15.jpg",
-            "116": "assets/art/crepe/d16.jpg",
-            "117": "assets/art/crepe/d17.jpg",
-            "118": "assets/art/crepe/d18.jpg",
-            "119": "assets/art/crepe/d19.jpg",
-            "120": "assets/art/crepe/d20.jpg",
-            "121": "assets/art/crepe/d21.jpg"
+            "101": "assets/art/crepe/d01.webp",
+            "102": "assets/art/crepe/d02.webp",
+            "103": "assets/art/crepe/d03.webp",
+            "104": "assets/art/crepe/d04.webp",
+            "105": "assets/art/crepe/d05.webp",
+            "106": "assets/art/crepe/d06.webp",
+            "107": "assets/art/crepe/d07.webp",
+            "108": "assets/art/crepe/d08.webp",
+            "109": "assets/art/crepe/d09.webp",
+            "110": "assets/art/crepe/d10.webp",
+            "111": "assets/art/crepe/d11.webp",
+            "112": "assets/art/crepe/d12.webp",
+            "113": "assets/art/crepe/d13.webp",
+            "114": "assets/art/crepe/d14.webp",
+            "115": "assets/art/crepe/d15.webp",
+            "116": "assets/art/crepe/d16.webp",
+            "117": "assets/art/crepe/d17.webp",
+            "118": "assets/art/crepe/d18.webp",
+            "119": "assets/art/crepe/d19.webp",
+            "120": "assets/art/crepe/d20.webp",
+            "121": "assets/art/crepe/d21.webp",
+            "122": "assets/art/crepe/d22.webp",
+            "123": "assets/art/crepe/d23.webp",
+            "124": "assets/art/crepe/d24.webp"
           },
           "logo": "assets/img/clients/the-crepe-company.png",
           "card": "assets/img/covers2/crepe-card-v2.webp",
