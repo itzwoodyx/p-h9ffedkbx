@@ -836,6 +836,49 @@ window.SITE = {
       "goal": "Reinforce the consistency of the brand's taste through a message that connects the past with the present.",
       "tags": ["Feed", "4:5", "Social system"]
     }
+,
+    "crepe/113": {
+      "title": "Back by Popular Demand",
+      "what": "A generous meal takes center stage, supported by a marquee-style announcement and a clear price tag.",
+      "feeling": "Exciting, satisfying, and familiar.",
+      "goal": "Announce the return of a customer favorite while emphasizing its affordability.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "crepe/114": {
+      "title": "Checkmate",
+      "what": "A chessboard transforms the chicken jalapeño crepe into a visual metaphor for a winning move.",
+      "feeling": "Competitive, clever, and confident.",
+      "goal": "Position the product as a standout choice through a memorable visual concept.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "crepe/115": {
+      "title": "Breaking News",
+      "what": "A newspaper-inspired layout presents the half-kilo crepe offer as a breaking news headline.",
+      "feeling": "Surprising, bold, and attention-grabbing.",
+      "goal": "Create curiosity around the offer and highlight the relationship between portion size and price.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "crepe/116": {
+      "title": "New Year Celebration",
+      "what": "A first-person Santa perspective transforms the brand's packaging into a festive gift.",
+      "feeling": "Festive, imaginative, and warm.",
+      "goal": "Celebrate the New Year while associating the brand with moments of joy and giving.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "crepe/117": {
+      "title": "Beyond the Court",
+      "what": "Three crepe varieties are presented against a sports court, with minimal graphics and a strong focus on the food.",
+      "feeling": "Energetic, casual, and inviting.",
+      "goal": "Showcase product variety while connecting the brand with an active, social lifestyle.",
+      "tags": ["Feed", "4:5", "Social system"]
+    },
+    "crepe/118": {
+      "title": "Sharing the Moment",
+      "what": "A natural in-car scene showcases the variety of appetizers through a shared dining experience.",
+      "feeling": "Relaxed, spontaneous, and social.",
+      "goal": "Position the appetizer boxes as a convenient choice for casual outings and shared moments.",
+      "tags": ["Feed", "4:5", "Social system"]
+    }
   },
   "sections": [
     {
