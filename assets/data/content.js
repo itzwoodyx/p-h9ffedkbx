@@ -187,7 +187,7 @@ window.SITE = {
       "Running",
       "Drawing"
     ],
-    "skillsLabel": "Skills and tools (test 3)",
+    "skillsLabel": "Skills and Tools",
     "skills": [
       {
         "name": "Adobe Photoshop",
@@ -1227,15 +1227,13 @@ window.SITE = {
     },
     "crepe/107": {
       "title": "Back to School",
-      "what": "Ordinary design note A (crepe/107).",
+      "what": "A branded school locker and sketch-style typography frame the chicken and cheese crepe in a seasonal setting.",
       "feeling": "Youthful, playful, and familiar.",
       "goal": "Connect the product with the back-to-school season and everyday student routines.",
       "tags": [
         "Feed",
         "4:5",
-        "Social system",
-        "alpha",
-        "beta"
+        "Social system"
       ]
     },
     "crepe/108": {
@@ -1413,16 +1411,6 @@ window.SITE = {
         "4:5",
         "Social system"
       ]
-    },
-    "wood-b/logo": {
-      "what": "Logo block note (wood-b/logo).",
-      "tags": [
-        "brand",
-        "logo"
-      ]
-    },
-    "wood-b/main": {
-      "what": "Mockup block note (wood-b/main)."
     }
   },
   "sections": [
@@ -1460,17 +1448,7 @@ window.SITE = {
             "#8C6A4C",
             "#5C4636"
           ],
-          "dividers": [],
-          "brand": {
-            "logo": {
-              "src": "assets/img/hero-moon-1600.jpg",
-              "ar": 1.93
-            },
-            "main": {
-              "src": "assets/img/hero-moon-1600.jpg",
-              "ar": 1.84
-            }
-          }
+          "dividers": []
         },
         {
           "id": "woodys",
