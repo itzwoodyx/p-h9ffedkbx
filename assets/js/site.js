@@ -666,16 +666,12 @@ function sectionView(sec) {
 }
 
 /* One display system for the section pages: the showcase Social Media was
-   signed off on. Social Media itself keeps the cards it was approved with, so
-   nothing on his reference page moves. Every other section uses the same card
-   with the client's own mark over the picture and the name and category under
-   it. The mark is the same .pmark element the client list drew, so it keeps
-   each client's own width and height. */
+   signed off on. The card is the project picture with the client name and
+   category under it and nothing laid over the picture. Social Media keeps the
+   covers it was approved with; every other section takes a stand-in picture
+   from the client's own designs, because its clients have no cover file. */
 const KEEPS_APPROVED_CARD = { social: true };
 const clientCard = (sec) => !KEEPS_APPROVED_CARD[sec.id];
-
-/* the mark exactly as the client list drew it, at that client's own size */
-const markTag = (p) => `<i class="pmark" role="img" aria-label="${esc(p.name)} logo" style="${logoSize2(p, 4200, 168, 92, 2400, 230, 70)};-webkit-mask-image:url(${p.logo});mask-image:url(${p.logo})"></i>`;
 
 /* ---------------- project (client) page ---------------- */
 
@@ -1303,7 +1299,6 @@ function featuredBlock(sec, p, i) {
      picture: when there is no cover, the client's own first design stands in,
      because every client already ships its plates. A picture that fails to
      load removes itself and leaves the tone card, so a card is never a hole. */
-  const withMark = clientCard(sec) && !!p.logo;
   /* the cover he sent is a 4:5 crop of the work, so it fills the card. A
      stand-in picture is the client's own design, drawn whole rather than
      cropped, and a design that is only a placeholder slot (the event art is a
@@ -1320,7 +1315,6 @@ function featuredBlock(sec, p, i) {
         <a class="feat reveal" href="#/work/${sec.id}/${p.id}" style="--d:${i * 70}ms">
           <span class="feat-cover${fits ? ' feat-cover--fit' : ''}" style="--bg:${tone};--ink:${clientInk(tone)}">${card}
             <span class="feat-mark">Featured / ${clientNum(i + 1)}</span>
-            ${withMark ? `<span class="feat-logo">${markTag(p)}</span>` : `<span class="feat-name">${esc(p.name)}</span>`}
             <span class="feat-ov"><span>Open ${sec.unit || 'client'}<i></i></span></span>
           </span>
           <span class="feat-foot"><b>${esc(p.name)}</b><i>/</i><em>${esc(clientCategory(sec, p))}</em></span>

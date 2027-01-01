@@ -811,10 +811,6 @@ a.bblock-frame:hover .bblock-ov{opacity:1}
   font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:inherit;opacity:.7;
 }
 .feat-name{position:relative;font-size:clamp(20px,2.1vw,28px);line-height:1.12;letter-spacing:-.01em}
-/* the client's own mark, over the picture, at the size he set for that client */
-.feat-logo{position:relative;z-index:1;display:flex;align-items:center;max-width:100%}
-.feat-logo .pmark{background-color:#fff}
-@media(hover:hover){.feat:hover .feat-logo .pmark{background-color:var(--r2)}}
 .feat-foot{display:flex;align-items:baseline;gap:9px;margin-top:12px;min-width:0}
 .feat-foot b{font-size:12px;font-weight:400;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .feat-foot i{font-style:normal;color:var(--r4)}
