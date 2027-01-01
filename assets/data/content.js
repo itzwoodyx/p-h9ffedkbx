@@ -161,7 +161,7 @@ window.SITE = {
         "em": "Aug 2024 – Present"
       }
     ],
-    "educationLabel": "Education",
+    "educationLabel": "Education and training (staging proof)",
     "education": [
       {
         "b": "Tanta University – Egypt",
@@ -1227,7 +1227,7 @@ window.SITE = {
     },
     "crepe/107": {
       "title": "Back to School",
-      "what": "A branded school locker and sketch-style typography frame the chicken and cheese crepe in a seasonal setting.",
+      "what": "Staging proof note for crepe design 107.",
       "feeling": "Youthful, playful, and familiar.",
       "goal": "Connect the product with the back-to-school season and everyday student routines.",
       "tags": [
