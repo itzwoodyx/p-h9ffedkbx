@@ -1045,7 +1045,7 @@ function showDesign(idx) {
 
   const note = item ? item.note : designNote(VIEW.proj, n);
   /* the editor needs to know which design's copy this panel is showing */
-  el.setAttribute('data-note-key', VIEW.proj.id + '/' + n);
+  el.setAttribute('data-note-key', VIEW.proj.id + '/' + (item ? item.k : n));
   $('.vwr-k', el).textContent = `${VIEW.proj.name} · ${VIEW.sec.title}`;
   ['what', 'feeling', 'goal'].forEach(k => {
     const dd = $(`[data-note="${k}"]`, el);
