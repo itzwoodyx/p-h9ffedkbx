@@ -802,6 +802,10 @@ a.bblock-frame:hover .bblock-ov{opacity:1}
    the card. The picture cards keep the border for the hover, but the tone no
    longer paints under it. */
 .feat-cover:has(img){color:#fff;border-color:transparent;background-clip:padding-box}
+/* a stand-in picture is the client's own design, so it is shown whole: the card
+   holds it on black rather than cropping the work to fit the card's shape */
+.feat-cover--fit{background:#0a0a0a}
+.feat-cover--fit img{object-fit:contain}
 .feat-mark{
   position:absolute;top:clamp(14px,1.4vw,20px);right:clamp(14px,1.4vw,20px);
   font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:inherit;opacity:.7;

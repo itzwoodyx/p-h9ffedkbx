@@ -1304,15 +1304,21 @@ function featuredBlock(sec, p, i) {
      because every client already ships its plates. A picture that fails to
      load removes itself and leaves the tone card, so a card is never a hole. */
   const withMark = clientCard(sec) && !!p.logo;
-  const pic = clientCard(sec)
-    ? (p.card || (p.pages && p.pages.length ? srcOf(p, p.pages[0]) : ''))
-    : p.card;
+  /* the cover he sent is a 4:5 crop of the work, so it fills the card. A
+     stand-in picture is the client's own design, drawn whole rather than
+     cropped, and a design that is only a placeholder slot (the event art is a
+     coloured frame with its number on it) is no picture at all: the card falls
+     back to the tone card the approved design already uses for a client with
+     no cover. */
+  const fallback = p.pages && p.pages.length ? srcOf(p, p.pages[0]) : '';
+  const fits = !p.card && /\.(jpe?g|png|webp)$/i.test(fallback);
+  const pic = clientCard(sec) ? (p.card || (fits ? fallback : '')) : p.card;
   const card = pic
     ? `<img src="${esc(pic).replace(/"/g, '&quot;')}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`
     : '';
   return `
         <a class="feat reveal" href="#/work/${sec.id}/${p.id}" style="--d:${i * 70}ms">
-          <span class="feat-cover" style="--bg:${tone};--ink:${clientInk(tone)}">${card}
+          <span class="feat-cover${fits ? ' feat-cover--fit' : ''}" style="--bg:${tone};--ink:${clientInk(tone)}">${card}
             <span class="feat-mark">Featured / ${clientNum(i + 1)}</span>
             ${withMark ? `<span class="feat-logo">${markTag(p)}</span>` : `<span class="feat-name">${esc(p.name)}</span>`}
             <span class="feat-ov"><span>Open ${sec.unit || 'client'}<i></i></span></span>
