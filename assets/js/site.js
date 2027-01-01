@@ -662,7 +662,10 @@ function sectionShowcase(sec) {
 /* Every section with clients opens on the showcase; Event Visuals has none yet
    and keeps its plain page rather than showing an empty featured row. */
 function sectionView(sec) {
-  return sec.projects.length ? sectionShowcase(sec) : plainSectionView(sec);
+  /* Social Media keeps the showcase it was approved with; every other section
+     opens on the client list again — the list of clients with each one's mark,
+     name and count, which is the page the design was signed off on. */
+  return sec.id === 'social' ? sectionShowcase(sec) : plainSectionView(sec);
 }
 
 /* ---------------- project (client) page ---------------- */
