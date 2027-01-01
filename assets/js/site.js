@@ -662,11 +662,21 @@ function sectionShowcase(sec) {
 /* Every section with clients opens on the showcase; Event Visuals has none yet
    and keeps its plain page rather than showing an empty featured row. */
 function sectionView(sec) {
-  /* Social Media keeps the showcase it was approved with; every other section
-     opens on the client list again — the list of clients with each one's mark,
-     name and count, which is the page the design was signed off on. */
-  return sec.id === 'social' ? sectionShowcase(sec) : plainSectionView(sec);
+  return sec.projects.length ? sectionShowcase(sec) : plainSectionView(sec);
 }
+
+/* One display system for the section pages: the showcase Social Media was
+   signed off on. Social Media itself keeps the cards it was approved with, so
+   nothing on his reference page moves. Every other section carries the client
+   list's own signature into those cards: the client's mark above the picture,
+   the client's name under it, and the mark again in the rows under the cards.
+   The mark keeps its per-client width and height, because it is the same
+   .pmark element, sized from that client's own settings. */
+const KEEPS_APPROVED_CARD = { social: true };
+const clientCard = (sec) => !KEEPS_APPROVED_CARD[sec.id];
+
+/* the mark exactly as the client list drew it, at that client's own size */
+const markTag = (p) => `<i class="pmark" role="img" aria-label="${esc(p.name)} logo" style="${logoSize2(p, 4200, 168, 92, 2400, 230, 70)};-webkit-mask-image:url(${p.logo});mask-image:url(${p.logo})"></i>`;
 
 /* ---------------- project (client) page ---------------- */
 
@@ -1293,11 +1303,15 @@ function featuredBlock(sec, p, i) {
   const card = p.card
     ? `<img src="${esc(p.card).replace(/"/g, '&quot;')}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`
     : '';
+  /* the client card puts the mark above the picture and leaves the name to the
+     foot under it; the approved card keeps the name over the picture */
+  const withMark = clientCard(sec) && !!p.logo;
   return `
         <a class="feat reveal" href="#/work/${sec.id}/${p.id}" style="--d:${i * 70}ms">
+          ${withMark ? `<span class="feat-logo">${markTag(p)}</span>` : ''}
           <span class="feat-cover" style="--bg:${tone};--ink:${clientInk(tone)}">${card}
             <span class="feat-mark">Featured / ${clientNum(i + 1)}</span>
-            <span class="feat-name">${esc(p.name)}</span>
+            ${withMark ? '' : `<span class="feat-name">${esc(p.name)}</span>`}
             <span class="feat-ov"><span>Open ${sec.unit || 'client'}<i></i></span></span>
           </span>
           <span class="feat-foot"><b>${esc(p.name)}</b><i>/</i><em>${esc(clientCategory(sec, p))}</em></span>
@@ -1305,8 +1319,10 @@ function featuredBlock(sec, p, i) {
 }
 
 function clientRowFlat(sec, p, i) {
+  const withMark = clientCard(sec) && !!p.logo;
   return `
-        <a class="crow reveal" style="--d:${(i % 4) * 50}ms" href="#/work/${sec.id}/${p.id}">
+        <a class="crow${withMark ? ' crow--mark' : ''} reveal" style="--d:${(i % 4) * 50}ms" href="#/work/${sec.id}/${p.id}">
+          ${withMark ? `<span class="crow-mark">${markTag(p)}</span>` : ''}
           <span class="crow-t">
             <span class="crow-name"><b>${clientNum(i + 1)}</b><em>${esc(p.name)}</em></span>
             <span class="crow-cat">${esc(clientCategory(sec, p))}</span>
