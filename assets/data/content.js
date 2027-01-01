@@ -71,19 +71,13 @@ window.SITE = {
       "word": "Portfolio",
       "role": "Graphic Designer — Branding · Social · Menus",
       "hero": {
-        "src": "assets/img/hero-moon-1600.jpg",
+        "src": "assets/img/hero-moon-1200.jpg",
         "jpg": [
-          "assets/img/hero-moon-1200.jpg",
-          "assets/img/hero-moon-1600.jpg",
-          "assets/img/hero-moon-2800.jpg"
+          "assets/img/hero-moon-1200.jpg"
         ],
-        "webp": [
-          "assets/img/hero-moon-1200.webp",
-          "assets/img/hero-moon-1600.webp",
-          "assets/img/hero-moon-2800.webp"
-        ],
-        "phoneJpg": "assets/img/hero-moon-phone.jpg",
-        "phoneWebp": "assets/img/hero-moon-phone.webp"
+        "webp": null,
+        "phoneJpg": "assets/img/hero-moon-1200.jpg",
+        "phoneWebp": null
       }
     },
     "summary": {
@@ -655,8 +649,8 @@ window.SITE = {
       0.229
     ],
     "the-crepe-company": [
-      1.177,
-      0.225
+      2.75,
+      0.62
     ],
     "tokyo-grill": [
       1.577,
@@ -1377,5 +1371,18 @@ window.SITE = {
         }
       ]
     }
-  ]
+  ],
+  "styles": {
+    "rules": {
+      "e:summary:summary:leadSize": {
+        "sel": "html[data-woody-page=\"home\"] .summary .sum-lead",
+        "media": "",
+        "decls": {
+          "font-size": "21px"
+        },
+        "important": false,
+        "editedValue": 21
+      }
+    }
+  }
 };
