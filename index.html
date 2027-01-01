@@ -11,7 +11,16 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/css/site.css">
+<script>
+  /* One stamp per page load. The stylesheet and the content file are served by
+     GitHub Pages with a ten minute cache, so without this a publish stays
+     invisible for ten minutes even after a normal reload. */
+  (function () {
+    var v = '?v=' + Date.now();
+    window.__assetV = v;
+    document.write('<link rel="stylesheet" href="assets/css/site.css' + v + '">');
+  })();
+</script>
 </head>
 <body>
 
@@ -34,7 +43,9 @@
   <span>&copy; 2026 — All rights reserved</span>
 </footer>
 
-<script src="assets/data/content.js"></script>
+<script>
+  document.write('<script src="assets/data/content.js' + (window.__assetV || ('?v=' + Date.now())) + '"><\/script>');
+</script>
 <script src="assets/js/overrides.js"></script>
 <script src="assets/js/site.js"></script>
 </body>
