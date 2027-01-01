@@ -429,7 +429,7 @@ ${HOME.summary.paragraphs.map(p => `          <p class="sum-lead reveal" style="
   <section class="cv" id="cv" aria-label="Experience, education and skills">
     <div class="wrap cv-grid">
       <div class="cv-col reveal">
-        <div class="cv-label">Professional experience</div>
+        <div class="cv-label">${esc(CV.experienceLabel || 'Professional experience')}</div>
         <ul class="cv-list">
 ${CV.jobs.map(j => `          <li class="cv-job">
             <b>${esc(j.b)}</b>
@@ -441,7 +441,7 @@ ${CV.jobs.map(j => `          <li class="cv-job">
 
       <div class="cv-col cv-col-mid">
         <div class="cv-block reveal">
-          <div class="cv-label">Education</div>
+          <div class="cv-label">${esc(CV.educationLabel || 'Education')}</div>
           <ul class="cv-list">
 ${CV.education.map(j => `            <li class="cv-job">
               <b>${esc(j.b)}</b>
@@ -452,14 +452,14 @@ ${CV.education.map(j => `            <li class="cv-job">
         </div>
 
         <div class="cv-block reveal">
-          <div class="cv-label">Languages</div>
+          <div class="cv-label">${esc(CV.languagesLabel || 'Languages')}</div>
           <ul class="cv-list">${CV.languages.map(l => `
             <li class="cv-job"><b>${esc(l.b)}</b><span>${esc(l.span)}</span></li>`).join('')}
           </ul>
         </div>
 
         <div class="cv-block reveal">
-          <div class="cv-label">Hobbies</div>
+          <div class="cv-label">${esc(CV.hobbiesLabel || 'Hobbies')}</div>
           <ul class="cv-plain">
             ${CV.hobbies.map(h => `<li>${esc(h)}</li>`).join('')}
           </ul>
@@ -467,7 +467,7 @@ ${CV.education.map(j => `            <li class="cv-job">
       </div>
 
       <div class="cv-col reveal">
-        <div class="cv-label">Skills and Tools</div>
+        <div class="cv-label">${esc(CV.skillsLabel || 'Skills and Tools')}</div>
         <ul class="sk-list">
 ${CV.skills.map(sk => `          <li class="sk">
             <span class="sk-ic"><img src="${esc(sk.icon)}" alt="" width="40" height="40" decoding="async"></span>
@@ -1044,6 +1044,8 @@ function showDesign(idx) {
   img.alt = item ? `${VIEW.proj.name} — ${item.label}` : `${VIEW.proj.name} — design ${VIEW.idx + 1}`;
 
   const note = item ? item.note : designNote(VIEW.proj, n);
+  /* the editor needs to know which design's copy this panel is showing */
+  el.setAttribute('data-note-key', VIEW.proj.id + '/' + (item ? item.k : n));
   $('.vwr-k', el).textContent = `${VIEW.proj.name} · ${VIEW.sec.title}`;
   ['what', 'feeling', 'goal'].forEach(k => {
     const dd = $(`[data-note="${k}"]`, el);
