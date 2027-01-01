@@ -666,8 +666,9 @@ function sectionView(sec) {
 }
 
 /* One display system for the section pages: the showcase Social Media was
-   signed off on. The card is the project picture with the client name and
-   category under it and nothing laid over the picture. Social Media keeps the
+   signed off on. The card is the project picture with the client's name over
+   it, exactly where Social Media always had it, and the name and category
+   under the card. No logo sits on a card in any section. Social Media keeps the
    covers it was approved with; every other section takes a stand-in picture
    from the client's own designs, because its clients have no cover file. */
 const KEEPS_APPROVED_CARD = { social: true };
@@ -1315,6 +1316,7 @@ function featuredBlock(sec, p, i) {
         <a class="feat reveal" href="#/work/${sec.id}/${p.id}" style="--d:${i * 70}ms">
           <span class="feat-cover${fits ? ' feat-cover--fit' : ''}" style="--bg:${tone};--ink:${clientInk(tone)}">${card}
             <span class="feat-mark">Featured / ${clientNum(i + 1)}</span>
+            <span class="feat-name">${esc(p.name)}</span>
             <span class="feat-ov"><span>Open ${sec.unit || 'client'}<i></i></span></span>
           </span>
           <span class="feat-foot"><b>${esc(p.name)}</b><i>/</i><em>${esc(clientCategory(sec, p))}</em></span>
