@@ -667,11 +667,10 @@ function sectionView(sec) {
 
 /* One display system for the section pages: the showcase Social Media was
    signed off on. Social Media itself keeps the cards it was approved with, so
-   nothing on his reference page moves. Every other section carries the client
-   list's own signature into those cards: the client's mark above the picture,
-   the client's name under it, and the mark again in the rows under the cards.
-   The mark keeps its per-client width and height, because it is the same
-   .pmark element, sized from that client's own settings. */
+   nothing on his reference page moves. Every other section uses the same card
+   with the client's own mark over the picture and the name and category under
+   it. The mark is the same .pmark element the client list drew, so it keeps
+   each client's own width and height. */
 const KEEPS_APPROVED_CARD = { social: true };
 const clientCard = (sec) => !KEEPS_APPROVED_CARD[sec.id];
 
@@ -1300,18 +1299,22 @@ function featuredBlock(sec, p, i) {
   /* the featured card is a picture when he has one. The tone stays underneath it
      as the ground the picture loads over, and is the whole card while no picture
      exists, so a project with neither still reads as a block rather than a hole. */
-  const card = p.card
-    ? `<img src="${esc(p.card).replace(/"/g, '&quot;')}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`
-    : '';
-  /* the client card puts the mark above the picture and leaves the name to the
-     foot under it; the approved card keeps the name over the picture */
+  /* the approved card uses the cover he sent. A client card always has a
+     picture: when there is no cover, the client's own first design stands in,
+     because every client already ships its plates. A picture that fails to
+     load removes itself and leaves the tone card, so a card is never a hole. */
   const withMark = clientCard(sec) && !!p.logo;
+  const pic = clientCard(sec)
+    ? (p.card || (p.pages && p.pages.length ? srcOf(p, p.pages[0]) : ''))
+    : p.card;
+  const card = pic
+    ? `<img src="${esc(pic).replace(/"/g, '&quot;')}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`
+    : '';
   return `
         <a class="feat reveal" href="#/work/${sec.id}/${p.id}" style="--d:${i * 70}ms">
-          ${withMark ? `<span class="feat-logo">${markTag(p)}</span>` : ''}
           <span class="feat-cover" style="--bg:${tone};--ink:${clientInk(tone)}">${card}
             <span class="feat-mark">Featured / ${clientNum(i + 1)}</span>
-            ${withMark ? '' : `<span class="feat-name">${esc(p.name)}</span>`}
+            ${withMark ? `<span class="feat-logo">${markTag(p)}</span>` : `<span class="feat-name">${esc(p.name)}</span>`}
             <span class="feat-ov"><span>Open ${sec.unit || 'client'}<i></i></span></span>
           </span>
           <span class="feat-foot"><b>${esc(p.name)}</b><i>/</i><em>${esc(clientCategory(sec, p))}</em></span>
@@ -1319,10 +1322,8 @@ function featuredBlock(sec, p, i) {
 }
 
 function clientRowFlat(sec, p, i) {
-  const withMark = clientCard(sec) && !!p.logo;
   return `
-        <a class="crow${withMark ? ' crow--mark' : ''} reveal" style="--d:${(i % 4) * 50}ms" href="#/work/${sec.id}/${p.id}">
-          ${withMark ? `<span class="crow-mark">${markTag(p)}</span>` : ''}
+        <a class="crow reveal" style="--d:${(i % 4) * 50}ms" href="#/work/${sec.id}/${p.id}">
           <span class="crow-t">
             <span class="crow-name"><b>${clientNum(i + 1)}</b><em>${esc(p.name)}</em></span>
             <span class="crow-cat">${esc(clientCategory(sec, p))}</span>

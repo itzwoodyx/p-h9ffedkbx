@@ -807,7 +807,8 @@ a.bblock-frame:hover .bblock-ov{opacity:1}
   font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:inherit;opacity:.7;
 }
 .feat-name{position:relative;font-size:clamp(20px,2.1vw,28px);line-height:1.12;letter-spacing:-.01em}
-.feat-logo{display:flex;align-items:center;min-height:clamp(30px,3.4vw,44px);margin:0 0 14px}
+/* the client's own mark, over the picture, at the size he set for that client */
+.feat-logo{position:relative;z-index:1;display:flex;align-items:center;max-width:100%}
 .feat-logo .pmark{background-color:#fff}
 @media(hover:hover){.feat:hover .feat-logo .pmark{background-color:var(--r2)}}
 .feat-foot{display:flex;align-items:baseline;gap:9px;margin-top:12px;min-width:0}
@@ -852,10 +853,6 @@ a.bblock-frame:hover .bblock-ov{opacity:1}
 /* the number owns its own column and the name and the category stack in the
    second one, so the category starts on the name's left edge rather than under
    the number. The number and the name share a baseline in the first row. */
-/* the client's mark leads the row, at the same size the client list gave it */
-.crow--mark{grid-template-columns:auto minmax(0,1fr) auto}
-.crow-mark{display:flex;align-items:center;width:clamp(56px,6vw,84px);flex:none}
-.crow-mark .pmark{max-width:100%}
 .crow-t{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(10px,1.4vw,18px);row-gap:4px;align-items:baseline;min-width:0}
 .crow-name{display:contents}
 .crow-name b{grid-area:1/1;font-variant-numeric:tabular-nums;font-size:10px;font-weight:400;letter-spacing:.1em;color:var(--fg-3);transition:color .2s var(--ease)}
