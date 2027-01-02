@@ -91,7 +91,20 @@ const BRAND_SLOTS = [
 ];
 
 /* Content lives in assets/data/content.js and is edited by /admin. */
-const SECTIONS = SITE.sections;
+/* A project the dashboard has hidden is not part of the site: it leaves the
+   navigation, the section listings and their counters, the featured rows and the
+   previous/next links, while its data and pictures stay in the content file
+   untouched, so showing it again is one flag away. A direct link to a hidden
+   project lands on its section page rather than on a broken one. */
+const SECTIONS_ALL = SITE.sections;
+const isHidden = p => !!(p && p.hidden);
+const SECTIONS = SECTIONS_ALL.map(s => Object.assign({}, s, {
+  projects: (s.projects || []).filter(p => !isHidden(p))
+}));
+const hiddenProj = (secId, pid) => {
+  const s = SECTIONS_ALL.find(x => x.id === secId);
+  return !!(s && (s.projects || []).some(p => p.id === pid && isHidden(p)));
+};
 /* short handles for the copy the content file carries */
 const L = SITE.labels, HOME = SITE.home, CV = SITE.cv, CONTACT = SITE.contact;
 
@@ -1350,6 +1363,9 @@ function route() {
     sec = findSec(path[1]);
     if (path[2]) {
       const found = findProj(path[1], path[2]);
+      /* a hidden project has no page: the section page below is the answer, and
+         that is deliberate rather than an accident of the lookup */
+      if (!found.proj && hiddenProj(path[1], path[2])) found.hidden = true;
       if (found.proj) {
         proj = found.proj;
         key = sec.id + '/' + proj.id;
